@@ -1,0 +1,414 @@
+- name: api-gateway
+  team: platform
+  tier: critical
+  kind: api
+  language: Go
+  depends_on:
+  - auth-service
+  - rate-limiter
+  - checkout-service
+  - merchant-service
+  - user-service
+  description: Public entry point; TLS termination, routing and request authentication.
+- name: rate-limiter
+  team: platform
+  tier: critical
+  kind: api
+  language: Go
+  depends_on:
+  - session-cache
+  description: Token-bucket limits per merchant and per IP.
+- name: auth-service
+  team: identity
+  tier: critical
+  kind: api
+  language: Go
+  depends_on:
+  - user-db
+  - session-cache
+  - secrets-vault
+  description: Issues and validates OAuth tokens for merchants and customers.
+- name: user-service
+  team: identity
+  tier: high
+  kind: api
+  language: Python
+  depends_on:
+  - user-db
+  - kyc-service
+  - event-bus
+  description: Customer profiles and preferences.
+- name: kyc-service
+  team: identity
+  tier: high
+  kind: api
+  language: Python
+  depends_on:
+  - kyc-provider
+  - user-db
+  - document-store
+  description: Know-your-customer checks with an external identity provider.
+- name: checkout-service
+  team: core-payments
+  tier: critical
+  kind: api
+  language: Java
+  depends_on:
+  - payments-service
+  - pricing-service
+  - fraud-service
+  - session-cache
+  - feature-flags
+  description: Builds the payment intent and orchestrates the purchase.
+- name: payments-service
+  team: core-payments
+  tier: critical
+  kind: api
+  language: Java
+  depends_on:
+  - payments-db
+  - payment-gateway
+  - ledger-service
+  - event-bus
+  - secrets-vault
+  description: Authorizes and captures payments; source of truth for payment status.
+- name: payment-gateway
+  team: core-payments
+  tier: critical
+  kind: api
+  language: Go
+  depends_on:
+  - card-network
+  - pix-spi
+  - secrets-vault
+  description: Adapter to the card networks and to PIX (instant payments).
+- name: pricing-service
+  team: core-payments
+  tier: high
+  kind: api
+  language: Kotlin
+  depends_on:
+  - pricing-db
+  - currency-service
+  description: Fees, discounts and installment interest.
+- name: currency-service
+  team: core-payments
+  tier: medium
+  kind: api
+  language: Python
+  depends_on:
+  - fx-provider
+  - session-cache
+  description: FX rates for cross-border payments.
+- name: refunds-service
+  team: core-payments
+  tier: high
+  kind: worker
+  language: Java
+  depends_on:
+  - payments-service
+  - ledger-service
+  - event-bus
+  description: Processes refunds and partial refunds.
+- name: ledger-service
+  team: money-movement
+  tier: critical
+  kind: api
+  language: Kotlin
+  depends_on:
+  - ledger-db
+  - event-bus
+  description: Double-entry ledger; every money movement is recorded here.
+- name: ledger-reconciler
+  team: money-movement
+  tier: high
+  kind: job
+  language: Python
+  depends_on:
+  - ledger-db
+  - payments-db
+  - bank-statement-sftp
+  description: Nightly reconciliation between the ledger, payments and bank statements.
+- name: settlement-service
+  team: money-movement
+  tier: high
+  kind: worker
+  language: Kotlin
+  depends_on:
+  - ledger-service
+  - payouts-service
+  - event-bus
+  description: Computes what each merchant is owed (D+1 / D+30).
+- name: payouts-service
+  team: money-movement
+  tier: high
+  kind: worker
+  language: Kotlin
+  depends_on:
+  - payouts-db
+  - bank-api
+  - secrets-vault
+  description: Sends money to merchants' bank accounts.
+- name: fraud-service
+  team: risk
+  tier: critical
+  kind: api
+  language: Python
+  depends_on:
+  - fraud-model
+  - feature-store
+  - session-cache
+  description: Scores each payment; approve, review or decline.
+- name: fraud-model
+  team: risk
+  tier: high
+  kind: api
+  language: Python
+  depends_on:
+  - feature-store
+  description: Model server for the fraud classifier.
+- name: chargeback-service
+  team: risk
+  tier: medium
+  kind: worker
+  language: Python
+  depends_on:
+  - payments-service
+  - card-network
+  - event-bus
+  description: Handles disputes opened by card holders.
+- name: merchant-service
+  team: merchant
+  tier: high
+  kind: api
+  language: Python
+  depends_on:
+  - merchant-db
+  - search-service
+  - event-bus
+  description: Merchant accounts, API keys and settings.
+- name: merchant-dashboard
+  team: merchant
+  tier: medium
+  kind: api
+  language: TypeScript
+  depends_on:
+  - api-gateway
+  - reporting-service
+  description: Web dashboard for merchants.
+- name: reporting-service
+  team: data
+  tier: medium
+  kind: api
+  language: Python
+  depends_on:
+  - analytics-warehouse
+  - search-service
+  description: Sales reports and exports for merchants.
+- name: search-service
+  team: merchant
+  tier: medium
+  kind: api
+  language: Java
+  depends_on:
+  - search-cluster
+  description: Search over transactions and merchants (Elasticsearch).
+- name: notification-service
+  team: comms
+  tier: medium
+  kind: worker
+  language: Node.js
+  depends_on:
+  - event-bus
+  - email-sender
+  - sms-sender
+  description: Decides which notification to send for each event.
+- name: notifications-worker
+  team: comms
+  tier: medium
+  kind: worker
+  language: Node.js
+  depends_on:
+  - event-bus
+  - webhook-dispatcher
+  description: Retries failed notifications; not the same thing as notification-service.
+- name: webhook-dispatcher
+  team: comms
+  tier: high
+  kind: worker
+  language: Go
+  depends_on:
+  - event-bus
+  - merchant-service
+  description: Delivers webhooks to merchants' servers with retries.
+- name: email-sender
+  team: comms
+  tier: medium
+  kind: worker
+  language: Node.js
+  depends_on:
+  - email-provider
+  description: Sends e-mails.
+- name: sms-sender
+  team: comms
+  tier: medium
+  kind: worker
+  language: Node.js
+  depends_on:
+  - sms-provider
+  description: Sends SMS.
+- name: feature-flags
+  team: platform
+  tier: high
+  kind: api
+  language: Go
+  depends_on:
+  - session-cache
+  description: Feature flag evaluation.
+- name: secrets-vault
+  team: platform
+  tier: critical
+  kind: api
+  language: Go
+  depends_on: []
+  description: Stores certificates, API keys and DB passwords.
+- name: payments-db
+  team: core-payments
+  tier: critical
+  kind: database
+  language: PostgreSQL
+  depends_on: []
+  description: ''
+- name: ledger-db
+  team: money-movement
+  tier: critical
+  kind: database
+  language: PostgreSQL
+  depends_on: []
+  description: ''
+- name: user-db
+  team: identity
+  tier: critical
+  kind: database
+  language: PostgreSQL
+  depends_on: []
+  description: ''
+- name: merchant-db
+  team: merchant
+  tier: high
+  kind: database
+  language: PostgreSQL
+  depends_on: []
+  description: ''
+- name: pricing-db
+  team: core-payments
+  tier: high
+  kind: database
+  language: MySQL
+  depends_on: []
+  description: ''
+- name: payouts-db
+  team: money-movement
+  tier: high
+  kind: database
+  language: PostgreSQL
+  depends_on: []
+  description: ''
+- name: session-cache
+  team: platform
+  tier: critical
+  kind: cache
+  language: Redis
+  depends_on: []
+  description: ''
+- name: feature-store
+  team: risk
+  tier: high
+  kind: cache
+  language: Redis
+  depends_on: []
+  description: ''
+- name: event-bus
+  team: platform
+  tier: critical
+  kind: queue
+  language: Kafka
+  depends_on: []
+  description: ''
+- name: search-cluster
+  team: merchant
+  tier: medium
+  kind: database
+  language: Elasticsearch
+  depends_on: []
+  description: ''
+- name: analytics-warehouse
+  team: data
+  tier: medium
+  kind: database
+  language: BigQuery
+  depends_on: []
+  description: ''
+- name: document-store
+  team: identity
+  tier: medium
+  kind: database
+  language: S3
+  depends_on: []
+  description: ''
+- name: card-network
+  team: core-payments
+  tier: critical
+  kind: external
+  language: ''
+  depends_on: []
+  description: Card schemes (Visa/Mastercard) acquirer.
+- name: pix-spi
+  team: core-payments
+  tier: critical
+  kind: external
+  language: ''
+  depends_on: []
+  description: Central bank instant-payment network (PIX).
+- name: bank-api
+  team: money-movement
+  tier: high
+  kind: external
+  language: ''
+  depends_on: []
+  description: Partner bank used for payouts.
+- name: bank-statement-sftp
+  team: money-movement
+  tier: medium
+  kind: external
+  language: ''
+  depends_on: []
+  description: Daily bank statement files.
+- name: kyc-provider
+  team: identity
+  tier: high
+  kind: external
+  language: ''
+  depends_on: []
+  description: Identity verification vendor.
+- name: fx-provider
+  team: core-payments
+  tier: medium
+  kind: external
+  language: ''
+  depends_on: []
+  description: Exchange-rate vendor.
+- name: email-provider
+  team: comms
+  tier: medium
+  kind: external
+  language: ''
+  depends_on: []
+  description: Transactional e-mail vendor.
+- name: sms-provider
+  team: comms
+  tier: medium
+  kind: external
+  language: ''
+  depends_on: []
+  description: SMS vendor.

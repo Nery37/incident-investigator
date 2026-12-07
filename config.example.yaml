@@ -1,0 +1,24 @@
+# Copy to config.yaml (git-ignored). Keys go in .env (OPENAI_API_KEY, LANGSMITH_API_KEY), never here.
+
+models:
+  main: gpt-4.1-mini        # answers, agents, data generation
+  cheap: gpt-4.1-nano       # routing, relevance grading, short classifications
+
+# USD per 1M tokens (input, output). Used by the budget guard; update when prices change.
+prices:
+  gpt-4.1-mini: [0.40, 1.60]
+  gpt-4.1-nano: [0.10, 0.40]
+  gpt-4.1: [2.00, 8.00]
+  default: [2.00, 8.00]     # unknown model: assume an expensive one (fail safe)
+
+budget:
+  project_usd: 10.0         # hard cap for the whole project, summed across every run (runs/spend.json)
+  run_usd: 2.0              # hard cap for a single run (data generation, one eval, ...)
+
+tracing:
+  project: incident-investigator   # LangSmith project; tracing is on only if LANGSMITH_API_KEY is set
+
+storage:
+  qdrant_path: runs/qdrant  # embedded Qdrant; set qdrant_url to use a server or Qdrant Cloud
+  qdrant_url: null
+  collection: pagare_docs

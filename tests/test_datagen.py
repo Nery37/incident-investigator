@@ -1,0 +1,51 @@
+"""The ground truth must be consistent: it is what every eval is scored against."""
+import pytest
+
+from investigator.budget import BudgetExceeded, BudgetTracker, Ledger, Pricing, Usage
+from investigator.datagen.company import BY_NAME, SERVICES, dependency_graph, dependents
+from investigator.datagen.incidents import ROOT_CAUSES, sample_incidents
+
+
+def test_every_dependency_exists_and_graph_is_acyclic():
+    import networkx as nx
+    g = dependency_graph()
+    assert len(g) == len(SERVICES)
+    assert nx.is_directed_acyclic_graph(g)
+
+
+def test_dependents_walks_callers_up_to_depth():
+    # payments-db is called by payments-service and ledger-reconciler; checkout/refunds/chargeback call payments-service
+    one_hop = dependents("payments-db", depth=1)
+    assert set(one_hop) == {"payments-service", "ledger-reconciler"}
+    two_hops = dependents("payments-db", depth=2)
+    assert {"checkout-service", "refunds-service", "chargeback-service"} <= set(two_hops)
+    assert "payments-db" not in two_hops
+
+
+def test_every_root_cause_has_an_eligible_origin():
+    for key, (_, eligible) in ROOT_CAUSES.items():
+        assert any(eligible(s) for s in SERVICES), key
+
+
+def test_incident_sampler_is_deterministic_and_covers_every_cause():
+    a, b = sample_incidents(60, seed=7), sample_incidents(60, seed=7)
+    assert a == b
+    assert {f.cause for f in a} == set(ROOT_CAUSES)
+    for f in a:
+        assert ROOT_CAUSES[f.cause][1](BY_NAME[f.origin]), (f.id, f.cause, f.origin)
+        assert f.affected == dependents(f.origin)
+    assert sample_incidents(10, seed=8) != sample_incidents(10, seed=7)[:10]
+
+
+def test_budget_enforces_run_and_project_caps(tmp_path):
+    pricing = Pricing({"m": [1.0, 1.0], "default": [1.0, 1.0]})
+    ledger = Ledger(tmp_path / "spend.json")
+    run = BudgetTracker(run_limit=1.0, project_limit=10.0, ledger=ledger, label="a", pricing=pricing)
+    run.add(Usage(600_000, 400_000, "m"))  # $1.00
+    with pytest.raises(BudgetExceeded, match="run budget"):
+        run.check()
+    ledger.add("older-runs", 9.5)          # project total now 10.5
+    other = BudgetTracker(run_limit=5.0, project_limit=10.0, ledger=ledger, label="b", pricing=pricing)
+    with pytest.raises(BudgetExceeded, match="project budget"):
+        other.check()
+    assert Ledger(tmp_path / "spend.json").total == pytest.approx(10.5)
