@@ -36,10 +36,10 @@ Cada documento começa com um cabeçalho YAML (front matter) que guarda os fatos
 
 ```
 investigate (4,8 s, US$ 0,004)
-├── rewrite_query (gpt-4.1-nano, 0,4 s)
+├── rewrite_query (gpt-4o-mini, 0,4 s)
 ├── hybrid_search (0,09 s, 20 chunks)
 ├── rerank_colbert (0,21 s)
-├── grade_documents (gpt-4.1-nano, 0,6 s) → 2 irrelevantes, busca de novo
+├── grade_documents (gpt-4o-mini, 0,6 s) → 2 irrelevantes, busca de novo
 └── answer (gpt-4.1-mini, 2,9 s, 1.840 tokens)
 ```
 

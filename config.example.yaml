@@ -2,12 +2,12 @@
 
 models:
   main: gpt-4.1-mini        # answers, agents, data generation
-  cheap: gpt-4.1-nano       # routing, relevance grading, short classifications
+  cheap: gpt-4o-mini        # routing, relevance grading, short classifications (gpt-4.1-nano was retired)
 
 # USD per 1M tokens (input, output). Used by the budget guard; update when prices change.
 prices:
   gpt-4.1-mini: [0.40, 1.60]
-  gpt-4.1-nano: [0.10, 0.40]
+  gpt-4o-mini: [0.15, 0.60]
   gpt-4.1: [2.00, 8.00]
   default: [2.00, 8.00]     # unknown model: assume an expensive one (fail safe)
 
