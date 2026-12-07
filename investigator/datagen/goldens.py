@@ -85,6 +85,33 @@ def retrieval_golden(budget: BudgetTracker, n: int = 80) -> list[dict]:
         return list(pool.map(one, enumerate(picks)))
 
 
+SYMPTOM = ("You are the on-call engineer and this incident is happening again right now. Write the question you "
+           "would type into the search box: describe what you SEE (symptoms, which service is alerting, roughly "
+           "when). Do NOT use the root cause name, the exact log line or error string, config keys or the "
+           "document id. One or two sentences.")
+
+
+def retrieval_symptom(budget: BudgetTracker, start: int, n: int = 30) -> list[dict]:
+    """Harder retrieval questions: how on-call really asks. No identifiers copied from the document, so exact-word
+    matching alone cannot solve them."""
+    docs = corpus()
+    rng = random.Random(SEED + 3)
+    ids = rng.sample(sorted(d for d, (m, _) in docs.items() if m["type"] == "postmortem"), n)
+    llm = chat_model("main", max_tokens=200, temperature=0.7)
+
+    def one(item):
+        i, doc_id = item
+        meta, body = docs[doc_id]
+        q = structured(llm, Question, [SystemMessage("You create evaluation questions for a search system."),
+                                       HumanMessage(f"{SYMPTOM}\n\nIncident report {doc_id}:\n{body[:3500]}")],
+                       budget, run_name="golden.retrieval_symptom")
+        return {"id": f"R{start + i:03d}", "question": q.question, "relevant": [doc_id], "style": "symptom",
+                "doc_type": meta["type"]}
+
+    with ThreadPoolExecutor(6) as pool:
+        return list(pool.map(one, enumerate(ids)))
+
+
 # ---------- QA ----------
 
 class QA(BaseModel):
@@ -199,8 +226,12 @@ def main(budget_usd: float = 1.5) -> None:
     budget = BudgetTracker.from_config("goldens", run_limit=budget_usd)
     incidents = sample_incidents(N_POSTMORTEMS, seed=CORPUS_SEED)
     docs = corpus()
-    if not (GOLDEN / "retrieval_golden.jsonl").exists():
-        write_jsonl(GOLDEN / "retrieval_golden.jsonl", retrieval_golden(budget))
+    path = GOLDEN / "retrieval_golden.jsonl"
+    if not path.exists():
+        write_jsonl(path, retrieval_golden(budget))
+    rows = [json.loads(line) for line in path.read_text("utf-8").splitlines()]
+    if not any(r["style"] == "symptom" for r in rows):
+        write_jsonl(path, rows + retrieval_symptom(budget, start=len(rows) + 1))
     if not (GOLDEN / "qa_golden.jsonl").exists():
         rows = qa_local(budget, docs) + qa_multi_hop(incidents, runbook_specs()) + qa_global(incidents)
         write_jsonl(GOLDEN / "qa_golden.jsonl", [{"id": f"Q{i + 1:03d}", **r} for i, r in enumerate(rows)])

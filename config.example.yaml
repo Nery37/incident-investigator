@@ -22,3 +22,10 @@ storage:
   qdrant_path: runs/qdrant  # embedded Qdrant; set qdrant_url to use a server or Qdrant Cloud
   qdrant_url: null
   collection: pagare_docs
+
+retrieval:                  # all local (fastembed, ONNX on CPU): no API cost
+  dense: BAAI/bge-small-en-v1.5
+  sparse: Qdrant/bm25
+  colbert: colbert-ir/colbertv2.0
+  cross_encoder: BAAI/bge-reranker-base   # MS MARCO MiniLM-L-6 was tested and hurt (evals/results/retrieval_all.md)
+  candidates: 10            # fused chunks the reranker re-scores: ~60% of the gain of 30 at 1/4 of the latency
