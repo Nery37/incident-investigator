@@ -44,14 +44,27 @@ class Ledger:
         self.path = path
         self._lock = threading.Lock()
 
+    @staticmethod
+    def _retry(fn, tries: int = 50):
+        """Windows refuses to read or replace a file another process has open at that instant (two runs at
+        once share spend.json): wait a moment and try again."""
+        for i in range(tries):
+            try:
+                return fn()
+            except (PermissionError, json.JSONDecodeError):
+                if i == tries - 1:
+                    raise
+                time.sleep(0.02)
+
     def _read(self) -> dict:
         if self.path.exists():
-            return json.loads(self.path.read_text(encoding="utf-8"))
+            return self._retry(lambda: json.loads(self.path.read_text(encoding="utf-8")))
         return {"total_usd": 0.0, "runs": {}}
 
     @property
     def total(self) -> float:
-        return self._read()["total_usd"]
+        with self._lock:   # never read while another thread is rewriting the file
+            return self._read()["total_usd"]
 
     def add(self, label: str, usd: float) -> None:
         with self._lock:
@@ -59,7 +72,11 @@ class Ledger:
             data["total_usd"] = round(data["total_usd"] + usd, 6)
             data["runs"][label] = round(data["runs"].get(label, 0.0) + usd, 6)
             self.path.parent.mkdir(parents=True, exist_ok=True)
-            self.path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+            # atomic: write a temp file, then rename over the old one, so a reader in another process never
+            # sees a half-written (empty) file. Found when a 6-thread eval crashed with JSONDecodeError.
+            tmp = self.path.with_suffix(".tmp")
+            tmp.write_text(json.dumps(data, indent=2), encoding="utf-8")
+            self._retry(lambda: tmp.replace(self.path))
 
 
 class BudgetTracker:

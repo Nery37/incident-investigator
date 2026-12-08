@@ -1,0 +1,6158 @@
+[
+ {
+  "doc_id": "PM-2025-002",
+  "source": "markdown",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-002",
+   "date": "2025-01-12",
+   "start_time": "21:07",
+   "duration_min": 12,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "Clock skew between hosts",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-01-12",
+   "start_time": "21:07",
+   "duration_min": 12,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "clock_skew",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-002",
+  "source": "markdown",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-002",
+   "date": "2025-01-12",
+   "start_time": "21:07",
+   "duration_min": 12,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "Clock skew between hosts",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-01-12",
+   "start_time": "21:07",
+   "duration_min": 12,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "clock_skew",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-002",
+  "source": "markdown",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-002",
+   "date": "2025-01-12",
+   "start_time": "21:07",
+   "duration_min": 12,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "Clock skew between hosts",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-01-12",
+   "start_time": "21:07",
+   "duration_min": 12,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "clock_skew",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-002",
+  "source": "pdf text layer",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 1.23,
+  "got": {
+   "incident_id": "PM-2025-002",
+   "date": "2025-01-12",
+   "start_time": "21:07",
+   "duration_min": 12,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "Clock skew between hosts",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-01-12",
+   "start_time": "21:07",
+   "duration_min": 12,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "clock_skew",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-002",
+  "source": "pdf text layer",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 1.23,
+  "got": {
+   "incident_id": "PM-2025-002",
+   "date": "2025-01-12",
+   "start_time": "21:07",
+   "duration_min": 12,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "Clock skew between hosts",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-01-12",
+   "start_time": "21:07",
+   "duration_min": 12,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "clock_skew",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-002",
+  "source": "pdf text layer",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 1.23,
+  "got": {
+   "incident_id": "PM-2025-002",
+   "date": "2025-01-12",
+   "start_time": "21:07",
+   "duration_min": 12,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "Clock skew between hosts",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-01-12",
+   "start_time": "21:07",
+   "duration_min": 12,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "clock_skew",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-004",
+  "source": "markdown",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-004",
+   "date": "2025-01-25",
+   "start_time": "04:45",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "Expired TLS certificate",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-01-25",
+   "start_time": "04:45",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "expired_tls_certificate",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-004",
+  "source": "markdown",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-004",
+   "date": "2025-01-25",
+   "start_time": "04:45",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "Expired TLS certificate",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-01-25",
+   "start_time": "04:45",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "expired_tls_certificate",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-004",
+  "source": "markdown",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "null"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-004",
+   "date": "2025-01-25",
+   "start_time": "04:45",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "Expired TLS certificate",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": null
+  },
+  "gold": {
+   "date": "2025-01-25",
+   "start_time": "04:45",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "expired_tls_certificate",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-004",
+  "source": "pdf text layer",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.44,
+  "got": {
+   "incident_id": "PM-2025-004",
+   "date": "2025-01-25",
+   "start_time": "04:45",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "Expired TLS certificate",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-01-25",
+   "start_time": "04:45",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "expired_tls_certificate",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-004",
+  "source": "pdf text layer",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "wrong"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.44,
+  "got": {
+   "incident_id": "PM-2025-004",
+   "date": "2025-01-25",
+   "start_time": "04:45",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "Expired TLS certificate",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-01-25",
+   "start_time": "04:45",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "expired_tls_certificate",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-004",
+  "source": "pdf text layer",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "null"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.44,
+  "got": {
+   "incident_id": "PM-2025-004",
+   "date": "2025-01-25",
+   "start_time": "04:45",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "Expired TLS certificate",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": null
+  },
+  "gold": {
+   "date": "2025-01-25",
+   "start_time": "04:45",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "expired_tls_certificate",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-008",
+  "source": "markdown",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-008",
+   "date": "2025-02-15",
+   "start_time": "10:38",
+   "duration_min": 12,
+   "severity": "SEV3",
+   "origin_service": "bank-api",
+   "root_cause": "Third-party provider outage",
+   "affected_services": [
+    "payouts-service",
+    "settlement-service"
+   ],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-02-15",
+   "start_time": "10:38",
+   "duration_min": 12,
+   "severity": "SEV3",
+   "origin_service": "bank-api",
+   "root_cause": "third_party_outage",
+   "affected_services": [
+    "payouts-service",
+    "settlement-service"
+   ],
+   "detected_by": "alert on error rate"
+  }
+ },
+ {
+  "doc_id": "PM-2025-008",
+  "source": "markdown",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-008",
+   "date": "2025-02-15",
+   "start_time": "10:38",
+   "duration_min": 12,
+   "severity": "SEV3",
+   "origin_service": "bank-api",
+   "root_cause": "Third-party provider outage",
+   "affected_services": [
+    "payouts-service",
+    "settlement-service"
+   ],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-02-15",
+   "start_time": "10:38",
+   "duration_min": 12,
+   "severity": "SEV3",
+   "origin_service": "bank-api",
+   "root_cause": "third_party_outage",
+   "affected_services": [
+    "payouts-service",
+    "settlement-service"
+   ],
+   "detected_by": "alert on error rate"
+  }
+ },
+ {
+  "doc_id": "PM-2025-008",
+  "source": "markdown",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-008",
+   "date": "2025-02-15",
+   "start_time": "10:38",
+   "duration_min": 12,
+   "severity": "SEV3",
+   "origin_service": "bank-api",
+   "root_cause": "Third-party provider outage",
+   "affected_services": [
+    "payouts-service",
+    "settlement-service"
+   ],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-02-15",
+   "start_time": "10:38",
+   "duration_min": 12,
+   "severity": "SEV3",
+   "origin_service": "bank-api",
+   "root_cause": "third_party_outage",
+   "affected_services": [
+    "payouts-service",
+    "settlement-service"
+   ],
+   "detected_by": "alert on error rate"
+  }
+ },
+ {
+  "doc_id": "PM-2025-008",
+  "source": "pdf text layer",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.48,
+  "got": {
+   "incident_id": "PM-2025-008",
+   "date": "2025-02-15",
+   "start_time": "10:38",
+   "duration_min": 12,
+   "severity": "SEV3",
+   "origin_service": "bank-api",
+   "root_cause": "Third-party provider outage",
+   "affected_services": [
+    "payouts-service",
+    "settlement-service"
+   ],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-02-15",
+   "start_time": "10:38",
+   "duration_min": 12,
+   "severity": "SEV3",
+   "origin_service": "bank-api",
+   "root_cause": "third_party_outage",
+   "affected_services": [
+    "payouts-service",
+    "settlement-service"
+   ],
+   "detected_by": "alert on error rate"
+  }
+ },
+ {
+  "doc_id": "PM-2025-008",
+  "source": "pdf text layer",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.48,
+  "got": {
+   "incident_id": "PM-2025-008",
+   "date": "2025-02-15",
+   "start_time": "10:38",
+   "duration_min": 12,
+   "severity": "SEV3",
+   "origin_service": "bank-api",
+   "root_cause": "Third-party provider outage",
+   "affected_services": [
+    "payouts-service",
+    "settlement-service"
+   ],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-02-15",
+   "start_time": "10:38",
+   "duration_min": 12,
+   "severity": "SEV3",
+   "origin_service": "bank-api",
+   "root_cause": "third_party_outage",
+   "affected_services": [
+    "payouts-service",
+    "settlement-service"
+   ],
+   "detected_by": "alert on error rate"
+  }
+ },
+ {
+  "doc_id": "PM-2025-008",
+  "source": "pdf text layer",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "null"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.48,
+  "got": {
+   "incident_id": "PM-2025-008",
+   "date": "2025-02-15",
+   "start_time": "10:38",
+   "duration_min": 12,
+   "severity": "SEV3",
+   "origin_service": "bank-api",
+   "root_cause": "Third-party provider outage",
+   "affected_services": [
+    "payouts-service",
+    "settlement-service"
+   ],
+   "detected_by": null
+  },
+  "gold": {
+   "date": "2025-02-15",
+   "start_time": "10:38",
+   "duration_min": 12,
+   "severity": "SEV3",
+   "origin_service": "bank-api",
+   "root_cause": "third_party_outage",
+   "affected_services": [
+    "payouts-service",
+    "settlement-service"
+   ],
+   "detected_by": "alert on error rate"
+  }
+ },
+ {
+  "doc_id": "PM-2025-011",
+  "source": "markdown",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-011",
+   "date": "2025-03-07",
+   "start_time": "11:38",
+   "duration_min": 63,
+   "severity": "SEV3",
+   "origin_service": "webhook-dispatcher",
+   "root_cause": "Retry storm",
+   "affected_services": [
+    "notifications-worker"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-03-07",
+   "start_time": "11:38",
+   "duration_min": 63,
+   "severity": "SEV3",
+   "origin_service": "webhook-dispatcher",
+   "root_cause": "retry_storm",
+   "affected_services": [
+    "notifications-worker"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-011",
+  "source": "markdown",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-011",
+   "date": "2025-03-07",
+   "start_time": "11:38",
+   "duration_min": 63,
+   "severity": "SEV3",
+   "origin_service": "webhook-dispatcher",
+   "root_cause": "Retry storm",
+   "affected_services": [
+    "notifications-worker"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-03-07",
+   "start_time": "11:38",
+   "duration_min": 63,
+   "severity": "SEV3",
+   "origin_service": "webhook-dispatcher",
+   "root_cause": "retry_storm",
+   "affected_services": [
+    "notifications-worker"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-011",
+  "source": "markdown",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-011",
+   "date": "2025-03-07",
+   "start_time": "11:38",
+   "duration_min": 63,
+   "severity": "SEV3",
+   "origin_service": "webhook-dispatcher",
+   "root_cause": "Retry storm",
+   "affected_services": [
+    "notifications-worker"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-03-07",
+   "start_time": "11:38",
+   "duration_min": 63,
+   "severity": "SEV3",
+   "origin_service": "webhook-dispatcher",
+   "root_cause": "retry_storm",
+   "affected_services": [
+    "notifications-worker"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-011",
+  "source": "pdf text layer",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.41,
+  "got": {
+   "incident_id": "PM-2025-011",
+   "date": "2025-03-07",
+   "start_time": "11:38",
+   "duration_min": 63,
+   "severity": "SEV3",
+   "origin_service": "webhook-dispatcher",
+   "root_cause": "Retry storm",
+   "affected_services": [
+    "notifications-worker"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-03-07",
+   "start_time": "11:38",
+   "duration_min": 63,
+   "severity": "SEV3",
+   "origin_service": "webhook-dispatcher",
+   "root_cause": "retry_storm",
+   "affected_services": [
+    "notifications-worker"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-011",
+  "source": "pdf text layer",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.41,
+  "got": {
+   "incident_id": "PM-2025-011",
+   "date": "2025-03-07",
+   "start_time": "11:38",
+   "duration_min": 63,
+   "severity": "SEV3",
+   "origin_service": "webhook-dispatcher",
+   "root_cause": "Retry storm",
+   "affected_services": [
+    "notifications-worker"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-03-07",
+   "start_time": "11:38",
+   "duration_min": 63,
+   "severity": "SEV3",
+   "origin_service": "webhook-dispatcher",
+   "root_cause": "retry_storm",
+   "affected_services": [
+    "notifications-worker"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-011",
+  "source": "pdf text layer",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.41,
+  "got": {
+   "incident_id": "PM-2025-011",
+   "date": "2025-03-07",
+   "start_time": "11:38",
+   "duration_min": 63,
+   "severity": "SEV3",
+   "origin_service": "webhook-dispatcher",
+   "root_cause": "Retry storm",
+   "affected_services": [
+    "notifications-worker"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-03-07",
+   "start_time": "11:38",
+   "duration_min": 63,
+   "severity": "SEV3",
+   "origin_service": "webhook-dispatcher",
+   "root_cause": "retry_storm",
+   "affected_services": [
+    "notifications-worker"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-016",
+  "source": "markdown",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-016",
+   "date": "2025-04-03",
+   "start_time": "22:51",
+   "duration_min": 47,
+   "severity": "SEV3",
+   "origin_service": "ledger-reconciler",
+   "root_cause": "Overlapping scheduled job runs",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-04-03",
+   "start_time": "22:51",
+   "duration_min": 47,
+   "severity": "SEV3",
+   "origin_service": "ledger-reconciler",
+   "root_cause": "cron_overlap",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-016",
+  "source": "markdown",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-016",
+   "date": "2025-04-03",
+   "start_time": "22:51",
+   "duration_min": 47,
+   "severity": "SEV3",
+   "origin_service": "ledger-reconciler",
+   "root_cause": "Overlapping scheduled job runs",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-04-03",
+   "start_time": "22:51",
+   "duration_min": 47,
+   "severity": "SEV3",
+   "origin_service": "ledger-reconciler",
+   "root_cause": "cron_overlap",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-016",
+  "source": "markdown",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-016",
+   "date": "2025-04-03",
+   "start_time": "22:51",
+   "duration_min": 47,
+   "severity": "SEV3",
+   "origin_service": "ledger-reconciler",
+   "root_cause": "Overlapping scheduled job runs",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-04-03",
+   "start_time": "22:51",
+   "duration_min": 47,
+   "severity": "SEV3",
+   "origin_service": "ledger-reconciler",
+   "root_cause": "cron_overlap",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-016",
+  "source": "pdf text layer",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.25,
+  "got": {
+   "incident_id": "PM-2025-016",
+   "date": "2025-04-03",
+   "start_time": "22:51",
+   "duration_min": 47,
+   "severity": "SEV3",
+   "origin_service": "ledger-reconciler",
+   "root_cause": "Overlapping scheduled job runs",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-04-03",
+   "start_time": "22:51",
+   "duration_min": 47,
+   "severity": "SEV3",
+   "origin_service": "ledger-reconciler",
+   "root_cause": "cron_overlap",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-016",
+  "source": "pdf text layer",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.25,
+  "got": {
+   "incident_id": "PM-2025-016",
+   "date": "2025-04-03",
+   "start_time": "22:51",
+   "duration_min": 47,
+   "severity": "SEV3",
+   "origin_service": "ledger-reconciler",
+   "root_cause": "Overlapping scheduled job runs",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-04-03",
+   "start_time": "22:51",
+   "duration_min": 47,
+   "severity": "SEV3",
+   "origin_service": "ledger-reconciler",
+   "root_cause": "cron_overlap",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-016",
+  "source": "pdf text layer",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.25,
+  "got": {
+   "incident_id": "PM-2025-016",
+   "date": "2025-04-03",
+   "start_time": "22:51",
+   "duration_min": 47,
+   "severity": "SEV3",
+   "origin_service": "ledger-reconciler",
+   "root_cause": "Overlapping scheduled job runs",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-04-03",
+   "start_time": "22:51",
+   "duration_min": 47,
+   "severity": "SEV3",
+   "origin_service": "ledger-reconciler",
+   "root_cause": "cron_overlap",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-017",
+  "source": "markdown",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-017",
+   "date": "2025-04-10",
+   "start_time": "11:51",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "payouts-db",
+   "root_cause": "Disk full",
+   "affected_services": [
+    "payouts-service",
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-04-10",
+   "start_time": "11:51",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "payouts-db",
+   "root_cause": "disk_full",
+   "affected_services": [
+    "payouts-service",
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-017",
+  "source": "markdown",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-017",
+   "date": "2025-04-10",
+   "start_time": "11:51",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "payouts-db",
+   "root_cause": "Disk full",
+   "affected_services": [
+    "payouts-service",
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-04-10",
+   "start_time": "11:51",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "payouts-db",
+   "root_cause": "disk_full",
+   "affected_services": [
+    "payouts-service",
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-017",
+  "source": "markdown",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "null"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-017",
+   "date": "2025-04-10",
+   "start_time": "11:51",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "payouts-db",
+   "root_cause": "Disk full",
+   "affected_services": [
+    "payouts-service",
+    "settlement-service"
+   ],
+   "detected_by": null
+  },
+  "gold": {
+   "date": "2025-04-10",
+   "start_time": "11:51",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "payouts-db",
+   "root_cause": "disk_full",
+   "affected_services": [
+    "payouts-service",
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-017",
+  "source": "pdf text layer",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.45,
+  "got": {
+   "incident_id": "PM-2025-017",
+   "date": "2025-04-10",
+   "start_time": "11:51",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "payouts-db",
+   "root_cause": "Disk full",
+   "affected_services": [
+    "payouts-service",
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-04-10",
+   "start_time": "11:51",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "payouts-db",
+   "root_cause": "disk_full",
+   "affected_services": [
+    "payouts-service",
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-017",
+  "source": "pdf text layer",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.45,
+  "got": {
+   "incident_id": "PM-2025-017",
+   "date": "2025-04-10",
+   "start_time": "11:51",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "payouts-db",
+   "root_cause": "Disk full",
+   "affected_services": [
+    "payouts-service",
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-04-10",
+   "start_time": "11:51",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "payouts-db",
+   "root_cause": "disk_full",
+   "affected_services": [
+    "payouts-service",
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-017",
+  "source": "pdf text layer",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "null"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.45,
+  "got": {
+   "incident_id": "PM-2025-017",
+   "date": "2025-04-10",
+   "start_time": "11:51",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "payouts-db",
+   "root_cause": "Disk full",
+   "affected_services": [
+    "payouts-service",
+    "settlement-service"
+   ],
+   "detected_by": null
+  },
+  "gold": {
+   "date": "2025-04-10",
+   "start_time": "11:51",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "payouts-db",
+   "root_cause": "disk_full",
+   "affected_services": [
+    "payouts-service",
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-023",
+  "source": "markdown",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-023",
+   "date": "2025-05-15",
+   "start_time": "10:07",
+   "duration_min": 120,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "Rate limited by a provider",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-05-15",
+   "start_time": "10:07",
+   "duration_min": 120,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "provider_rate_limit",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-023",
+  "source": "markdown",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-023",
+   "date": "2025-05-15",
+   "start_time": "10:07",
+   "duration_min": 120,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "Rate limited by a provider",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-05-15",
+   "start_time": "10:07",
+   "duration_min": 120,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "provider_rate_limit",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-023",
+  "source": "markdown",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "null"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-023",
+   "date": "2025-05-15",
+   "start_time": "10:07",
+   "duration_min": 120,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "Rate limited by a provider",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": null
+  },
+  "gold": {
+   "date": "2025-05-15",
+   "start_time": "10:07",
+   "duration_min": 120,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "provider_rate_limit",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-023",
+  "source": "pdf text layer",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.41,
+  "got": {
+   "incident_id": "PM-2025-023",
+   "date": "2025-05-15",
+   "start_time": "10:07",
+   "duration_min": 120,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "Rate limited by a provider",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-05-15",
+   "start_time": "10:07",
+   "duration_min": 120,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "provider_rate_limit",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-023",
+  "source": "pdf text layer",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.41,
+  "got": {
+   "incident_id": "PM-2025-023",
+   "date": "2025-05-15",
+   "start_time": "10:07",
+   "duration_min": 120,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "Rate limited by a provider",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-05-15",
+   "start_time": "10:07",
+   "duration_min": 120,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "provider_rate_limit",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-023",
+  "source": "pdf text layer",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "null"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.41,
+  "got": {
+   "incident_id": "PM-2025-023",
+   "date": "2025-05-15",
+   "start_time": "10:07",
+   "duration_min": 120,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "Rate limited by a provider",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": null
+  },
+  "gold": {
+   "date": "2025-05-15",
+   "start_time": "10:07",
+   "duration_min": 120,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "provider_rate_limit",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-024",
+  "source": "markdown",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-024",
+   "date": "2025-05-20",
+   "start_time": "15:45",
+   "duration_min": 63,
+   "severity": "SEV2",
+   "origin_service": "feature-flags",
+   "root_cause": "Feature flag misconfiguration",
+   "affected_services": [
+    "api-gateway",
+    "checkout-service"
+   ],
+   "detected_by": "support ticket spike"
+  },
+  "gold": {
+   "date": "2025-05-20",
+   "start_time": "15:45",
+   "duration_min": 63,
+   "severity": "SEV2",
+   "origin_service": "feature-flags",
+   "root_cause": "feature_flag_misconfig",
+   "affected_services": [
+    "api-gateway",
+    "checkout-service"
+   ],
+   "detected_by": "support ticket spike"
+  }
+ },
+ {
+  "doc_id": "PM-2025-024",
+  "source": "markdown",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-024",
+   "date": "2025-05-20",
+   "start_time": "15:45",
+   "duration_min": 63,
+   "severity": "SEV2",
+   "origin_service": "feature-flags",
+   "root_cause": "Feature flag misconfiguration",
+   "affected_services": [
+    "api-gateway",
+    "checkout-service"
+   ],
+   "detected_by": "support ticket spike"
+  },
+  "gold": {
+   "date": "2025-05-20",
+   "start_time": "15:45",
+   "duration_min": 63,
+   "severity": "SEV2",
+   "origin_service": "feature-flags",
+   "root_cause": "feature_flag_misconfig",
+   "affected_services": [
+    "api-gateway",
+    "checkout-service"
+   ],
+   "detected_by": "support ticket spike"
+  }
+ },
+ {
+  "doc_id": "PM-2025-024",
+  "source": "markdown",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "null"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-024",
+   "date": "2025-05-20",
+   "start_time": "15:45",
+   "duration_min": 63,
+   "severity": "SEV2",
+   "origin_service": "feature-flags",
+   "root_cause": "Feature flag misconfiguration",
+   "affected_services": [
+    "api-gateway",
+    "checkout-service"
+   ],
+   "detected_by": null
+  },
+  "gold": {
+   "date": "2025-05-20",
+   "start_time": "15:45",
+   "duration_min": 63,
+   "severity": "SEV2",
+   "origin_service": "feature-flags",
+   "root_cause": "feature_flag_misconfig",
+   "affected_services": [
+    "api-gateway",
+    "checkout-service"
+   ],
+   "detected_by": "support ticket spike"
+  }
+ },
+ {
+  "doc_id": "PM-2025-024",
+  "source": "pdf text layer",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.43,
+  "got": {
+   "incident_id": "PM-2025-024",
+   "date": "2025-05-20",
+   "start_time": "15:45",
+   "duration_min": 63,
+   "severity": "SEV2",
+   "origin_service": "feature-flags",
+   "root_cause": "Feature flag misconfiguration",
+   "affected_services": [
+    "api-gateway",
+    "checkout-service"
+   ],
+   "detected_by": "support ticket spike"
+  },
+  "gold": {
+   "date": "2025-05-20",
+   "start_time": "15:45",
+   "duration_min": 63,
+   "severity": "SEV2",
+   "origin_service": "feature-flags",
+   "root_cause": "feature_flag_misconfig",
+   "affected_services": [
+    "api-gateway",
+    "checkout-service"
+   ],
+   "detected_by": "support ticket spike"
+  }
+ },
+ {
+  "doc_id": "PM-2025-024",
+  "source": "pdf text layer",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.43,
+  "got": {
+   "incident_id": "PM-2025-024",
+   "date": "2025-05-20",
+   "start_time": "15:45",
+   "duration_min": 63,
+   "severity": "SEV2",
+   "origin_service": "feature-flags",
+   "root_cause": "Feature flag misconfiguration",
+   "affected_services": [
+    "api-gateway",
+    "checkout-service"
+   ],
+   "detected_by": "support ticket spike"
+  },
+  "gold": {
+   "date": "2025-05-20",
+   "start_time": "15:45",
+   "duration_min": 63,
+   "severity": "SEV2",
+   "origin_service": "feature-flags",
+   "root_cause": "feature_flag_misconfig",
+   "affected_services": [
+    "api-gateway",
+    "checkout-service"
+   ],
+   "detected_by": "support ticket spike"
+  }
+ },
+ {
+  "doc_id": "PM-2025-024",
+  "source": "pdf text layer",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "null"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.43,
+  "got": {
+   "incident_id": "PM-2025-024",
+   "date": "2025-05-20",
+   "start_time": "15:45",
+   "duration_min": 63,
+   "severity": "SEV2",
+   "origin_service": "feature-flags",
+   "root_cause": "Feature flag misconfiguration",
+   "affected_services": [
+    "api-gateway",
+    "checkout-service"
+   ],
+   "detected_by": null
+  },
+  "gold": {
+   "date": "2025-05-20",
+   "start_time": "15:45",
+   "duration_min": 63,
+   "severity": "SEV2",
+   "origin_service": "feature-flags",
+   "root_cause": "feature_flag_misconfig",
+   "affected_services": [
+    "api-gateway",
+    "checkout-service"
+   ],
+   "detected_by": "support ticket spike"
+  }
+ },
+ {
+  "doc_id": "PM-2025-030",
+  "source": "markdown",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-030",
+   "date": "2025-06-25",
+   "start_time": "17:38",
+   "duration_min": 25,
+   "severity": "SEV3",
+   "origin_service": "chargeback-service",
+   "root_cause": "Kafka consumer lag",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-06-25",
+   "start_time": "17:38",
+   "duration_min": 25,
+   "severity": "SEV3",
+   "origin_service": "chargeback-service",
+   "root_cause": "kafka_consumer_lag",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  }
+ },
+ {
+  "doc_id": "PM-2025-030",
+  "source": "markdown",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-030",
+   "date": "2025-06-25",
+   "start_time": "17:38",
+   "duration_min": 25,
+   "severity": "SEV3",
+   "origin_service": "chargeback-service",
+   "root_cause": "Kafka consumer lag",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-06-25",
+   "start_time": "17:38",
+   "duration_min": 25,
+   "severity": "SEV3",
+   "origin_service": "chargeback-service",
+   "root_cause": "kafka_consumer_lag",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  }
+ },
+ {
+  "doc_id": "PM-2025-030",
+  "source": "markdown",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-030",
+   "date": "2025-06-25",
+   "start_time": "17:38",
+   "duration_min": 25,
+   "severity": "SEV3",
+   "origin_service": "chargeback-service",
+   "root_cause": "Kafka consumer lag",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-06-25",
+   "start_time": "17:38",
+   "duration_min": 25,
+   "severity": "SEV3",
+   "origin_service": "chargeback-service",
+   "root_cause": "kafka_consumer_lag",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  }
+ },
+ {
+  "doc_id": "PM-2025-030",
+  "source": "pdf text layer",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.4,
+  "got": {
+   "incident_id": "PM-2025-030",
+   "date": "2025-06-25",
+   "start_time": "17:38",
+   "duration_min": 25,
+   "severity": "SEV3",
+   "origin_service": "chargeback-service",
+   "root_cause": "Kafka consumer lag",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-06-25",
+   "start_time": "17:38",
+   "duration_min": 25,
+   "severity": "SEV3",
+   "origin_service": "chargeback-service",
+   "root_cause": "kafka_consumer_lag",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  }
+ },
+ {
+  "doc_id": "PM-2025-030",
+  "source": "pdf text layer",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.4,
+  "got": {
+   "incident_id": "PM-2025-030",
+   "date": "2025-06-25",
+   "start_time": "17:38",
+   "duration_min": 25,
+   "severity": "SEV3",
+   "origin_service": "chargeback-service",
+   "root_cause": "Kafka consumer lag",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-06-25",
+   "start_time": "17:38",
+   "duration_min": 25,
+   "severity": "SEV3",
+   "origin_service": "chargeback-service",
+   "root_cause": "kafka_consumer_lag",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  }
+ },
+ {
+  "doc_id": "PM-2025-030",
+  "source": "pdf text layer",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.4,
+  "got": {
+   "incident_id": "PM-2025-030",
+   "date": "2025-06-25",
+   "start_time": "17:38",
+   "duration_min": 25,
+   "severity": "SEV3",
+   "origin_service": "chargeback-service",
+   "root_cause": "Kafka consumer lag",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-06-25",
+   "start_time": "17:38",
+   "duration_min": 25,
+   "severity": "SEV3",
+   "origin_service": "chargeback-service",
+   "root_cause": "kafka_consumer_lag",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  }
+ },
+ {
+  "doc_id": "PM-2025-031",
+  "source": "markdown",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-031",
+   "date": "2025-06-30",
+   "start_time": "16:45",
+   "duration_min": 25,
+   "severity": "SEV2",
+   "origin_service": "api-gateway",
+   "root_cause": "Bad configuration in a deploy",
+   "affected_services": [
+    "merchant-dashboard"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-06-30",
+   "start_time": "16:45",
+   "duration_min": 25,
+   "severity": "SEV2",
+   "origin_service": "api-gateway",
+   "root_cause": "bad_config_deploy",
+   "affected_services": [
+    "merchant-dashboard"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-031",
+  "source": "markdown",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-031",
+   "date": "2025-06-30",
+   "start_time": "16:45",
+   "duration_min": 25,
+   "severity": "SEV2",
+   "origin_service": "api-gateway",
+   "root_cause": "Bad configuration in a deploy",
+   "affected_services": [
+    "merchant-dashboard"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-06-30",
+   "start_time": "16:45",
+   "duration_min": 25,
+   "severity": "SEV2",
+   "origin_service": "api-gateway",
+   "root_cause": "bad_config_deploy",
+   "affected_services": [
+    "merchant-dashboard"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-031",
+  "source": "markdown",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-031",
+   "date": "2025-06-30",
+   "start_time": "16:45",
+   "duration_min": 25,
+   "severity": "SEV2",
+   "origin_service": "api-gateway",
+   "root_cause": "Bad configuration in a deploy",
+   "affected_services": [
+    "merchant-dashboard"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-06-30",
+   "start_time": "16:45",
+   "duration_min": 25,
+   "severity": "SEV2",
+   "origin_service": "api-gateway",
+   "root_cause": "bad_config_deploy",
+   "affected_services": [
+    "merchant-dashboard"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-031",
+  "source": "pdf text layer",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.43,
+  "got": {
+   "incident_id": "PM-2025-031",
+   "date": "2025-06-30",
+   "start_time": "16:45",
+   "duration_min": 25,
+   "severity": "SEV2",
+   "origin_service": "api-gateway",
+   "root_cause": "Bad configuration in a deploy",
+   "affected_services": [
+    "merchant-dashboard"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-06-30",
+   "start_time": "16:45",
+   "duration_min": 25,
+   "severity": "SEV2",
+   "origin_service": "api-gateway",
+   "root_cause": "bad_config_deploy",
+   "affected_services": [
+    "merchant-dashboard"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-031",
+  "source": "pdf text layer",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.43,
+  "got": {
+   "incident_id": "PM-2025-031",
+   "date": "2025-06-30",
+   "start_time": "16:45",
+   "duration_min": 25,
+   "severity": "SEV2",
+   "origin_service": "api-gateway",
+   "root_cause": "Bad configuration in a deploy",
+   "affected_services": [
+    "merchant-dashboard"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-06-30",
+   "start_time": "16:45",
+   "duration_min": 25,
+   "severity": "SEV2",
+   "origin_service": "api-gateway",
+   "root_cause": "bad_config_deploy",
+   "affected_services": [
+    "merchant-dashboard"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-031",
+  "source": "pdf text layer",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.43,
+  "got": {
+   "incident_id": "PM-2025-031",
+   "date": "2025-06-30",
+   "start_time": "16:45",
+   "duration_min": 25,
+   "severity": "SEV2",
+   "origin_service": "api-gateway",
+   "root_cause": "Bad configuration in a deploy",
+   "affected_services": [
+    "merchant-dashboard"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-06-30",
+   "start_time": "16:45",
+   "duration_min": 25,
+   "severity": "SEV2",
+   "origin_service": "api-gateway",
+   "root_cause": "bad_config_deploy",
+   "affected_services": [
+    "merchant-dashboard"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-034",
+  "source": "markdown",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-034",
+   "date": "2025-07-18",
+   "start_time": "01:45",
+   "duration_min": 63,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "Database connection pool exhaustion",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-07-18",
+   "start_time": "01:45",
+   "duration_min": 63,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "connection_pool_exhaustion",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-034",
+  "source": "markdown",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-034",
+   "date": "2025-07-18",
+   "start_time": "01:45",
+   "duration_min": 63,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "Database connection pool exhaustion",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-07-18",
+   "start_time": "01:45",
+   "duration_min": 63,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "connection_pool_exhaustion",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-034",
+  "source": "markdown",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-034",
+   "date": "2025-07-18",
+   "start_time": "01:45",
+   "duration_min": 63,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "Database connection pool exhaustion",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-07-18",
+   "start_time": "01:45",
+   "duration_min": 63,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "connection_pool_exhaustion",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-034",
+  "source": "pdf text layer",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.46,
+  "got": {
+   "incident_id": "PM-2025-034",
+   "date": "2025-07-18",
+   "start_time": "01:45",
+   "duration_min": 63,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "Database connection pool exhaustion",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-07-18",
+   "start_time": "01:45",
+   "duration_min": 63,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "connection_pool_exhaustion",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-034",
+  "source": "pdf text layer",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.46,
+  "got": {
+   "incident_id": "PM-2025-034",
+   "date": "2025-07-18",
+   "start_time": "01:45",
+   "duration_min": 63,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "Database connection pool exhaustion",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-07-18",
+   "start_time": "01:45",
+   "duration_min": 63,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "connection_pool_exhaustion",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-034",
+  "source": "pdf text layer",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.46,
+  "got": {
+   "incident_id": "PM-2025-034",
+   "date": "2025-07-18",
+   "start_time": "01:45",
+   "duration_min": 63,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "Database connection pool exhaustion",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-07-18",
+   "start_time": "01:45",
+   "duration_min": 63,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "connection_pool_exhaustion",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-040",
+  "source": "markdown",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-040",
+   "date": "2025-08-23",
+   "start_time": "01:51",
+   "duration_min": 18,
+   "severity": "SEV2",
+   "origin_service": "checkout-service",
+   "root_cause": "Feature flag misconfiguration",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-08-23",
+   "start_time": "01:51",
+   "duration_min": 18,
+   "severity": "SEV2",
+   "origin_service": "checkout-service",
+   "root_cause": "feature_flag_misconfig",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-040",
+  "source": "markdown",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-040",
+   "date": "2025-08-23",
+   "start_time": "01:51",
+   "duration_min": 18,
+   "severity": "SEV2",
+   "origin_service": "checkout-service",
+   "root_cause": "Feature flag misconfiguration",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-08-23",
+   "start_time": "01:51",
+   "duration_min": 18,
+   "severity": "SEV2",
+   "origin_service": "checkout-service",
+   "root_cause": "feature_flag_misconfig",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-040",
+  "source": "markdown",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "null"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-040",
+   "date": "2025-08-23",
+   "start_time": "01:51",
+   "duration_min": 18,
+   "severity": "SEV2",
+   "origin_service": "checkout-service",
+   "root_cause": "Feature flag misconfiguration",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": null
+  },
+  "gold": {
+   "date": "2025-08-23",
+   "start_time": "01:51",
+   "duration_min": 18,
+   "severity": "SEV2",
+   "origin_service": "checkout-service",
+   "root_cause": "feature_flag_misconfig",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-040",
+  "source": "pdf text layer",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.53,
+  "got": {
+   "incident_id": "PM-2025-040",
+   "date": "2025-08-23",
+   "start_time": "01:51",
+   "duration_min": 18,
+   "severity": "SEV2",
+   "origin_service": "checkout-service",
+   "root_cause": "Feature flag misconfiguration",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-08-23",
+   "start_time": "01:51",
+   "duration_min": 18,
+   "severity": "SEV2",
+   "origin_service": "checkout-service",
+   "root_cause": "feature_flag_misconfig",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-040",
+  "source": "pdf text layer",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.53,
+  "got": {
+   "incident_id": "PM-2025-040",
+   "date": "2025-08-23",
+   "start_time": "01:51",
+   "duration_min": 18,
+   "severity": "SEV2",
+   "origin_service": "checkout-service",
+   "root_cause": "Feature flag misconfiguration",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-08-23",
+   "start_time": "01:51",
+   "duration_min": 18,
+   "severity": "SEV2",
+   "origin_service": "checkout-service",
+   "root_cause": "feature_flag_misconfig",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-040",
+  "source": "pdf text layer",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "null"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.53,
+  "got": {
+   "incident_id": "PM-2025-040",
+   "date": "2025-08-23",
+   "start_time": "01:51",
+   "duration_min": 18,
+   "severity": "SEV2",
+   "origin_service": "checkout-service",
+   "root_cause": "Feature flag misconfiguration",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": null
+  },
+  "gold": {
+   "date": "2025-08-23",
+   "start_time": "01:51",
+   "duration_min": 18,
+   "severity": "SEV2",
+   "origin_service": "checkout-service",
+   "root_cause": "feature_flag_misconfig",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-042",
+  "source": "markdown",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-042",
+   "date": "2025-09-03",
+   "start_time": "22:15",
+   "duration_min": 120,
+   "severity": "SEV3",
+   "origin_service": "merchant-dashboard",
+   "root_cause": "Retry storm",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-09-03",
+   "start_time": "22:15",
+   "duration_min": 120,
+   "severity": "SEV3",
+   "origin_service": "merchant-dashboard",
+   "root_cause": "retry_storm",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-042",
+  "source": "markdown",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-042",
+   "date": "2025-09-03",
+   "start_time": "22:15",
+   "duration_min": 120,
+   "severity": "SEV3",
+   "origin_service": "merchant-dashboard",
+   "root_cause": "Retry storm",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-09-03",
+   "start_time": "22:15",
+   "duration_min": 120,
+   "severity": "SEV3",
+   "origin_service": "merchant-dashboard",
+   "root_cause": "retry_storm",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-042",
+  "source": "markdown",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-042",
+   "date": "2025-09-03",
+   "start_time": "22:15",
+   "duration_min": 120,
+   "severity": "SEV3",
+   "origin_service": "merchant-dashboard",
+   "root_cause": "Retry storm",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-09-03",
+   "start_time": "22:15",
+   "duration_min": 120,
+   "severity": "SEV3",
+   "origin_service": "merchant-dashboard",
+   "root_cause": "retry_storm",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-042",
+  "source": "pdf text layer",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.24,
+  "got": {
+   "incident_id": "PM-2025-042",
+   "date": "2025-09-03",
+   "start_time": "22:15",
+   "duration_min": 120,
+   "severity": "SEV3",
+   "origin_service": "merchant-dashboard",
+   "root_cause": "Retry storm",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-09-03",
+   "start_time": "22:15",
+   "duration_min": 120,
+   "severity": "SEV3",
+   "origin_service": "merchant-dashboard",
+   "root_cause": "retry_storm",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-042",
+  "source": "pdf text layer",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.24,
+  "got": {
+   "incident_id": "PM-2025-042",
+   "date": "2025-09-03",
+   "start_time": "22:15",
+   "duration_min": 120,
+   "severity": "SEV3",
+   "origin_service": "merchant-dashboard",
+   "root_cause": "Retry storm",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-09-03",
+   "start_time": "22:15",
+   "duration_min": 120,
+   "severity": "SEV3",
+   "origin_service": "merchant-dashboard",
+   "root_cause": "retry_storm",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-042",
+  "source": "pdf text layer",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.24,
+  "got": {
+   "incident_id": "PM-2025-042",
+   "date": "2025-09-03",
+   "start_time": "22:15",
+   "duration_min": 120,
+   "severity": "SEV3",
+   "origin_service": "merchant-dashboard",
+   "root_cause": "Retry storm",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-09-03",
+   "start_time": "22:15",
+   "duration_min": 120,
+   "severity": "SEV3",
+   "origin_service": "merchant-dashboard",
+   "root_cause": "retry_storm",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-045",
+  "source": "markdown",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-045",
+   "date": "2025-09-21",
+   "start_time": "02:45",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "notification-service",
+   "root_cause": "Kafka consumer lag",
+   "affected_services": [],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-09-21",
+   "start_time": "02:45",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "notification-service",
+   "root_cause": "kafka_consumer_lag",
+   "affected_services": [],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-045",
+  "source": "markdown",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-045",
+   "date": "2025-09-21",
+   "start_time": "02:45",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "notification-service",
+   "root_cause": "Kafka consumer lag",
+   "affected_services": [],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-09-21",
+   "start_time": "02:45",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "notification-service",
+   "root_cause": "kafka_consumer_lag",
+   "affected_services": [],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-045",
+  "source": "markdown",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-045",
+   "date": "2025-09-21",
+   "start_time": "02:45",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "notification-service",
+   "root_cause": "Kafka consumer lag",
+   "affected_services": [],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-09-21",
+   "start_time": "02:45",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "notification-service",
+   "root_cause": "kafka_consumer_lag",
+   "affected_services": [],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-045",
+  "source": "pdf text layer",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.4,
+  "got": {
+   "incident_id": "PM-2025-045",
+   "date": "2025-09-21",
+   "start_time": "02:45",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "notification-service",
+   "root_cause": "Kafka consumer lag",
+   "affected_services": [],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-09-21",
+   "start_time": "02:45",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "notification-service",
+   "root_cause": "kafka_consumer_lag",
+   "affected_services": [],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-045",
+  "source": "pdf text layer",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.4,
+  "got": {
+   "incident_id": "PM-2025-045",
+   "date": "2025-09-21",
+   "start_time": "02:45",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "notification-service",
+   "root_cause": "Kafka consumer lag",
+   "affected_services": [],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-09-21",
+   "start_time": "02:45",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "notification-service",
+   "root_cause": "kafka_consumer_lag",
+   "affected_services": [],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-045",
+  "source": "pdf text layer",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.4,
+  "got": {
+   "incident_id": "PM-2025-045",
+   "date": "2025-09-21",
+   "start_time": "02:45",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "notification-service",
+   "root_cause": "Kafka consumer lag",
+   "affected_services": [],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-09-21",
+   "start_time": "02:45",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "notification-service",
+   "root_cause": "kafka_consumer_lag",
+   "affected_services": [],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-048",
+  "source": "markdown",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-048",
+   "date": "2025-10-07",
+   "start_time": "12:22",
+   "duration_min": 25,
+   "severity": "SEV1",
+   "origin_service": "payment-gateway",
+   "root_cause": "Expired TLS certificate",
+   "affected_services": [
+    "chargeback-service",
+    "checkout-service",
+    "payments-service",
+    "refunds-service"
+   ],
+   "detected_by": "support ticket spike"
+  },
+  "gold": {
+   "date": "2025-10-07",
+   "start_time": "12:22",
+   "duration_min": 25,
+   "severity": "SEV1",
+   "origin_service": "payment-gateway",
+   "root_cause": "expired_tls_certificate",
+   "affected_services": [
+    "chargeback-service",
+    "checkout-service",
+    "payments-service",
+    "refunds-service"
+   ],
+   "detected_by": "support ticket spike"
+  }
+ },
+ {
+  "doc_id": "PM-2025-048",
+  "source": "markdown",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-048",
+   "date": "2025-10-07",
+   "start_time": "12:22",
+   "duration_min": 25,
+   "severity": "SEV1",
+   "origin_service": "payment-gateway",
+   "root_cause": "Expired TLS certificate",
+   "affected_services": [
+    "chargeback-service",
+    "checkout-service",
+    "payments-service",
+    "refunds-service"
+   ],
+   "detected_by": "support ticket spike"
+  },
+  "gold": {
+   "date": "2025-10-07",
+   "start_time": "12:22",
+   "duration_min": 25,
+   "severity": "SEV1",
+   "origin_service": "payment-gateway",
+   "root_cause": "expired_tls_certificate",
+   "affected_services": [
+    "chargeback-service",
+    "checkout-service",
+    "payments-service",
+    "refunds-service"
+   ],
+   "detected_by": "support ticket spike"
+  }
+ },
+ {
+  "doc_id": "PM-2025-048",
+  "source": "markdown",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "null"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-048",
+   "date": "2025-10-07",
+   "start_time": "12:22",
+   "duration_min": 25,
+   "severity": "SEV1",
+   "origin_service": "payment-gateway",
+   "root_cause": "Expired TLS certificate",
+   "affected_services": [
+    "chargeback-service",
+    "checkout-service",
+    "payments-service",
+    "refunds-service"
+   ],
+   "detected_by": null
+  },
+  "gold": {
+   "date": "2025-10-07",
+   "start_time": "12:22",
+   "duration_min": 25,
+   "severity": "SEV1",
+   "origin_service": "payment-gateway",
+   "root_cause": "expired_tls_certificate",
+   "affected_services": [
+    "chargeback-service",
+    "checkout-service",
+    "payments-service",
+    "refunds-service"
+   ],
+   "detected_by": "support ticket spike"
+  }
+ },
+ {
+  "doc_id": "PM-2025-048",
+  "source": "pdf text layer",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.36,
+  "got": {
+   "incident_id": "PM-2025-048",
+   "date": "2025-10-07",
+   "start_time": "12:22",
+   "duration_min": 25,
+   "severity": "SEV1",
+   "origin_service": "payment-gateway",
+   "root_cause": "Expired TLS certificate",
+   "affected_services": [
+    "chargeback-service",
+    "checkout-service",
+    "payments-service",
+    "refunds-service"
+   ],
+   "detected_by": "support ticket spike"
+  },
+  "gold": {
+   "date": "2025-10-07",
+   "start_time": "12:22",
+   "duration_min": 25,
+   "severity": "SEV1",
+   "origin_service": "payment-gateway",
+   "root_cause": "expired_tls_certificate",
+   "affected_services": [
+    "chargeback-service",
+    "checkout-service",
+    "payments-service",
+    "refunds-service"
+   ],
+   "detected_by": "support ticket spike"
+  }
+ },
+ {
+  "doc_id": "PM-2025-048",
+  "source": "pdf text layer",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.36,
+  "got": {
+   "incident_id": "PM-2025-048",
+   "date": "2025-10-07",
+   "start_time": "12:22",
+   "duration_min": 25,
+   "severity": "SEV1",
+   "origin_service": "payment-gateway",
+   "root_cause": "Expired TLS certificate",
+   "affected_services": [
+    "chargeback-service",
+    "checkout-service",
+    "payments-service",
+    "refunds-service"
+   ],
+   "detected_by": "support ticket spike"
+  },
+  "gold": {
+   "date": "2025-10-07",
+   "start_time": "12:22",
+   "duration_min": 25,
+   "severity": "SEV1",
+   "origin_service": "payment-gateway",
+   "root_cause": "expired_tls_certificate",
+   "affected_services": [
+    "chargeback-service",
+    "checkout-service",
+    "payments-service",
+    "refunds-service"
+   ],
+   "detected_by": "support ticket spike"
+  }
+ },
+ {
+  "doc_id": "PM-2025-048",
+  "source": "pdf text layer",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "null"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.36,
+  "got": {
+   "incident_id": "PM-2025-048",
+   "date": "2025-10-07",
+   "start_time": "12:22",
+   "duration_min": 25,
+   "severity": "SEV1",
+   "origin_service": "payment-gateway",
+   "root_cause": "Expired TLS certificate",
+   "affected_services": [
+    "chargeback-service",
+    "checkout-service",
+    "payments-service",
+    "refunds-service"
+   ],
+   "detected_by": null
+  },
+  "gold": {
+   "date": "2025-10-07",
+   "start_time": "12:22",
+   "duration_min": 25,
+   "severity": "SEV1",
+   "origin_service": "payment-gateway",
+   "root_cause": "expired_tls_certificate",
+   "affected_services": [
+    "chargeback-service",
+    "checkout-service",
+    "payments-service",
+    "refunds-service"
+   ],
+   "detected_by": "support ticket spike"
+  }
+ },
+ {
+  "doc_id": "PM-2025-051",
+  "source": "markdown",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-051",
+   "date": "2025-10-26",
+   "start_time": "00:15",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "webhook-dispatcher",
+   "root_cause": "Bad configuration in a deploy",
+   "affected_services": [
+    "notifications-worker"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-10-26",
+   "start_time": "00:15",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "webhook-dispatcher",
+   "root_cause": "bad_config_deploy",
+   "affected_services": [
+    "notifications-worker"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-051",
+  "source": "markdown",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-051",
+   "date": "2025-10-26",
+   "start_time": "00:15",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "webhook-dispatcher",
+   "root_cause": "Bad configuration in a deploy",
+   "affected_services": [
+    "notifications-worker"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-10-26",
+   "start_time": "00:15",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "webhook-dispatcher",
+   "root_cause": "bad_config_deploy",
+   "affected_services": [
+    "notifications-worker"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-051",
+  "source": "markdown",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-051",
+   "date": "2025-10-26",
+   "start_time": "00:15",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "webhook-dispatcher",
+   "root_cause": "Bad configuration in a deploy",
+   "affected_services": [
+    "notifications-worker"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-10-26",
+   "start_time": "00:15",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "webhook-dispatcher",
+   "root_cause": "bad_config_deploy",
+   "affected_services": [
+    "notifications-worker"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-051",
+  "source": "pdf text layer",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.39,
+  "got": {
+   "incident_id": "PM-2025-051",
+   "date": "2025-10-26",
+   "start_time": "00:15",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "webhook-dispatcher",
+   "root_cause": "Bad configuration in a deploy",
+   "affected_services": [
+    "notifications-worker"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-10-26",
+   "start_time": "00:15",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "webhook-dispatcher",
+   "root_cause": "bad_config_deploy",
+   "affected_services": [
+    "notifications-worker"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-051",
+  "source": "pdf text layer",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.39,
+  "got": {
+   "incident_id": "PM-2025-051",
+   "date": "2025-10-26",
+   "start_time": "00:15",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "webhook-dispatcher",
+   "root_cause": "Bad configuration in a deploy",
+   "affected_services": [
+    "notifications-worker"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-10-26",
+   "start_time": "00:15",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "webhook-dispatcher",
+   "root_cause": "bad_config_deploy",
+   "affected_services": [
+    "notifications-worker"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-051",
+  "source": "pdf text layer",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.39,
+  "got": {
+   "incident_id": "PM-2025-051",
+   "date": "2025-10-26",
+   "start_time": "00:15",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "webhook-dispatcher",
+   "root_cause": "Bad configuration in a deploy",
+   "affected_services": [
+    "notifications-worker"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-10-26",
+   "start_time": "00:15",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "webhook-dispatcher",
+   "root_cause": "bad_config_deploy",
+   "affected_services": [
+    "notifications-worker"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-052",
+  "source": "markdown",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-052",
+   "date": "2025-10-30",
+   "start_time": "12:15",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "notification-service",
+   "root_cause": "Kafka consumer lag",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-10-30",
+   "start_time": "12:15",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "notification-service",
+   "root_cause": "kafka_consumer_lag",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-052",
+  "source": "markdown",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-052",
+   "date": "2025-10-30",
+   "start_time": "12:15",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "notification-service",
+   "root_cause": "Kafka consumer lag",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-10-30",
+   "start_time": "12:15",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "notification-service",
+   "root_cause": "kafka_consumer_lag",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-052",
+  "source": "markdown",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "null"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-052",
+   "date": "2025-10-30",
+   "start_time": "12:15",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "notification-service",
+   "root_cause": "Kafka consumer lag",
+   "affected_services": [],
+   "detected_by": null
+  },
+  "gold": {
+   "date": "2025-10-30",
+   "start_time": "12:15",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "notification-service",
+   "root_cause": "kafka_consumer_lag",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-052",
+  "source": "pdf text layer",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.41,
+  "got": {
+   "incident_id": "PM-2025-052",
+   "date": "2025-10-30",
+   "start_time": "12:15",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "notification-service",
+   "root_cause": "Kafka consumer lag",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-10-30",
+   "start_time": "12:15",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "notification-service",
+   "root_cause": "kafka_consumer_lag",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-052",
+  "source": "pdf text layer",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "wrong"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.41,
+  "got": {
+   "incident_id": "PM-2025-052",
+   "date": "2025-10-30",
+   "start_time": "12:15",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "notification-service",
+   "root_cause": "Kafka consumer lag",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-10-30",
+   "start_time": "12:15",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "notification-service",
+   "root_cause": "kafka_consumer_lag",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-052",
+  "source": "pdf text layer",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "wrong"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.41,
+  "got": {
+   "incident_id": "PM-2025-052",
+   "date": "2025-10-30",
+   "start_time": "12:15",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "notification-service",
+   "root_cause": "Kafka consumer lag",
+   "affected_services": [],
+   "detected_by": "alert on latency SLO"
+  },
+  "gold": {
+   "date": "2025-10-30",
+   "start_time": "12:15",
+   "duration_min": 190,
+   "severity": "SEV3",
+   "origin_service": "notification-service",
+   "root_cause": "kafka_consumer_lag",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-053",
+  "source": "markdown",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-053",
+   "date": "2025-11-05",
+   "start_time": "03:51",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "refunds-service",
+   "root_cause": "Retry storm",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-11-05",
+   "start_time": "03:51",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "refunds-service",
+   "root_cause": "retry_storm",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  }
+ },
+ {
+  "doc_id": "PM-2025-053",
+  "source": "markdown",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-053",
+   "date": "2025-11-05",
+   "start_time": "03:51",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "refunds-service",
+   "root_cause": "Retry storm",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-11-05",
+   "start_time": "03:51",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "refunds-service",
+   "root_cause": "retry_storm",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  }
+ },
+ {
+  "doc_id": "PM-2025-053",
+  "source": "markdown",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "null",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-053",
+   "date": null,
+   "start_time": "03:51",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "refunds-service",
+   "root_cause": "Retry storm",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-11-05",
+   "start_time": "03:51",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "refunds-service",
+   "root_cause": "retry_storm",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  }
+ },
+ {
+  "doc_id": "PM-2025-053",
+  "source": "pdf text layer",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.39,
+  "got": {
+   "incident_id": "PM-2025-053",
+   "date": "2025-11-05",
+   "start_time": "03:51",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "refunds-service",
+   "root_cause": "Retry storm",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-11-05",
+   "start_time": "03:51",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "refunds-service",
+   "root_cause": "retry_storm",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  }
+ },
+ {
+  "doc_id": "PM-2025-053",
+  "source": "pdf text layer",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.39,
+  "got": {
+   "incident_id": "PM-2025-053",
+   "date": "2025-11-05",
+   "start_time": "03:51",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "refunds-service",
+   "root_cause": "Retry storm",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-11-05",
+   "start_time": "03:51",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "refunds-service",
+   "root_cause": "retry_storm",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  }
+ },
+ {
+  "doc_id": "PM-2025-053",
+  "source": "pdf text layer",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "null",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.39,
+  "got": {
+   "incident_id": "PM-2025-053",
+   "date": null,
+   "start_time": "03:51",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "refunds-service",
+   "root_cause": "Retry storm",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-11-05",
+   "start_time": "03:51",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "refunds-service",
+   "root_cause": "retry_storm",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  }
+ },
+ {
+  "doc_id": "PM-2025-054",
+  "source": "markdown",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-054",
+   "date": "2025-11-13",
+   "start_time": "08:00",
+   "duration_min": 25,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "Bad configuration in a deploy",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "merchant complaint"
+  },
+  "gold": {
+   "date": "2025-11-13",
+   "start_time": "08:00",
+   "duration_min": 25,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "bad_config_deploy",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "merchant complaint"
+  }
+ },
+ {
+  "doc_id": "PM-2025-054",
+  "source": "markdown",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-054",
+   "date": "2025-11-13",
+   "start_time": "08:00",
+   "duration_min": 25,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "Bad configuration in a deploy",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "merchant complaint"
+  },
+  "gold": {
+   "date": "2025-11-13",
+   "start_time": "08:00",
+   "duration_min": 25,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "bad_config_deploy",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "merchant complaint"
+  }
+ },
+ {
+  "doc_id": "PM-2025-054",
+  "source": "markdown",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-054",
+   "date": "2025-11-13",
+   "start_time": "08:00",
+   "duration_min": 25,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "Bad configuration in a deploy",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "merchant complaint"
+  },
+  "gold": {
+   "date": "2025-11-13",
+   "start_time": "08:00",
+   "duration_min": 25,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "bad_config_deploy",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "merchant complaint"
+  }
+ },
+ {
+  "doc_id": "PM-2025-054",
+  "source": "pdf text layer",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.43,
+  "got": {
+   "incident_id": "PM-2025-054",
+   "date": "2025-11-13",
+   "start_time": "08:00",
+   "duration_min": 25,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "Bad configuration in a deploy",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "merchant complaint"
+  },
+  "gold": {
+   "date": "2025-11-13",
+   "start_time": "08:00",
+   "duration_min": 25,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "bad_config_deploy",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "merchant complaint"
+  }
+ },
+ {
+  "doc_id": "PM-2025-054",
+  "source": "pdf text layer",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.43,
+  "got": {
+   "incident_id": "PM-2025-054",
+   "date": "2025-11-13",
+   "start_time": "08:00",
+   "duration_min": 25,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "Bad configuration in a deploy",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "merchant complaint"
+  },
+  "gold": {
+   "date": "2025-11-13",
+   "start_time": "08:00",
+   "duration_min": 25,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "bad_config_deploy",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "merchant complaint"
+  }
+ },
+ {
+  "doc_id": "PM-2025-054",
+  "source": "pdf text layer",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.43,
+  "got": {
+   "incident_id": "PM-2025-054",
+   "date": "2025-11-13",
+   "start_time": "08:00",
+   "duration_min": 25,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "Bad configuration in a deploy",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "merchant complaint"
+  },
+  "gold": {
+   "date": "2025-11-13",
+   "start_time": "08:00",
+   "duration_min": 25,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "bad_config_deploy",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "merchant complaint"
+  }
+ },
+ {
+  "doc_id": "PM-2025-058",
+  "source": "markdown",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-058",
+   "date": "2025-12-04",
+   "start_time": "08:00",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "email-sender",
+   "root_cause": "Rate limited by a provider",
+   "affected_services": [
+    "notification-service"
+   ],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-12-04",
+   "start_time": "08:00",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "email-sender",
+   "root_cause": "provider_rate_limit",
+   "affected_services": [
+    "notification-service"
+   ],
+   "detected_by": "alert on error rate"
+  }
+ },
+ {
+  "doc_id": "PM-2025-058",
+  "source": "markdown",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-058",
+   "date": "2025-12-04",
+   "start_time": "08:00",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "email-sender",
+   "root_cause": "Rate limited by a provider",
+   "affected_services": [
+    "notification-service"
+   ],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-12-04",
+   "start_time": "08:00",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "email-sender",
+   "root_cause": "provider_rate_limit",
+   "affected_services": [
+    "notification-service"
+   ],
+   "detected_by": "alert on error rate"
+  }
+ },
+ {
+  "doc_id": "PM-2025-058",
+  "source": "markdown",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.0,
+  "got": {
+   "incident_id": "PM-2025-058",
+   "date": "2025-12-04",
+   "start_time": "08:00",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "email-sender",
+   "root_cause": "Rate limited by a provider",
+   "affected_services": [
+    "notification-service"
+   ],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-12-04",
+   "start_time": "08:00",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "email-sender",
+   "root_cause": "provider_rate_limit",
+   "affected_services": [
+    "notification-service"
+   ],
+   "detected_by": "alert on error rate"
+  }
+ },
+ {
+  "doc_id": "PM-2025-058",
+  "source": "pdf text layer",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.4,
+  "got": {
+   "incident_id": "PM-2025-058",
+   "date": "2025-12-04",
+   "start_time": "08:00",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "email-sender",
+   "root_cause": "Rate limited by a provider",
+   "affected_services": [
+    "notification-service"
+   ],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-12-04",
+   "start_time": "08:00",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "email-sender",
+   "root_cause": "provider_rate_limit",
+   "affected_services": [
+    "notification-service"
+   ],
+   "detected_by": "alert on error rate"
+  }
+ },
+ {
+  "doc_id": "PM-2025-058",
+  "source": "pdf text layer",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.4,
+  "got": {
+   "incident_id": "PM-2025-058",
+   "date": "2025-12-04",
+   "start_time": "08:00",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "email-sender",
+   "root_cause": "Rate limited by a provider",
+   "affected_services": [
+    "notification-service"
+   ],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-12-04",
+   "start_time": "08:00",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "email-sender",
+   "root_cause": "provider_rate_limit",
+   "affected_services": [
+    "notification-service"
+   ],
+   "detected_by": "alert on error rate"
+  }
+ },
+ {
+  "doc_id": "PM-2025-058",
+  "source": "pdf text layer",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "null"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 0.4,
+  "got": {
+   "incident_id": "PM-2025-058",
+   "date": "2025-12-04",
+   "start_time": "08:00",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "email-sender",
+   "root_cause": "Rate limited by a provider",
+   "affected_services": [
+    "notification-service"
+   ],
+   "detected_by": null
+  },
+  "gold": {
+   "date": "2025-12-04",
+   "start_time": "08:00",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "email-sender",
+   "root_cause": "provider_rate_limit",
+   "affected_services": [
+    "notification-service"
+   ],
+   "detected_by": "alert on error rate"
+  }
+ },
+ {
+  "doc_id": "PM-2025-002",
+  "source": "scan (OCR)",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 11.84,
+  "got": {
+   "incident_id": "PM-2025-002",
+   "date": "2025-01-12",
+   "start_time": "21:07",
+   "duration_min": 12,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "Clock skew between hosts",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-01-12",
+   "start_time": "21:07",
+   "duration_min": 12,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "clock_skew",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-002",
+  "source": "scan (OCR)",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 11.84,
+  "got": {
+   "incident_id": "PM-2025-002",
+   "date": "2025-01-12",
+   "start_time": "21:07",
+   "duration_min": 12,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "Clock skew between hosts",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-01-12",
+   "start_time": "21:07",
+   "duration_min": 12,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "clock_skew",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-002",
+  "source": "scan (OCR)",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 11.84,
+  "got": {
+   "incident_id": "PM-2025-002",
+   "date": "2025-01-12",
+   "start_time": "21:07",
+   "duration_min": 12,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "Clock skew between hosts",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-01-12",
+   "start_time": "21:07",
+   "duration_min": 12,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "clock_skew",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-011",
+  "source": "scan (OCR)",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 11.29,
+  "got": {
+   "incident_id": "PM-2025-011",
+   "date": "2025-03-07",
+   "start_time": "11:38",
+   "duration_min": 63,
+   "severity": "SEV3",
+   "origin_service": "webhook-dispatcher",
+   "root_cause": "Retry storm",
+   "affected_services": [
+    "notifications-worker"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-03-07",
+   "start_time": "11:38",
+   "duration_min": 63,
+   "severity": "SEV3",
+   "origin_service": "webhook-dispatcher",
+   "root_cause": "retry_storm",
+   "affected_services": [
+    "notifications-worker"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-011",
+  "source": "scan (OCR)",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 11.29,
+  "got": {
+   "incident_id": "PM-2025-011",
+   "date": "2025-03-07",
+   "start_time": "11:38",
+   "duration_min": 63,
+   "severity": "SEV3",
+   "origin_service": "webhook-dispatcher",
+   "root_cause": "Retry storm",
+   "affected_services": [
+    "notifications-worker"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-03-07",
+   "start_time": "11:38",
+   "duration_min": 63,
+   "severity": "SEV3",
+   "origin_service": "webhook-dispatcher",
+   "root_cause": "retry_storm",
+   "affected_services": [
+    "notifications-worker"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-011",
+  "source": "scan (OCR)",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 11.29,
+  "got": {
+   "incident_id": "PM-2025-011",
+   "date": "2025-03-07",
+   "start_time": "11:38",
+   "duration_min": 63,
+   "severity": "SEV3",
+   "origin_service": "webhook-dispatcher",
+   "root_cause": "Retry storm",
+   "affected_services": [
+    "notifications-worker"
+   ],
+   "detected_by": "synthetic check"
+  },
+  "gold": {
+   "date": "2025-03-07",
+   "start_time": "11:38",
+   "duration_min": 63,
+   "severity": "SEV3",
+   "origin_service": "webhook-dispatcher",
+   "root_cause": "retry_storm",
+   "affected_services": [
+    "notifications-worker"
+   ],
+   "detected_by": "synthetic check"
+  }
+ },
+ {
+  "doc_id": "PM-2025-023",
+  "source": "scan (OCR)",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "wrong",
+   "severity": "wrong",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "wrong"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 11.11,
+  "got": {
+   "incident_id": "PM-2025-023",
+   "date": "2025-05-15",
+   "start_time": "10:07",
+   "duration_min": 60,
+   "severity": "SEV2",
+   "origin_service": "payouts-service",
+   "root_cause": "Rate limited by a provider",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-05-15",
+   "start_time": "10:07",
+   "duration_min": 120,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "provider_rate_limit",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-023",
+  "source": "scan (OCR)",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "wrong",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "wrong"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 11.11,
+  "got": {
+   "incident_id": "PM-2025-023",
+   "date": "2025-05-15",
+   "start_time": "10:07",
+   "duration_min": 120,
+   "severity": "SEV2",
+   "origin_service": "payouts-service",
+   "root_cause": "Rate limited by a provider",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-05-15",
+   "start_time": "10:07",
+   "duration_min": 120,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "provider_rate_limit",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-023",
+  "source": "scan (OCR)",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "null",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "null"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 11.11,
+  "got": {
+   "incident_id": "PM-2025-023",
+   "date": "2025-05-15",
+   "start_time": "10:07",
+   "duration_min": 120,
+   "severity": null,
+   "origin_service": "payouts-service",
+   "root_cause": "Rate limited by a provider",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": null
+  },
+  "gold": {
+   "date": "2025-05-15",
+   "start_time": "10:07",
+   "duration_min": 120,
+   "severity": "SEV3",
+   "origin_service": "payouts-service",
+   "root_cause": "provider_rate_limit",
+   "affected_services": [
+    "settlement-service"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-024",
+  "source": "scan (OCR)",
+  "schema": "required",
+  "grades": {
+   "date": "wrong",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "wrong",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 11.97,
+  "got": {
+   "incident_id": "PM-2025-024",
+   "date": "2025-10-01",
+   "start_time": "15:45",
+   "duration_min": 63,
+   "severity": "SEV2",
+   "origin_service": "feature-flags",
+   "root_cause": "Bad configuration in a deploy",
+   "affected_services": [
+    "api-gateway",
+    "checkout-service"
+   ],
+   "detected_by": "support ticket spike"
+  },
+  "gold": {
+   "date": "2025-05-20",
+   "start_time": "15:45",
+   "duration_min": 63,
+   "severity": "SEV2",
+   "origin_service": "feature-flags",
+   "root_cause": "feature_flag_misconfig",
+   "affected_services": [
+    "api-gateway",
+    "checkout-service"
+   ],
+   "detected_by": "support ticket spike"
+  }
+ },
+ {
+  "doc_id": "PM-2025-024",
+  "source": "scan (OCR)",
+  "schema": "nullable",
+  "grades": {
+   "date": "wrong",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "wrong",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 11.97,
+  "got": {
+   "incident_id": "PM-2025-024",
+   "date": "2025-01-01",
+   "start_time": "15:45",
+   "duration_min": 63,
+   "severity": "SEV2",
+   "origin_service": "feature-flags",
+   "root_cause": "Bad configuration in a deploy",
+   "affected_services": [
+    "api-gateway",
+    "checkout-service"
+   ],
+   "detected_by": "support ticket spike"
+  },
+  "gold": {
+   "date": "2025-05-20",
+   "start_time": "15:45",
+   "duration_min": 63,
+   "severity": "SEV2",
+   "origin_service": "feature-flags",
+   "root_cause": "feature_flag_misconfig",
+   "affected_services": [
+    "api-gateway",
+    "checkout-service"
+   ],
+   "detected_by": "support ticket spike"
+  }
+ },
+ {
+  "doc_id": "PM-2025-024",
+  "source": "scan (OCR)",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "null",
+   "start_time": "correct",
+   "duration_min": "null",
+   "severity": "null",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 11.97,
+  "got": {
+   "incident_id": "PM-2025-024",
+   "date": null,
+   "start_time": "15:45",
+   "duration_min": null,
+   "severity": null,
+   "origin_service": "feature-flags",
+   "root_cause": "Feature flag misconfiguration",
+   "affected_services": [
+    "api-gateway",
+    "checkout-service"
+   ],
+   "detected_by": "support ticket spike"
+  },
+  "gold": {
+   "date": "2025-05-20",
+   "start_time": "15:45",
+   "duration_min": 63,
+   "severity": "SEV2",
+   "origin_service": "feature-flags",
+   "root_cause": "feature_flag_misconfig",
+   "affected_services": [
+    "api-gateway",
+    "checkout-service"
+   ],
+   "detected_by": "support ticket spike"
+  }
+ },
+ {
+  "doc_id": "PM-2025-040",
+  "source": "scan (OCR)",
+  "schema": "required",
+  "grades": {
+   "date": "wrong",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 11.15,
+  "got": {
+   "incident_id": "PM-2025-040",
+   "date": "2025-04-01",
+   "start_time": "01:51",
+   "duration_min": 18,
+   "severity": "SEV2",
+   "origin_service": "checkout-service",
+   "root_cause": "Feature flag misconfiguration",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-08-23",
+   "start_time": "01:51",
+   "duration_min": 18,
+   "severity": "SEV2",
+   "origin_service": "checkout-service",
+   "root_cause": "feature_flag_misconfig",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-040",
+  "source": "scan (OCR)",
+  "schema": "nullable",
+  "grades": {
+   "date": "wrong",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 11.15,
+  "got": {
+   "incident_id": "PM-2025-040",
+   "date": "2025-04-01",
+   "start_time": "01:51",
+   "duration_min": 18,
+   "severity": "SEV2",
+   "origin_service": "checkout-service",
+   "root_cause": "Feature flag misconfiguration",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-08-23",
+   "start_time": "01:51",
+   "duration_min": 18,
+   "severity": "SEV2",
+   "origin_service": "checkout-service",
+   "root_cause": "feature_flag_misconfig",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-040",
+  "source": "scan (OCR)",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "null",
+   "start_time": "correct",
+   "duration_min": "null",
+   "severity": "null",
+   "origin_service": "correct",
+   "root_cause": "null",
+   "affected_services": "correct",
+   "detected_by": "null"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 11.15,
+  "got": {
+   "incident_id": "PM-2025-040",
+   "date": null,
+   "start_time": "01:51",
+   "duration_min": null,
+   "severity": null,
+   "origin_service": "checkout-service",
+   "root_cause": null,
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": null
+  },
+  "gold": {
+   "date": "2025-08-23",
+   "start_time": "01:51",
+   "duration_min": 18,
+   "severity": "SEV2",
+   "origin_service": "checkout-service",
+   "root_cause": "feature_flag_misconfig",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-042",
+  "source": "scan (OCR)",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "wrong",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 10.48,
+  "got": {
+   "incident_id": "PM-2025-042",
+   "date": "2025-09-03",
+   "start_time": "22:15",
+   "duration_min": 45,
+   "severity": "SEV3",
+   "origin_service": "merchant-dashboard",
+   "root_cause": "Retry storm",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  },
+  "gold": {
+   "date": "2025-09-03",
+   "start_time": "22:15",
+   "duration_min": 120,
+   "severity": "SEV3",
+   "origin_service": "merchant-dashboard",
+   "root_cause": "retry_storm",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-042",
+  "source": "scan (OCR)",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "wrong",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "wrong"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 10.48,
+  "got": {
+   "incident_id": "PM-2025-042",
+   "date": "2025-09-03",
+   "start_time": "22:15",
+   "duration_min": 60,
+   "severity": "SEV3",
+   "origin_service": "merchant-dashboard",
+   "root_cause": "Retry storm",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-09-03",
+   "start_time": "22:15",
+   "duration_min": 120,
+   "severity": "SEV3",
+   "origin_service": "merchant-dashboard",
+   "root_cause": "retry_storm",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-042",
+  "source": "scan (OCR)",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "null",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "wrong"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 10.48,
+  "got": {
+   "incident_id": "PM-2025-042",
+   "date": "2025-09-03",
+   "start_time": "22:15",
+   "duration_min": null,
+   "severity": "SEV3",
+   "origin_service": "merchant-dashboard",
+   "root_cause": "Retry storm",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-09-03",
+   "start_time": "22:15",
+   "duration_min": 120,
+   "severity": "SEV3",
+   "origin_service": "merchant-dashboard",
+   "root_cause": "retry_storm",
+   "affected_services": [],
+   "detected_by": "on-call engineer noticed a dashboard"
+  }
+ },
+ {
+  "doc_id": "PM-2025-053",
+  "source": "scan (OCR)",
+  "schema": "required",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 10.48,
+  "got": {
+   "incident_id": "PM-2025-053",
+   "date": "2025-11-05",
+   "start_time": "03:51",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "refunds-service",
+   "root_cause": "Retry storm",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-11-05",
+   "start_time": "03:51",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "refunds-service",
+   "root_cause": "retry_storm",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  }
+ },
+ {
+  "doc_id": "PM-2025-053",
+  "source": "scan (OCR)",
+  "schema": "nullable",
+  "grades": {
+   "date": "correct",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 10.48,
+  "got": {
+   "incident_id": "PM-2025-053",
+   "date": "2025-11-05",
+   "start_time": "03:51",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "refunds-service",
+   "root_cause": "Retry storm",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-11-05",
+   "start_time": "03:51",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "refunds-service",
+   "root_cause": "retry_storm",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  }
+ },
+ {
+  "doc_id": "PM-2025-053",
+  "source": "scan (OCR)",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "null",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 10.48,
+  "got": {
+   "incident_id": "PM-2025-053",
+   "date": null,
+   "start_time": "03:51",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "refunds-service",
+   "root_cause": "Retry storm",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  },
+  "gold": {
+   "date": "2025-11-05",
+   "start_time": "03:51",
+   "duration_min": 34,
+   "severity": "SEV3",
+   "origin_service": "refunds-service",
+   "root_cause": "retry_storm",
+   "affected_services": [],
+   "detected_by": "alert on error rate"
+  }
+ },
+ {
+  "doc_id": "PM-2025-054",
+  "source": "scan (OCR)",
+  "schema": "required",
+  "grades": {
+   "date": "wrong",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 11.26,
+  "got": {
+   "incident_id": "PM-2025-054",
+   "date": "2025-01-01",
+   "start_time": "08:00",
+   "duration_min": 25,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "Bad configuration in a deploy",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "merchant complaint"
+  },
+  "gold": {
+   "date": "2025-11-13",
+   "start_time": "08:00",
+   "duration_min": 25,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "bad_config_deploy",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "merchant complaint"
+  }
+ },
+ {
+  "doc_id": "PM-2025-054",
+  "source": "scan (OCR)",
+  "schema": "nullable",
+  "grades": {
+   "date": "null",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "correct",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 11.26,
+  "got": {
+   "incident_id": "PM-2025-054",
+   "date": null,
+   "start_time": "08:00",
+   "duration_min": 25,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "Bad configuration in a deploy",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "merchant complaint"
+  },
+  "gold": {
+   "date": "2025-11-13",
+   "start_time": "08:00",
+   "duration_min": 25,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "bad_config_deploy",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "merchant complaint"
+  }
+ },
+ {
+  "doc_id": "PM-2025-054",
+  "source": "scan (OCR)",
+  "schema": "nullable + verified quotes",
+  "grades": {
+   "date": "null",
+   "start_time": "correct",
+   "duration_min": "correct",
+   "severity": "correct",
+   "origin_service": "correct",
+   "root_cause": "null",
+   "affected_services": "correct",
+   "detected_by": "correct"
+  },
+  "attempts": 1,
+  "queued": false,
+  "parse_s": 11.26,
+  "got": {
+   "incident_id": "PM-2025-054",
+   "date": null,
+   "start_time": "08:00",
+   "duration_min": 25,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": null,
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "merchant complaint"
+  },
+  "gold": {
+   "date": "2025-11-13",
+   "start_time": "08:00",
+   "duration_min": 25,
+   "severity": "SEV2",
+   "origin_service": "auth-service",
+   "root_cause": "bad_config_deploy",
+   "affected_services": [
+    "api-gateway",
+    "merchant-dashboard"
+   ],
+   "detected_by": "merchant complaint"
+  }
+ }
+]

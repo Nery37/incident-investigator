@@ -19,3 +19,6 @@ __pycache__/
 *.egg-info/
 build/
 dist/
+
+# generated from data/postmortems by investigator.ingest.render (deterministic, no LLM)
+data/pdfs/

@@ -49,3 +49,21 @@ def test_budget_enforces_run_and_project_caps(tmp_path):
     with pytest.raises(BudgetExceeded, match="project budget"):
         other.check()
     assert Ledger(tmp_path / "spend.json").total == pytest.approx(10.5)
+
+
+def test_ledger_survives_concurrent_reads_and_writes(tmp_path):
+    """Regression: 6 eval threads crashed with JSONDecodeError reading spend.json while another rewrote it."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    from investigator.budget import BudgetTracker, Ledger, Pricing, Usage
+    ledger = Ledger(tmp_path / "spend.json")
+    b = BudgetTracker(100.0, 100.0, ledger, "t", Pricing({"m": [1.0, 1.0], "default": [1.0, 1.0]}))
+
+    def work(_):
+        for _ in range(50):
+            b.check()
+            b.add(Usage(1000, 0, "m"))
+
+    with ThreadPoolExecutor(8) as pool:
+        list(pool.map(work, range(8)))
+    assert round(ledger.total, 6) == round(8 * 50 * 0.001, 6)

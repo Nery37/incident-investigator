@@ -60,6 +60,66 @@ python -m investigator.retrieval.index    # build the index (~2 min first time)
 python -m evals.run_retrieval             # the table above -> evals/results/retrieval.md
 ```
 
+## 2. GraphRAG
+
+An LLM extracts edges from every document into a NetworkX graph, guided by a small ontology (8 relation types,
+names checked against the catalog), then Louvain communities get LLM-written reports. The model reads only the
+document body: the front matter is the answer key, so **the extraction itself is scored** (440 true edges):
+
+| | precision | recall | reversed `DEPENDS_ON` edges |
+|---|---|---|---|
+| gpt-4o-mini, raw | 0.86 | 0.94 | 32 |
+| gpt-4.1-mini, raw | 0.84 | 0.94 | 3 |
+| **gpt-4o-mini + catalog provenance** | **0.99** | **0.94** | 0 |
+
+Postmortems mention dependencies loosely and the extractor turned a third of them into edges, many reversed.
+Accepting catalog facts (who calls whom, who owns what) only from the service's own page fixed it: provenance beat
+a 3x more expensive model. Then five ways to answer the 53 QA questions (judge score, gpt-4.1-mini as judge):
+
+| mode | local fact (25) | multi-hop (20) | global (8) | all | p50 |
+|---|---|---|---|---|---|
+| vector (hybrid search, section 1) | 0.86 | 0.53 | 0.25 | 0.64 | 3.0 s |
+| graph local search | 0.32 | **0.95** | 0.00 | 0.50 | 1.9 s |
+| **graph local + text chunks** | **0.90** | 0.90 | 0.19 | **0.79** | 2.8 s |
+| global search (community reports, map-reduce) | 0.16 | 0.25 | 0.19 | 0.20 | 5.6 s |
+| graph flattened to an incident table | 0.24 | 0.42 | **0.62** | 0.37 | 1.5 s |
+
+The graph wins multi-hop by a wide margin (lists of up to 15 incidents that no top-k retrieval can hold), but it
+stores facts, not prose, so alone it loses on "why" questions; graph facts plus a few text chunks is the best
+overall. Community-report global search was the worst and slowest: these global questions are counts, and LLM
+summaries lose numbers. Counting needs structured data and code, which is the agent's job in the next phase.
+Details (PT): [`docs/estudo/03-graphrag.md`](docs/estudo/03-graphrag.md).
+
+```bash
+python -m investigator.graph.extract      # extraction ($0.04) -> data/graph/extractions.jsonl
+python -m investigator.graph.build        # communities + reports ($0.005)
+python -m evals.run_graph                 # both tables (~$0.40) -> evals/results/graph.md
+```
+
+## 2b. Document processing: PDFs and scans
+
+20 postmortems rendered as PDFs (timeline as a table) and 8 as scans (no text layer). Per page: text layer via
+PyMuPDF (NFKC fixes ligatures like "certiﬁcate", tables re-read as rows) or OCR via RapidOCR. Then structured
+extraction into a validated `IncidentRecord` (catalog names, cause taxonomy, one repair retry). Field-level grades:
+
+| source | schema | correct | **fabricated** | left for review |
+|---|---|---|---|---|
+| PDF text layer | nullable | 0.99 | 0.01 | 0.00 |
+| scan (OCR) | all fields required | 0.88 | **0.12** | 0.00 |
+| scan (OCR) | nullable | 0.88 | **0.11** | 0.02 |
+| scan (OCR) | nullable + quote verified in code | 0.77 | **0.02** | 0.22 |
+
+OCR drops whole lines; with required fields the model fills them anyway (a lost "SEV3" became "SEV2"), and making
+fields nullable barely helped. Asking for the supporting quote of each value and checking it against the text in
+code cut fabricated values from 12% to 2%, so the pipeline applies quote checks only to OCR pages. Details (PT):
+[`docs/estudo/03b-processamento-de-documentos.md`](docs/estudo/03b-processamento-de-documentos.md).
+
+```bash
+pip install ".[ocr]"
+python -m investigator.ingest.render      # the PDFs (deterministic, no LLM)
+python -m evals.run_extraction            # the table above (~$0.06)
+```
+
 ## License
 
 MIT
