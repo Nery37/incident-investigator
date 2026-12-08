@@ -1,0 +1,602 @@
+[
+ {
+  "id": "INC-2026-001",
+  "repeated": false,
+  "cot": true,
+  "cot_pred": [
+   "third_party_outage",
+   "card-network"
+  ],
+  "cot_memory": true,
+  "cot_memory_pred": [
+   "third_party_outage",
+   "card-network"
+  ],
+  "recalled": "memory: PM-2025-053, PM-2025-048, PM-2025-023, PM-2025-042, PM-2025-028"
+ },
+ {
+  "id": "INC-2026-002",
+  "repeated": true,
+  "cot": true,
+  "cot_pred": [
+   "bad_config_deploy",
+   "payouts-service"
+  ],
+  "cot_memory": true,
+  "cot_memory_pred": [
+   "bad_config_deploy",
+   "payouts-service"
+  ],
+  "recalled": "memory: INC-2026-001, PM-2025-006, PM-2025-034, PM-2025-023, PM-2025-060"
+ },
+ {
+  "id": "INC-2026-003",
+  "repeated": false,
+  "cot": true,
+  "cot_pred": [
+   "connection_pool_exhaustion",
+   "kyc-service"
+  ],
+  "cot_memory": false,
+  "cot_memory_pred": [
+   "connection_pool_exhaustion",
+   "user-db"
+  ],
+  "recalled": "memory: INC-2026-001, INC-2026-002, PM-2025-010, PM-2025-031, PM-2025-037"
+ },
+ {
+  "id": "INC-2026-004",
+  "repeated": false,
+  "cot": true,
+  "cot_pred": [
+   "memory_leak_oom",
+   "fraud-service"
+  ],
+  "cot_memory": true,
+  "cot_memory_pred": [
+   "memory_leak_oom",
+   "fraud-service"
+  ],
+  "recalled": "memory: INC-2026-001, INC-2026-003, INC-2026-002, PM-2025-034, PM-2025-031"
+ },
+ {
+  "id": "INC-2026-005",
+  "repeated": false,
+  "cot": true,
+  "cot_pred": [
+   "connection_pool_exhaustion",
+   "ledger-service"
+  ],
+  "cot_memory": true,
+  "cot_memory_pred": [
+   "connection_pool_exhaustion",
+   "ledger-service"
+  ],
+  "recalled": "memory: INC-2026-001, INC-2026-002, INC-2026-004, PM-2025-034, INC-2026-003"
+ },
+ {
+  "id": "INC-2026-006",
+  "repeated": true,
+  "cot": true,
+  "cot_pred": [
+   "third_party_outage",
+   "card-network"
+  ],
+  "cot_memory": true,
+  "cot_memory_pred": [
+   "third_party_outage",
+   "card-network"
+  ],
+  "recalled": "memory: INC-2026-001, INC-2026-005, INC-2026-004, INC-2026-002, INC-2026-003"
+ },
+ {
+  "id": "INC-2026-007",
+  "repeated": true,
+  "cot": true,
+  "cot_pred": [
+   "connection_pool_exhaustion",
+   "ledger-service"
+  ],
+  "cot_memory": true,
+  "cot_memory_pred": [
+   "connection_pool_exhaustion",
+   "ledger-service"
+  ],
+  "recalled": "memory: INC-2026-005, INC-2026-006, INC-2026-001, INC-2026-002, INC-2026-004"
+ },
+ {
+  "id": "INC-2026-008",
+  "repeated": false,
+  "cot": false,
+  "cot_pred": [
+   "connection_pool_exhaustion",
+   "session-cache"
+  ],
+  "cot_memory": true,
+  "cot_memory_pred": [
+   "cache_stampede",
+   "session-cache"
+  ],
+  "recalled": "memory: INC-2026-004, INC-2026-001, INC-2026-005, INC-2026-006, INC-2026-003"
+ },
+ {
+  "id": "INC-2026-009",
+  "repeated": true,
+  "cot": true,
+  "cot_pred": [
+   "expired_tls_certificate",
+   "payment-gateway"
+  ],
+  "cot_memory": true,
+  "cot_memory_pred": [
+   "expired_tls_certificate",
+   "payment-gateway"
+  ],
+  "recalled": "memory: INC-2026-005, INC-2026-006, INC-2026-001, INC-2026-004, INC-2026-007"
+ },
+ {
+  "id": "INC-2026-010",
+  "repeated": false,
+  "cot": true,
+  "cot_pred": [
+   "bad_config_deploy",
+   "secrets-vault"
+  ],
+  "cot_memory": false,
+  "cot_memory_pred": [
+   "expired_secret",
+   "secrets-vault"
+  ],
+  "recalled": "memory: INC-2026-002, INC-2026-009, INC-2026-004, INC-2026-003, INC-2026-005"
+ },
+ {
+  "id": "INC-2026-011",
+  "repeated": false,
+  "cot": true,
+  "cot_pred": [
+   "provider_rate_limit",
+   "currency-service"
+  ],
+  "cot_memory": true,
+  "cot_memory_pred": [
+   "provider_rate_limit",
+   "currency-service"
+  ],
+  "recalled": "memory: INC-2026-009, INC-2026-005, INC-2026-004, INC-2026-007, INC-2026-006"
+ },
+ {
+  "id": "INC-2026-012",
+  "repeated": true,
+  "cot": true,
+  "cot_pred": [
+   "bad_config_deploy",
+   "auth-service"
+  ],
+  "cot_memory": true,
+  "cot_memory_pred": [
+   "bad_config_deploy",
+   "auth-service"
+  ],
+  "recalled": "memory: INC-2026-003, INC-2026-004, INC-2026-010, INC-2026-006, INC-2026-001"
+ },
+ {
+  "id": "INC-2026-013",
+  "repeated": false,
+  "cot": true,
+  "cot_pred": [
+   "provider_rate_limit",
+   "chargeback-service"
+  ],
+  "cot_memory": false,
+  "cot_memory_pred": [
+   "retry_storm",
+   "chargeback-service"
+  ],
+  "recalled": "memory: INC-2026-005, INC-2026-001, INC-2026-007, INC-2026-006, INC-2026-009"
+ },
+ {
+  "id": "INC-2026-014",
+  "repeated": false,
+  "cot": true,
+  "cot_pred": [
+   "retry_storm",
+   "notifications-worker"
+  ],
+  "cot_memory": true,
+  "cot_memory_pred": [
+   "retry_storm",
+   "notifications-worker"
+  ],
+  "recalled": "memory: INC-2026-003, INC-2026-012, INC-2026-010, INC-2026-004, INC-2026-013"
+ },
+ {
+  "id": "INC-2026-015",
+  "repeated": true,
+  "cot": true,
+  "cot_pred": [
+   "bad_config_deploy",
+   "settlement-service"
+  ],
+  "cot_memory": true,
+  "cot_memory_pred": [
+   "bad_config_deploy",
+   "settlement-service"
+  ],
+  "recalled": "memory: INC-2026-002, INC-2026-005, INC-2026-006, INC-2026-010, INC-2026-009"
+ },
+ {
+  "id": "INC-2026-016",
+  "repeated": true,
+  "cot": false,
+  "cot_pred": [
+   "kafka_consumer_lag",
+   "event-bus"
+  ],
+  "cot_memory": false,
+  "cot_memory_pred": [
+   "kafka_consumer_lag",
+   "event-bus"
+  ],
+  "recalled": "memory: INC-2026-015, INC-2026-006, INC-2026-005, INC-2026-002, INC-2026-007"
+ },
+ {
+  "id": "INC-2026-017",
+  "repeated": false,
+  "cot": true,
+  "cot_pred": [
+   "lock_contention_migration",
+   "user-db"
+  ],
+  "cot_memory": true,
+  "cot_memory_pred": [
+   "lock_contention_migration",
+   "user-db"
+  ],
+  "recalled": "memory: INC-2026-003, INC-2026-001, INC-2026-004, INC-2026-010, INC-2026-012"
+ },
+ {
+  "id": "INC-2026-018",
+  "repeated": true,
+  "cot": true,
+  "cot_pred": [
+   "third_party_outage",
+   "fx-provider"
+  ],
+  "cot_memory": true,
+  "cot_memory_pred": [
+   "third_party_outage",
+   "fx-provider"
+  ],
+  "recalled": "memory: INC-2026-011, INC-2026-006, INC-2026-001, INC-2026-005, INC-2026-009"
+ },
+ {
+  "id": "INC-2026-019",
+  "repeated": true,
+  "cot": true,
+  "cot_pred": [
+   "cache_stampede",
+   "session-cache"
+  ],
+  "cot_memory": true,
+  "cot_memory_pred": [
+   "cache_stampede",
+   "session-cache"
+  ],
+  "recalled": "memory: INC-2026-008, INC-2026-004, INC-2026-010, INC-2026-017, INC-2026-011"
+ },
+ {
+  "id": "INC-2026-020",
+  "repeated": true,
+  "cot": true,
+  "cot_pred": [
+   "cron_overlap",
+   "ledger-reconciler"
+  ],
+  "cot_memory": true,
+  "cot_memory_pred": [
+   "cron_overlap",
+   "ledger-reconciler"
+  ],
+  "recalled": "memory: PM-2025-001, PM-2025-019, INC-2026-007, PM-2025-016, INC-2026-005"
+ },
+ {
+  "id": "INC-2026-021",
+  "repeated": false,
+  "cot": true,
+  "cot_pred": [
+   "bad_config_deploy",
+   "merchant-service"
+  ],
+  "cot_memory": true,
+  "cot_memory_pred": [
+   "bad_config_deploy",
+   "merchant-service"
+  ],
+  "recalled": "memory: INC-2026-012, INC-2026-010, INC-2026-009, INC-2026-004, INC-2026-003"
+ },
+ {
+  "id": "INC-2026-022",
+  "repeated": true,
+  "cot": true,
+  "cot_pred": [
+   "cache_stampede",
+   "feature-store"
+  ],
+  "cot_memory": true,
+  "cot_memory_pred": [
+   "cache_stampede",
+   "feature-store"
+  ],
+  "recalled": "memory: INC-2026-008, INC-2026-019, INC-2026-004, INC-2026-011, PM-2025-022"
+ },
+ {
+  "id": "INC-2026-023",
+  "repeated": false,
+  "cot": true,
+  "cot_pred": [
+   "disk_full",
+   "pricing-db"
+  ],
+  "cot_memory": true,
+  "cot_memory_pred": [
+   "disk_full",
+   "pricing-db"
+  ],
+  "recalled": "memory: INC-2026-011, INC-2026-007, INC-2026-005, INC-2026-009, INC-2026-001"
+ },
+ {
+  "id": "INC-2026-024",
+  "repeated": false,
+  "cot": false,
+  "cot_pred": [
+   "connection_pool_exhaustion",
+   "user-db"
+  ],
+  "cot_memory": false,
+  "cot_memory_pred": [
+   "connection_pool_exhaustion",
+   "user-db"
+  ],
+  "recalled": "memory: INC-2026-012, INC-2026-017, INC-2026-004, INC-2026-010, INC-2026-001"
+ },
+ {
+  "id": "INC-2026-025",
+  "repeated": false,
+  "cot": true,
+  "cot_pred": [
+   "dns_resolution_failure",
+   "payouts-service"
+  ],
+  "cot_memory": true,
+  "cot_memory_pred": [
+   "dns_resolution_failure",
+   "payouts-service"
+  ],
+  "recalled": "memory: INC-2026-002, INC-2026-015, INC-2026-001, INC-2026-006, INC-2026-010"
+ },
+ {
+  "id": "INC-2026-026",
+  "repeated": true,
+  "cot": false,
+  "cot_pred": [
+   "retry_storm",
+   "checkout-service"
+  ],
+  "cot_memory": false,
+  "cot_memory_pred": [
+   "connection_pool_exhaustion",
+   "payments-service"
+  ],
+  "recalled": "memory: INC-2026-004, INC-2026-012, INC-2026-001, INC-2026-017, INC-2026-011"
+ },
+ {
+  "id": "INC-2026-027",
+  "repeated": false,
+  "cot": false,
+  "cot_pred": [
+   "clock_skew",
+   "payments-service"
+  ],
+  "cot_memory": false,
+  "cot_memory_pred": [
+   "clock_skew",
+   "payments-service"
+  ],
+  "recalled": "memory: INC-2026-001, INC-2026-009, INC-2026-005, INC-2026-006, INC-2026-011"
+ },
+ {
+  "id": "INC-2026-028",
+  "repeated": false,
+  "cot": false,
+  "cot_pred": [
+   "disk_full",
+   "search-service"
+  ],
+  "cot_memory": true,
+  "cot_memory_pred": [
+   "disk_full",
+   "search-cluster"
+  ],
+  "recalled": "memory: INC-2026-023, INC-2026-009, INC-2026-004, INC-2026-001, INC-2026-005"
+ },
+ {
+  "id": "INC-2026-029",
+  "repeated": true,
+  "cot": true,
+  "cot_pred": [
+   "kafka_consumer_lag",
+   "settlement-service"
+  ],
+  "cot_memory": true,
+  "cot_memory_pred": [
+   "kafka_consumer_lag",
+   "settlement-service"
+  ],
+  "recalled": "memory: INC-2026-016, INC-2026-015, INC-2026-002, INC-2026-005, INC-2026-006"
+ },
+ {
+  "id": "INC-2026-030",
+  "repeated": false,
+  "cot": true,
+  "cot_pred": [
+   "memory_leak_oom",
+   "search-service"
+  ],
+  "cot_memory": true,
+  "cot_memory_pred": [
+   "memory_leak_oom",
+   "search-service"
+  ],
+  "recalled": "memory: INC-2026-021, INC-2026-004, INC-2026-012, INC-2026-024, INC-2026-009"
+ },
+ {
+  "id": "INC-2026-031",
+  "repeated": false,
+  "cot": true,
+  "cot_pred": [
+   "third_party_outage",
+   "kyc-provider"
+  ],
+  "cot_memory": true,
+  "cot_memory_pred": [
+   "third_party_outage",
+   "kyc-provider"
+  ],
+  "recalled": "memory: INC-2026-017, INC-2026-003, INC-2026-013, INC-2026-006, INC-2026-007"
+ },
+ {
+  "id": "INC-2026-032",
+  "repeated": true,
+  "cot": true,
+  "cot_pred": [
+   "connection_pool_exhaustion",
+   "kyc-service"
+  ],
+  "cot_memory": true,
+  "cot_memory_pred": [
+   "connection_pool_exhaustion",
+   "kyc-service"
+  ],
+  "recalled": "memory: INC-2026-003, INC-2026-017, INC-2026-012, INC-2026-031, INC-2026-010"
+ },
+ {
+  "id": "INC-2026-033",
+  "repeated": false,
+  "cot": true,
+  "cot_pred": [
+   "bad_config_deploy",
+   "rate-limiter"
+  ],
+  "cot_memory": true,
+  "cot_memory_pred": [
+   "bad_config_deploy",
+   "rate-limiter"
+  ],
+  "recalled": "memory: INC-2026-012, INC-2026-024, INC-2026-003, INC-2026-021, INC-2026-004"
+ },
+ {
+  "id": "INC-2026-034",
+  "repeated": false,
+  "cot": true,
+  "cot_pred": [
+   "provider_rate_limit",
+   "payment-gateway"
+  ],
+  "cot_memory": true,
+  "cot_memory_pred": [
+   "provider_rate_limit",
+   "payment-gateway"
+  ],
+  "recalled": "memory: INC-2026-001, INC-2026-006, INC-2026-027, INC-2026-009, INC-2026-011"
+ },
+ {
+  "id": "INC-2026-035",
+  "repeated": false,
+  "cot": true,
+  "cot_pred": [
+   "retry_storm",
+   "payment-gateway"
+  ],
+  "cot_memory": false,
+  "cot_memory_pred": [
+   "retry_storm",
+   "chargeback-service"
+  ],
+  "recalled": "memory: INC-2026-034, INC-2026-001, INC-2026-009, INC-2026-013, INC-2026-006"
+ },
+ {
+  "id": "INC-2026-036",
+  "repeated": false,
+  "cot": true,
+  "cot_pred": [
+   "dns_resolution_failure",
+   "search-service"
+  ],
+  "cot_memory": true,
+  "cot_memory_pred": [
+   "dns_resolution_failure",
+   "search-service"
+  ],
+  "recalled": "memory: INC-2026-021, INC-2026-030, INC-2026-028, INC-2026-024, INC-2026-012"
+ },
+ {
+  "id": "INC-2026-037",
+  "repeated": true,
+  "cot": false,
+  "cot_pred": [
+   "cache_stampede",
+   "feature-flags"
+  ],
+  "cot_memory": false,
+  "cot_memory_pred": [
+   "feature_flag_misconfig",
+   "feature-flags"
+  ],
+  "recalled": "memory: INC-2026-012, INC-2026-033, INC-2026-026, INC-2026-004, INC-2026-024"
+ },
+ {
+  "id": "INC-2026-038",
+  "repeated": false,
+  "cot": true,
+  "cot_pred": [
+   "retry_storm",
+   "kyc-service"
+  ],
+  "cot_memory": true,
+  "cot_memory_pred": [
+   "retry_storm",
+   "kyc-service"
+  ],
+  "recalled": "memory: INC-2026-017, INC-2026-003, INC-2026-032, INC-2026-031, INC-2026-004"
+ },
+ {
+  "id": "INC-2026-039",
+  "repeated": true,
+  "cot": true,
+  "cot_pred": [
+   "connection_pool_exhaustion",
+   "auth-service"
+  ],
+  "cot_memory": true,
+  "cot_memory_pred": [
+   "connection_pool_exhaustion",
+   "auth-service"
+  ],
+  "recalled": "memory: INC-2026-012, INC-2026-033, INC-2026-037, INC-2026-024, INC-2026-003"
+ },
+ {
+  "id": "INC-2026-040",
+  "repeated": true,
+  "cot": true,
+  "cot_pred": [
+   "third_party_outage",
+   "bank-api"
+  ],
+  "cot_memory": false,
+  "cot_memory_pred": [
+   "third_party_outage",
+   "payment-gateway"
+  ],
+  "recalled": "memory: INC-2026-025, INC-2026-002, INC-2026-034, INC-2026-006, INC-2026-011"
+ }
+]

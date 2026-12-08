@@ -120,6 +120,73 @@ python -m investigator.ingest.render      # the PDFs (deterministic, no LLM)
 python -m evals.run_extraction            # the table above (~$0.06)
 ```
 
+## 3. Agentic RAG (Corrective RAG in LangGraph)
+
+An explicit graph: **plan** (split the question into up to 3 steps, each with a tool) → **act** → **grade** (cheap
+model: is the evidence enough?) → **rewrite** the weak steps (at most 2 rounds) → **answer**. Tools: hybrid search
+with reranking, the graph's local context, and `incident_query`, which is a validated query spec (filters, group
+by): the model fills the spec and code does the counting. It is a safe alternative to text-to-SQL.
+
+| system | local | multi-hop | global | all | $ / question | LLM calls | p50 / p95 |
+|---|---|---|---|---|---|---|---|
+| fixed RAG (hybrid top 8) | 0.92 | 0.53 | 0.25 | 0.66 | 0.0008 | 1 | 3.3 s |
+| fixed GraphRAG (local + text) | 0.88 | 0.90 | 0.38 | 0.81 | 0.0014 | 1 | 2.8 s |
+| **agentic RAG** | **0.98** | **0.90** | **0.81** | **0.92** | 0.0017 | 5.1 | 8.3 / 19.5 s |
+
+Global questions ("which months had the most incidents?") went from 0.25 to 0.81 because counting moved to code.
+The agent retried on 9 of 53 questions. Details (PT): [`docs/estudo/04-rag-agentico.md`](docs/estudo/04-rag-agentico.md).
+
+## 4. Reasoning: few-shot, Chain-of-Thought, self-consistency, ensembling
+
+40 new incidents with red herrings in the logs. Task: the root cause (16 categories) and the service where the
+failure started.
+
+| method | both right (95% CI) | $ / incident | LLM calls | p50 |
+|---|---|---|---|---|
+| direct (zero-shot) | 0.85 (0.71-0.93) | 0.0007 | 1 | 0.8 s |
+| few-shot, 3 fixed examples | 0.82 (0.68-0.91) | 0.0009 | 1 | 0.9 s |
+| **few-shot, 3 similar past incidents** | **0.88** (0.74-0.95) | 0.0009 | 1 | 1.0 s |
+| Chain-of-Thought | 0.80 (0.65-0.90) | 0.0011 | 1 | 3.7 s |
+| self-consistency (5 samples, vote) | 0.75 (0.60-0.86) | 0.0056 | 5 | 19.9 s |
+| ensemble (3 judges, vote) | 0.80 (0.65-0.90) | 0.0026 | 3 | 11.5 s |
+
+All the intervals overlap: more reasoning did not buy accuracy on this task, and cost up to 8x more. The voting
+methods are useful for another reason: agreement measures confidence. When all 5 samples agree (27 of 40
+incidents), accuracy is 0.96. When they split (13 incidents), it is 0.31, worse than the direct answer on those
+same incidents (0.62). So disagreement is used to detect hard cases and show competing hypotheses to the human;
+it does not pick the answer. Details (PT): [`docs/estudo/05-raciocinio.md`](docs/estudo/05-raciocinio.md).
+
+```bash
+python -m evals.run_agentic               # ~$0.30
+python -m evals.run_rootcause             # ~$0.47
+```
+
+## 5. Multi-agent, human-in-the-loop and long-term memory
+
+A LangGraph supervisor (cheap model) routes between a researcher (the agentic RAG), a root-cause analyst (the
+Chain-of-Thought reasoner) and a writer that proposes actions, each one flagged as destructive or not.
+Destructive actions hit `interrupt()`: the checkpointer keeps the state, and a human resumes the run with
+`Command(resume=...)`. The baseline is one ReAct agent (`create_agent`) with the same tools.
+
+| system | QA (53) | live incidents: cause + origin (20, 95% CI) | $ / task | LLM calls | p50 |
+|---|---|---|---|---|---|
+| single ReAct agent | **0.93** | 0.70 (0.48-0.85) | 0.0024 | 2.3 | 5.6 s |
+| supervisor + specialists | 0.87 | **0.85** (0.64-0.95) | 0.0025 | 7.0 | 12.7 s |
+
+The first multi-agent design scored 0.74 on QA. Two prompt fixes brought it to 0.87:
+- the router had been sending questions about past incidents to the analyst, which has no documents;
+- the writer had been summarizing away the researcher's steps.
+
+The specialist wins on live incidents, because it is forced to pick one origin. The single agent wins on
+questions, with a third of the calls. The decision is to route by task type, not to put a supervisor on
+everything.
+
+**Long-term memory:** a LangGraph Store holds confirmed investigations with semantic search. This was tested on
+17 repeated incidents in two runs, and both stayed within noise. With 5 recalled cases in the prompt, the model
+anchored on look-alikes: memory fixed 2 incidents and broke 5. Similar past incidents are now shown to the
+human, not injected into the reasoning. Details (PT):
+[`docs/estudo/06-multiagente-e-memoria.md`](docs/estudo/06-multiagente-e-memoria.md).
+
 ## License
 
 MIT

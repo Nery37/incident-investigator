@@ -67,3 +67,11 @@ def test_ledger_survives_concurrent_reads_and_writes(tmp_path):
     with ThreadPoolExecutor(8) as pool:
         list(pool.map(work, range(8)))
     assert round(ledger.total, 6) == round(8 * 50 * 0.001, 6)
+
+
+def test_dated_model_snapshots_use_the_base_price():
+    from investigator.budget import Pricing
+    p = Pricing({"gpt-4.1-mini": [0.4, 1.6], "gpt-4.1": [2.0, 8.0], "default": [9.0, 9.0]})
+    assert p.price("gpt-4.1-mini-2025-04-14") == [0.4, 1.6]       # not the gpt-4.1 price, not the default
+    assert p.price("gpt-4.1-2025-04-14") == [2.0, 8.0]
+    assert p.price("mystery-model") == [9.0, 9.0]

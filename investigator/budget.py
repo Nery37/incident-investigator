@@ -7,6 +7,7 @@ Adapted from agent-redteam/redteam/budget.py.
 from __future__ import annotations
 
 import json
+import os
 import threading
 import time
 from dataclasses import dataclass
@@ -32,8 +33,16 @@ class Pricing:
         self.prices = prices
         self.default = prices.get("default", [2.0, 8.0])
 
+    def price(self, model: str) -> list[float]:
+        """Exact name, else the longest configured name it starts with: APIs report dated snapshots
+        ("gpt-4.1-mini-2025-04-14") for a configured "gpt-4.1-mini". Unknown models get the expensive default."""
+        if model in self.prices:
+            return self.prices[model]
+        known = [k for k in self.prices if k != "default" and model.startswith(k + "-")]
+        return self.prices[max(known, key=len)] if known else self.default
+
     def cost(self, usage: Usage) -> float:
-        inp, out = self.prices.get(usage.model, self.default)
+        inp, out = self.price(usage.model)
         return (usage.input_tokens * inp + usage.output_tokens * out) / 1_000_000
 
 
@@ -74,7 +83,7 @@ class Ledger:
             self.path.parent.mkdir(parents=True, exist_ok=True)
             # atomic: write a temp file, then rename over the old one, so a reader in another process never
             # sees a half-written (empty) file. Found when a 6-thread eval crashed with JSONDecodeError.
-            tmp = self.path.with_suffix(".tmp")
+            tmp = self.path.with_suffix(f".{os.getpid()}.tmp")   # one temp file per process: two runs at once
             tmp.write_text(json.dumps(data, indent=2), encoding="utf-8")
             self._retry(lambda: tmp.replace(self.path))
 

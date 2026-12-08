@@ -1,0 +1,6402 @@
+[
+ {
+  "id": "INC-2026-001",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "third_party_outage",
+   "card-network"
+  ],
+  "gold": [
+   "third_party_outage",
+   "card-network"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.00075,
+  "calls": 1,
+  "seconds": 1.88,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-001",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "third_party_outage",
+   "card-network"
+  ],
+  "gold": [
+   "third_party_outage",
+   "card-network"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000894,
+  "calls": 1,
+  "seconds": 2.24,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-001",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "third_party_outage",
+   "card-network"
+  ],
+  "gold": [
+   "third_party_outage",
+   "card-network"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000913,
+  "calls": 1,
+  "seconds": 1.81,
+  "reasoning": "examples: PM-2025-055, PM-2025-021, PM-2025-034"
+ },
+ {
+  "id": "INC-2026-001",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "third_party_outage",
+   "card-network"
+  ],
+  "gold": [
+   "third_party_outage",
+   "card-network"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001078,
+  "calls": 1,
+  "seconds": 3.85,
+  "reasoning": "The alerts show multiple 5xx errors and timeouts starting around 23:51 in chargeback-service, payment-gateway, and payments-service. These services are downstream of the card-network external provider. The logs indicate that card-network is returning 521 errors (a Cloudflare-specific error indicating the origin server is down), and there is an activity spike with elevated error responses from card-network. The payment-gateway and chargeback-service are retrying requests to card-network but continue to receive 502, 503, and 504 errors, which are typical gateway and service unavailable errors ca"
+ },
+ {
+  "id": "INC-2026-001",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "third_party_outage",
+   "card-network"
+  ],
+  "gold": [
+   "third_party_outage",
+   "card-network"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "third_party_outage",
+    "card-network"
+   ],
+   [
+    "third_party_outage",
+    "card-network"
+   ],
+   [
+    "third_party_outage",
+    "card-network"
+   ],
+   [
+    "third_party_outage",
+    "card-network"
+   ],
+   [
+    "third_party_outage",
+    "card-network"
+   ]
+  ],
+  "usd": 0.006113,
+  "calls": 5,
+  "seconds": 26.05,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-001",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "third_party_outage",
+   "card-network"
+  ],
+  "gold": [
+   "third_party_outage",
+   "card-network"
+  ],
+  "agreement": 0.6666666666666666,
+  "votes": [
+   [
+    "third_party_outage",
+    "card-network"
+   ],
+   [
+    "third_party_outage",
+    "payment-gateway"
+   ],
+   [
+    "third_party_outage",
+    "card-network"
+   ]
+  ],
+  "usd": 0.002745,
+  "calls": 3,
+  "seconds": 13.01,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-002",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "payouts-service"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "payouts-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.00077,
+  "calls": 1,
+  "seconds": 0.84,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-002",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "payouts-service"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "payouts-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000914,
+  "calls": 1,
+  "seconds": 0.85,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-002",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "payouts-service"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "payouts-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000942,
+  "calls": 1,
+  "seconds": 0.93,
+  "reasoning": "examples: PM-2025-034, PM-2025-006, PM-2025-060"
+ },
+ {
+  "id": "INC-2026-002",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "payouts-service"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "payouts-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001199,
+  "calls": 1,
+  "seconds": 4.41,
+  "reasoning": "The alerts indicate high error rates and latency in settlement-service, with many 502 and 504 errors starting around 02:55. The logs show repeated request timeouts after 5000ms and retries by settlement-service when calling its upstream dependency, payouts-service. Payouts-service logs reveal configuration warnings about the 'upstream.timeout' parameter being in a deprecated format ('five_seconds' string instead of integer milliseconds), and falling back to default values. There are no recent deployments in settlement-service, and no network anomalies detected, ruling out bad_config_deploy and"
+ },
+ {
+  "id": "INC-2026-002",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "payouts-service"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "payouts-service"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "bad_config_deploy",
+    "payouts-service"
+   ],
+   [
+    "bad_config_deploy",
+    "payouts-service"
+   ],
+   [
+    "bad_config_deploy",
+    "payouts-service"
+   ],
+   [
+    "bad_config_deploy",
+    "payouts-service"
+   ],
+   [
+    "bad_config_deploy",
+    "payouts-service"
+   ]
+  ],
+  "usd": 0.005752,
+  "calls": 5,
+  "seconds": 20.67,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-002",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "payouts-service"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "payouts-service"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "bad_config_deploy",
+    "payouts-service"
+   ],
+   [
+    "bad_config_deploy",
+    "payouts-service"
+   ],
+   [
+    "bad_config_deploy",
+    "payouts-service"
+   ]
+  ],
+  "usd": 0.002701,
+  "calls": 3,
+  "seconds": 12.46,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-003",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "connection_pool_exhaustion",
+   "kyc-service"
+  ],
+  "gold": [
+   "connection_pool_exhaustion",
+   "kyc-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000749,
+  "calls": 1,
+  "seconds": 1.23,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-003",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "connection_pool_exhaustion",
+   "kyc-service"
+  ],
+  "gold": [
+   "connection_pool_exhaustion",
+   "kyc-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000892,
+  "calls": 1,
+  "seconds": 0.79,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-003",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "connection_pool_exhaustion",
+   "kyc-service"
+  ],
+  "gold": [
+   "connection_pool_exhaustion",
+   "kyc-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000904,
+  "calls": 1,
+  "seconds": 0.96,
+  "reasoning": "examples: PM-2025-034, PM-2025-037, PM-2025-033"
+ },
+ {
+  "id": "INC-2026-003",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "connection_pool_exhaustion",
+   "kyc-service"
+  ],
+  "gold": [
+   "connection_pool_exhaustion",
+   "kyc-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001104,
+  "calls": 1,
+  "seconds": 3.73,
+  "reasoning": "The initial alerts show 504 Gateway Timeout errors on api-gateway and user-service endpoints, indicating downstream services are timing out waiting for responses. The user-service logs show retries to api-gateway, which itself is timing out on requests. The api-gateway health endpoint is still responding 200 OK, so the gateway itself is not fully down. The key clue is the kyc-service warnings about delayed resource acquisition and database resource allocation timeouts. Since kyc-service depends on user-db and document-store, and the warnings mention database connection pool delays, this sugges"
+ },
+ {
+  "id": "INC-2026-003",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "connection_pool_exhaustion",
+   "kyc-service"
+  ],
+  "gold": [
+   "connection_pool_exhaustion",
+   "kyc-service"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "connection_pool_exhaustion",
+    "kyc-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "kyc-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "kyc-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "kyc-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "kyc-service"
+   ]
+  ],
+  "usd": 0.005926,
+  "calls": 5,
+  "seconds": 22.16,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-003",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "connection_pool_exhaustion",
+   "kyc-service"
+  ],
+  "gold": [
+   "connection_pool_exhaustion",
+   "kyc-service"
+  ],
+  "agreement": 0.6666666666666666,
+  "votes": [
+   [
+    "connection_pool_exhaustion",
+    "kyc-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "user-db"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "kyc-service"
+   ]
+  ],
+  "usd": 0.002694,
+  "calls": 3,
+  "seconds": 11.25,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-004",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "memory_leak_oom",
+   "fraud-service"
+  ],
+  "gold": [
+   "memory_leak_oom",
+   "fraud-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000741,
+  "calls": 1,
+  "seconds": 0.78,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-004",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "memory_leak_oom",
+   "fraud-service"
+  ],
+  "gold": [
+   "memory_leak_oom",
+   "fraud-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000885,
+  "calls": 1,
+  "seconds": 0.95,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-004",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "memory_leak_oom",
+   "fraud-service"
+  ],
+  "gold": [
+   "memory_leak_oom",
+   "fraud-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.00088,
+  "calls": 1,
+  "seconds": 0.98,
+  "reasoning": "examples: PM-2025-028, PM-2025-033, PM-2025-039"
+ },
+ {
+  "id": "INC-2026-004",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "memory_leak_oom",
+   "fraud-service"
+  ],
+  "gold": [
+   "memory_leak_oom",
+   "fraud-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001067,
+  "calls": 1,
+  "seconds": 3.73,
+  "reasoning": "The api-gateway shows 503 errors indicating it cannot get timely responses from checkout-service, which itself logs timeouts and increased latency. The checkout-service logs a context deadline exceeded error and retries downstream calls, suggesting it is struggling to process requests. The fraud-service container was restarted with signal 9 (OOM kill), and it shows warnings about memory usage nearing limits and increased GC cycles. Since fraud-service is a dependency of checkout-service, its instability likely causes checkout-service delays and failures. The increased memory usage and containe"
+ },
+ {
+  "id": "INC-2026-004",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "memory_leak_oom",
+   "fraud-service"
+  ],
+  "gold": [
+   "memory_leak_oom",
+   "fraud-service"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "memory_leak_oom",
+    "fraud-service"
+   ],
+   [
+    "memory_leak_oom",
+    "fraud-service"
+   ],
+   [
+    "memory_leak_oom",
+    "fraud-service"
+   ],
+   [
+    "memory_leak_oom",
+    "fraud-service"
+   ],
+   [
+    "memory_leak_oom",
+    "fraud-service"
+   ]
+  ],
+  "usd": 0.005592,
+  "calls": 5,
+  "seconds": 19.47,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-004",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "memory_leak_oom",
+   "fraud-service"
+  ],
+  "gold": [
+   "memory_leak_oom",
+   "fraud-service"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "memory_leak_oom",
+    "fraud-service"
+   ],
+   [
+    "memory_leak_oom",
+    "fraud-service"
+   ],
+   [
+    "memory_leak_oom",
+    "fraud-service"
+   ]
+  ],
+  "usd": 0.002473,
+  "calls": 3,
+  "seconds": 9.44,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-005",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "connection_pool_exhaustion",
+   "ledger-service"
+  ],
+  "gold": [
+   "connection_pool_exhaustion",
+   "ledger-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.00077,
+  "calls": 1,
+  "seconds": 1.19,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-005",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "connection_pool_exhaustion",
+   "ledger-service"
+  ],
+  "gold": [
+   "connection_pool_exhaustion",
+   "ledger-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000914,
+  "calls": 1,
+  "seconds": 0.98,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-005",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "connection_pool_exhaustion",
+   "ledger-service"
+  ],
+  "gold": [
+   "connection_pool_exhaustion",
+   "ledger-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000916,
+  "calls": 1,
+  "seconds": 0.91,
+  "reasoning": "examples: PM-2025-034, PM-2025-048, PM-2025-033"
+ },
+ {
+  "id": "INC-2026-005",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "connection_pool_exhaustion",
+   "ledger-service"
+  ],
+  "gold": [
+   "connection_pool_exhaustion",
+   "ledger-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001148,
+  "calls": 1,
+  "seconds": 3.8,
+  "reasoning": "The alerts start around 21:00 UTC with multiple payment-related services (chargeback-service, checkout-service, payments-service, refunds-service, settlement-service) reporting increased 5xx errors and timeouts. All these services depend on ledger-service, which is the common upstream dependency. The logs show repeated timeouts and connection failures specifically targeting ledger-service. \n\nLedger-service logs reveal warnings about its connection pool exhaustion: \"HikariPool currently has zero available connections\" and \"Connection pool has been fully allocated for over 20 seconds.\" This indi"
+ },
+ {
+  "id": "INC-2026-005",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "connection_pool_exhaustion",
+   "ledger-service"
+  ],
+  "gold": [
+   "connection_pool_exhaustion",
+   "ledger-service"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "connection_pool_exhaustion",
+    "ledger-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "ledger-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "ledger-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "ledger-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "ledger-service"
+   ]
+  ],
+  "usd": 0.005597,
+  "calls": 5,
+  "seconds": 19.82,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-005",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "connection_pool_exhaustion",
+   "ledger-service"
+  ],
+  "gold": [
+   "connection_pool_exhaustion",
+   "ledger-service"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "connection_pool_exhaustion",
+    "ledger-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "ledger-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "ledger-service"
+   ]
+  ],
+  "usd": 0.002631,
+  "calls": 3,
+  "seconds": 10.23,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-006",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "third_party_outage",
+   "card-network"
+  ],
+  "gold": [
+   "third_party_outage",
+   "card-network"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000742,
+  "calls": 1,
+  "seconds": 0.76,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-006",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "third_party_outage",
+   "card-network"
+  ],
+  "gold": [
+   "third_party_outage",
+   "card-network"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000886,
+  "calls": 1,
+  "seconds": 1.07,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-006",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "third_party_outage",
+   "card-network"
+  ],
+  "gold": [
+   "third_party_outage",
+   "card-network"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.00089,
+  "calls": 1,
+  "seconds": 0.87,
+  "reasoning": "examples: PM-2025-008, PM-2025-033, PM-2025-037"
+ },
+ {
+  "id": "INC-2026-006",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "third_party_outage",
+   "card-network"
+  ],
+  "gold": [
+   "third_party_outage",
+   "card-network"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001115,
+  "calls": 1,
+  "seconds": 3.43,
+  "reasoning": "The incident starts with multiple 5xx errors and timeouts in chargeback-service, payment-gateway, and payments-service around 10:07. These services are tightly coupled: chargeback-service depends on payments-service and card-network; payments-service depends on payment-gateway and ledger-service; payment-gateway depends on card-network and pix-spi.\n\nThe logs show errors in chargeback-service and payments-service indicating upstream failures, and payment-gateway logs show retries and 503 errors from upstream. The card-network logs show minor latency spikes and intermittent upstream failures, wi"
+ },
+ {
+  "id": "INC-2026-006",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "third_party_outage",
+   "card-network"
+  ],
+  "gold": [
+   "third_party_outage",
+   "card-network"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "third_party_outage",
+    "card-network"
+   ],
+   [
+    "third_party_outage",
+    "card-network"
+   ],
+   [
+    "third_party_outage",
+    "card-network"
+   ],
+   [
+    "third_party_outage",
+    "card-network"
+   ],
+   [
+    "third_party_outage",
+    "card-network"
+   ]
+  ],
+  "usd": 0.005553,
+  "calls": 5,
+  "seconds": 19.81,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-006",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "third_party_outage",
+   "card-network"
+  ],
+  "gold": [
+   "third_party_outage",
+   "card-network"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "third_party_outage",
+    "card-network"
+   ],
+   [
+    "third_party_outage",
+    "card-network"
+   ],
+   [
+    "third_party_outage",
+    "card-network"
+   ]
+  ],
+  "usd": 0.002625,
+  "calls": 3,
+  "seconds": 12.34,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-007",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "connection_pool_exhaustion",
+   "ledger-service"
+  ],
+  "gold": [
+   "connection_pool_exhaustion",
+   "ledger-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000756,
+  "calls": 1,
+  "seconds": 0.87,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-007",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "connection_pool_exhaustion",
+   "ledger-service"
+  ],
+  "gold": [
+   "connection_pool_exhaustion",
+   "ledger-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000899,
+  "calls": 1,
+  "seconds": 0.92,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-007",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "connection_pool_exhaustion",
+   "ledger-service"
+  ],
+  "gold": [
+   "connection_pool_exhaustion",
+   "ledger-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000908,
+  "calls": 1,
+  "seconds": 1.02,
+  "reasoning": "examples: PM-2025-034, PM-2025-055, PM-2025-033"
+ },
+ {
+  "id": "INC-2026-007",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "connection_pool_exhaustion",
+   "ledger-service"
+  ],
+  "gold": [
+   "connection_pool_exhaustion",
+   "ledger-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.00109,
+  "calls": 1,
+  "seconds": 5.2,
+  "reasoning": "The initial alerts show multiple services (chargeback-service, checkout-service, payments-service, refunds-service, settlement-service) experiencing timeouts and 503 errors starting at 12:15. These services depend heavily on payments-service and ledger-service. The logs indicate connection pool exhaustion explicitly in refunds-service and connection wait time exceeded thresholds. Ledger-service logs show warnings about delayed resource acquisition and database connection requests queued longer than expected, indicating that ledger-service is struggling to get database connections. The database"
+ },
+ {
+  "id": "INC-2026-007",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "connection_pool_exhaustion",
+   "ledger-service"
+  ],
+  "gold": [
+   "connection_pool_exhaustion",
+   "ledger-service"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "connection_pool_exhaustion",
+    "ledger-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "ledger-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "ledger-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "ledger-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "ledger-service"
+   ]
+  ],
+  "usd": 0.005245,
+  "calls": 5,
+  "seconds": 16.09,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-007",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "connection_pool_exhaustion",
+   "ledger-service"
+  ],
+  "gold": [
+   "connection_pool_exhaustion",
+   "ledger-service"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "connection_pool_exhaustion",
+    "ledger-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "ledger-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "ledger-service"
+   ]
+  ],
+  "usd": 0.002604,
+  "calls": 3,
+  "seconds": 13.52,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-008",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "cache_stampede",
+   "session-cache"
+  ],
+  "gold": [
+   "cache_stampede",
+   "session-cache"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000745,
+  "calls": 1,
+  "seconds": 1.59,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-008",
+  "method": "fewshot",
+  "cause_ok": false,
+  "origin_ok": true,
+  "both_ok": false,
+  "pred": [
+   "connection_pool_exhaustion",
+   "session-cache"
+  ],
+  "gold": [
+   "cache_stampede",
+   "session-cache"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000892,
+  "calls": 1,
+  "seconds": 1.03,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-008",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "cache_stampede",
+   "session-cache"
+  ],
+  "gold": [
+   "cache_stampede",
+   "session-cache"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000882,
+  "calls": 1,
+  "seconds": 0.81,
+  "reasoning": "examples: PM-2025-018, PM-2025-022, PM-2025-033"
+ },
+ {
+  "id": "INC-2026-008",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "cache_stampede",
+   "session-cache"
+  ],
+  "gold": [
+   "cache_stampede",
+   "session-cache"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001085,
+  "calls": 1,
+  "seconds": 3.36,
+  "reasoning": "The initial errors start around 01:11 with auth-service timing out waiting for a response from session-cache, indicating session-cache is likely the root cause. Subsequent errors in api-gateway, checkout-service, feature-flags, fraud-service, currency-service, pricing-service, and rate-limiter all point to failures or timeouts related to session-cache or cache misses. The logs explicitly show session-cache reporting redis connection resets and connection refused errors starting at 01:14, along with elevated cache miss ratios. This suggests session-cache (Redis) is down or unreachable, causing "
+ },
+ {
+  "id": "INC-2026-008",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "cache_stampede",
+   "session-cache"
+  ],
+  "gold": [
+   "cache_stampede",
+   "session-cache"
+  ],
+  "agreement": 0.8,
+  "votes": [
+   [
+    "cache_stampede",
+    "session-cache"
+   ],
+   [
+    "cache_stampede",
+    "session-cache"
+   ],
+   [
+    "cache_stampede",
+    "session-cache"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "session-cache"
+   ],
+   [
+    "cache_stampede",
+    "session-cache"
+   ]
+  ],
+  "usd": 0.005927,
+  "calls": 5,
+  "seconds": 21.76,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-008",
+  "method": "ensemble",
+  "cause_ok": false,
+  "origin_ok": true,
+  "both_ok": false,
+  "pred": [
+   "connection_pool_exhaustion",
+   "session-cache"
+  ],
+  "gold": [
+   "cache_stampede",
+   "session-cache"
+  ],
+  "agreement": 0.6666666666666666,
+  "votes": [
+   [
+    "cache_stampede",
+    "session-cache"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "session-cache"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "session-cache"
+   ]
+  ],
+  "usd": 0.002599,
+  "calls": 3,
+  "seconds": 10.67,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-009",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "expired_tls_certificate",
+   "payment-gateway"
+  ],
+  "gold": [
+   "expired_tls_certificate",
+   "payment-gateway"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000729,
+  "calls": 1,
+  "seconds": 0.86,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-009",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "expired_tls_certificate",
+   "payment-gateway"
+  ],
+  "gold": [
+   "expired_tls_certificate",
+   "payment-gateway"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000872,
+  "calls": 1,
+  "seconds": 0.87,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-009",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "expired_tls_certificate",
+   "payment-gateway"
+  ],
+  "gold": [
+   "expired_tls_certificate",
+   "payment-gateway"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.00088,
+  "calls": 1,
+  "seconds": 0.99,
+  "reasoning": "examples: PM-2025-060, PM-2025-033, PM-2025-044"
+ },
+ {
+  "id": "INC-2026-009",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "expired_tls_certificate",
+   "payment-gateway"
+  ],
+  "gold": [
+   "expired_tls_certificate",
+   "payment-gateway"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001079,
+  "calls": 1,
+  "seconds": 3.85,
+  "reasoning": "The initial errors start appearing around 20:02 in checkout-service with 502 Bad Gateway errors indicating upstream failures. Shortly after, chargeback-service reports timeouts and connection resets, and payments-service shows 504 Gateway Timeout errors, all pointing to upstream services being unresponsive or failing. Refunds-service also reports 502 errors. The payment-gateway logs at 20:06 show TLS handshake failures and warnings about invalid certificates, including an untrusted SSL certificate. Since payment-gateway is a dependency of payments-service and chargeback-service, and these serv"
+ },
+ {
+  "id": "INC-2026-009",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "expired_tls_certificate",
+   "payment-gateway"
+  ],
+  "gold": [
+   "expired_tls_certificate",
+   "payment-gateway"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "expired_tls_certificate",
+    "payment-gateway"
+   ],
+   [
+    "expired_tls_certificate",
+    "payment-gateway"
+   ],
+   [
+    "expired_tls_certificate",
+    "payment-gateway"
+   ],
+   [
+    "expired_tls_certificate",
+    "payment-gateway"
+   ],
+   [
+    "expired_tls_certificate",
+    "payment-gateway"
+   ]
+  ],
+  "usd": 0.005157,
+  "calls": 5,
+  "seconds": 17.19,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-009",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "expired_tls_certificate",
+   "payment-gateway"
+  ],
+  "gold": [
+   "expired_tls_certificate",
+   "payment-gateway"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "expired_tls_certificate",
+    "payment-gateway"
+   ],
+   [
+    "expired_tls_certificate",
+    "payment-gateway"
+   ],
+   [
+    "expired_tls_certificate",
+    "payment-gateway"
+   ]
+  ],
+  "usd": 0.00245,
+  "calls": 3,
+  "seconds": 8.84,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-010",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "secrets-vault"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "secrets-vault"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000778,
+  "calls": 1,
+  "seconds": 0.82,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-010",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "secrets-vault"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "secrets-vault"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000922,
+  "calls": 1,
+  "seconds": 0.8,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-010",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "secrets-vault"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "secrets-vault"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000944,
+  "calls": 1,
+  "seconds": 1.0,
+  "reasoning": "examples: PM-2025-037, PM-2025-054, PM-2025-034"
+ },
+ {
+  "id": "INC-2026-010",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "secrets-vault"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "secrets-vault"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001189,
+  "calls": 1,
+  "seconds": 3.98,
+  "reasoning": "The incident starts around 06:50 with multiple services reporting 504 Gateway Timeout and 500 Internal Server Errors. The api-gateway and payment-gateway show high latency and timeouts, indicating they are waiting on downstream services. The chain of affected services includes api-gateway, auth-service, chargeback-service, checkout-service, payment-gateway, payments-service, payouts-service, refunds-service, and settlement-service, all showing errors and timeouts. \n\nThe secrets-vault logs show warnings about missing configuration keys and fallback to default values at 06:50:40, shortly after t"
+ },
+ {
+  "id": "INC-2026-010",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "secrets-vault"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "secrets-vault"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "bad_config_deploy",
+    "secrets-vault"
+   ],
+   [
+    "bad_config_deploy",
+    "secrets-vault"
+   ],
+   [
+    "bad_config_deploy",
+    "secrets-vault"
+   ],
+   [
+    "bad_config_deploy",
+    "secrets-vault"
+   ],
+   [
+    "bad_config_deploy",
+    "secrets-vault"
+   ]
+  ],
+  "usd": 0.00639,
+  "calls": 5,
+  "seconds": 24.77,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-010",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "secrets-vault"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "secrets-vault"
+  ],
+  "agreement": 0.6666666666666666,
+  "votes": [
+   [
+    "bad_config_deploy",
+    "secrets-vault"
+   ],
+   [
+    "bad_config_deploy",
+    "secrets-vault"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "payments-db"
+   ]
+  ],
+  "usd": 0.003238,
+  "calls": 3,
+  "seconds": 15.6,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-011",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "provider_rate_limit",
+   "currency-service"
+  ],
+  "gold": [
+   "provider_rate_limit",
+   "currency-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000733,
+  "calls": 1,
+  "seconds": 0.78,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-011",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "provider_rate_limit",
+   "currency-service"
+  ],
+  "gold": [
+   "provider_rate_limit",
+   "currency-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000876,
+  "calls": 1,
+  "seconds": 1.13,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-011",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "provider_rate_limit",
+   "currency-service"
+  ],
+  "gold": [
+   "provider_rate_limit",
+   "currency-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.00089,
+  "calls": 1,
+  "seconds": 1.24,
+  "reasoning": "examples: PM-2025-003, PM-2025-055, PM-2025-040"
+ },
+ {
+  "id": "INC-2026-011",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "provider_rate_limit",
+   "currency-service"
+  ],
+  "gold": [
+   "provider_rate_limit",
+   "currency-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.00099,
+  "calls": 1,
+  "seconds": 2.66,
+  "reasoning": "The initial errors start at checkout-service with 503 errors when calling pricing-service, indicating pricing-service is failing to handle requests. Pricing-service logs show timeouts and 504 Gateway Timeout errors, pointing to delays in processing. Pricing-service depends on currency-service, which logs rate limit warnings and 503 errors from its external API calls, plus info about request delays due to quota limits. This suggests currency-service is being rate limited by its external provider, causing it to respond slowly or with errors to pricing-service. Pricing-service then becomes overlo"
+ },
+ {
+  "id": "INC-2026-011",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "provider_rate_limit",
+   "currency-service"
+  ],
+  "gold": [
+   "provider_rate_limit",
+   "currency-service"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "provider_rate_limit",
+    "currency-service"
+   ],
+   [
+    "provider_rate_limit",
+    "currency-service"
+   ],
+   [
+    "provider_rate_limit",
+    "currency-service"
+   ],
+   [
+    "provider_rate_limit",
+    "currency-service"
+   ],
+   [
+    "provider_rate_limit",
+    "currency-service"
+   ]
+  ],
+  "usd": 0.005472,
+  "calls": 5,
+  "seconds": 18.85,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-011",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "provider_rate_limit",
+   "currency-service"
+  ],
+  "gold": [
+   "provider_rate_limit",
+   "currency-service"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "provider_rate_limit",
+    "currency-service"
+   ],
+   [
+    "provider_rate_limit",
+    "currency-service"
+   ],
+   [
+    "provider_rate_limit",
+    "currency-service"
+   ]
+  ],
+  "usd": 0.002521,
+  "calls": 3,
+  "seconds": 9.4,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-012",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "auth-service"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "auth-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000729,
+  "calls": 1,
+  "seconds": 0.83,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-012",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "auth-service"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "auth-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000872,
+  "calls": 1,
+  "seconds": 0.96,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-012",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "auth-service"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "auth-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.00088,
+  "calls": 1,
+  "seconds": 0.8,
+  "reasoning": "examples: PM-2025-037, PM-2025-057, PM-2025-010"
+ },
+ {
+  "id": "INC-2026-012",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "auth-service"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "auth-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001052,
+  "calls": 1,
+  "seconds": 3.04,
+  "reasoning": "The initial alerts show 504 Gateway Timeout errors in api-gateway and merchant-dashboard, indicating downstream services are not responding in time. The merchant-dashboard depends on api-gateway, so the problem likely originates upstream of merchant-dashboard. The api-gateway logs show a 502 Bad Gateway error from auth-service, suggesting auth-service is failing to respond properly. Auth-service logs show warnings about a malformed or missing 'upstream_timeout' configuration value, which could cause requests to hang or timeout if the timeout is not set correctly. Shortly after, auth-service re"
+ },
+ {
+  "id": "INC-2026-012",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "auth-service"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "auth-service"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "bad_config_deploy",
+    "auth-service"
+   ],
+   [
+    "bad_config_deploy",
+    "auth-service"
+   ],
+   [
+    "bad_config_deploy",
+    "auth-service"
+   ],
+   [
+    "bad_config_deploy",
+    "auth-service"
+   ],
+   [
+    "bad_config_deploy",
+    "auth-service"
+   ]
+  ],
+  "usd": 0.005508,
+  "calls": 5,
+  "seconds": 19.15,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-012",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "auth-service"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "auth-service"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "bad_config_deploy",
+    "auth-service"
+   ],
+   [
+    "bad_config_deploy",
+    "auth-service"
+   ],
+   [
+    "bad_config_deploy",
+    "auth-service"
+   ]
+  ],
+  "usd": 0.002627,
+  "calls": 3,
+  "seconds": 12.04,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-013",
+  "method": "direct",
+  "cause_ok": false,
+  "origin_ok": true,
+  "both_ok": false,
+  "pred": [
+   "retry_storm",
+   "chargeback-service"
+  ],
+  "gold": [
+   "provider_rate_limit",
+   "chargeback-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.00074,
+  "calls": 1,
+  "seconds": 0.91,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-013",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "provider_rate_limit",
+   "chargeback-service"
+  ],
+  "gold": [
+   "provider_rate_limit",
+   "chargeback-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000883,
+  "calls": 1,
+  "seconds": 0.86,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-013",
+  "method": "fewshot_sim",
+  "cause_ok": false,
+  "origin_ok": true,
+  "both_ok": false,
+  "pred": [
+   "retry_storm",
+   "chargeback-service"
+  ],
+  "gold": [
+   "provider_rate_limit",
+   "chargeback-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000888,
+  "calls": 1,
+  "seconds": 1.65,
+  "reasoning": "examples: PM-2025-042, PM-2025-048, PM-2025-055"
+ },
+ {
+  "id": "INC-2026-013",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "provider_rate_limit",
+   "chargeback-service"
+  ],
+  "gold": [
+   "provider_rate_limit",
+   "chargeback-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.00109,
+  "calls": 1,
+  "seconds": 3.27,
+  "reasoning": "The logs show that the initial errors start with chargeback-service receiving 429 responses, indicating it is being rate limited. Chargeback-service then retries after the specified retry-after interval. Wallet-service logs show timeouts and retries when calling chargeback-service, indicating that wallet-service depends on chargeback-service and is experiencing delays or failures due to chargeback-service's rate limiting. Transaction-service errors are downstream of wallet-service, receiving 503 and 504 errors when calling wallet-service, which are symptoms of wallet-service being overloaded o"
+ },
+ {
+  "id": "INC-2026-013",
+  "method": "self_consist",
+  "cause_ok": false,
+  "origin_ok": true,
+  "both_ok": false,
+  "pred": [
+   "retry_storm",
+   "chargeback-service"
+  ],
+  "gold": [
+   "provider_rate_limit",
+   "chargeback-service"
+  ],
+  "agreement": 0.6,
+  "votes": [
+   [
+    "provider_rate_limit",
+    "chargeback-service"
+   ],
+   [
+    "retry_storm",
+    "chargeback-service"
+   ],
+   [
+    "provider_rate_limit",
+    "chargeback-service"
+   ],
+   [
+    "retry_storm",
+    "chargeback-service"
+   ],
+   [
+    "retry_storm",
+    "chargeback-service"
+   ]
+  ],
+  "usd": 0.005411,
+  "calls": 5,
+  "seconds": 18.46,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-013",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "provider_rate_limit",
+   "chargeback-service"
+  ],
+  "gold": [
+   "provider_rate_limit",
+   "chargeback-service"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "provider_rate_limit",
+    "chargeback-service"
+   ],
+   [
+    "provider_rate_limit",
+    "chargeback-service"
+   ],
+   [
+    "provider_rate_limit",
+    "chargeback-service"
+   ]
+  ],
+  "usd": 0.002536,
+  "calls": 3,
+  "seconds": 11.9,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-014",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "retry_storm",
+   "notifications-worker"
+  ],
+  "gold": [
+   "retry_storm",
+   "notifications-worker"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000748,
+  "calls": 1,
+  "seconds": 0.76,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-014",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "retry_storm",
+   "notifications-worker"
+  ],
+  "gold": [
+   "retry_storm",
+   "notifications-worker"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000892,
+  "calls": 1,
+  "seconds": 0.93,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-014",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "retry_storm",
+   "notifications-worker"
+  ],
+  "gold": [
+   "retry_storm",
+   "notifications-worker"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000896,
+  "calls": 1,
+  "seconds": 1.05,
+  "reasoning": "examples: PM-2025-011, PM-2025-042, PM-2025-058"
+ },
+ {
+  "id": "INC-2026-014",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "retry_storm",
+   "notifications-worker"
+  ],
+  "gold": [
+   "retry_storm",
+   "notifications-worker"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001007,
+  "calls": 1,
+  "seconds": 3.08,
+  "reasoning": "The alerts indicate slow responses and client timeouts in notifications-service and user-api-service starting around 09:22. The errors include HTTP 504 Gateway Timeout and 500 Internal Server Errors, with retries happening rapidly (0ms delay), suggesting a retry storm. The notifications-worker logs show delayed message processing and requeuing tasks, indicating backlog or processing delays in the event-bus or downstream workers. No database or external system errors are reported, ruling out connection pool exhaustion or third-party outages. The rapid retries and increasing latency suggest a re"
+ },
+ {
+  "id": "INC-2026-014",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "retry_storm",
+   "notifications-worker"
+  ],
+  "gold": [
+   "retry_storm",
+   "notifications-worker"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "retry_storm",
+    "notifications-worker"
+   ],
+   [
+    "retry_storm",
+    "notifications-worker"
+   ],
+   [
+    "retry_storm",
+    "notifications-worker"
+   ],
+   [
+    "retry_storm",
+    "notifications-worker"
+   ],
+   [
+    "retry_storm",
+    "notifications-worker"
+   ]
+  ],
+  "usd": 0.005402,
+  "calls": 5,
+  "seconds": 18.67,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-014",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "retry_storm",
+   "notifications-worker"
+  ],
+  "gold": [
+   "retry_storm",
+   "notifications-worker"
+  ],
+  "agreement": 0.6666666666666666,
+  "votes": [
+   [
+    "retry_storm",
+    "notifications-worker"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "notifications-worker"
+   ],
+   [
+    "retry_storm",
+    "notifications-worker"
+   ]
+  ],
+  "usd": 0.002538,
+  "calls": 3,
+  "seconds": 12.5,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-015",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "settlement-service"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "settlement-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000732,
+  "calls": 1,
+  "seconds": 0.8,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-015",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "settlement-service"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "settlement-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000876,
+  "calls": 1,
+  "seconds": 0.82,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-015",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "settlement-service"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "settlement-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.00089,
+  "calls": 1,
+  "seconds": 1.05,
+  "reasoning": "examples: PM-2025-006, PM-2025-027, PM-2025-044"
+ },
+ {
+  "id": "INC-2026-015",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "settlement-service"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "settlement-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001097,
+  "calls": 1,
+  "seconds": 4.04,
+  "reasoning": "The alerts indicate high error rates and timeouts in payment-service and reconciliation-service starting around 06:15. Logs show payment-service experiencing timeouts, 502 Bad Gateway errors, and connection refused errors, suggesting it cannot reach an upstream dependency. Reconciliation-service logs show retries and 503 errors, indicating it depends on payment-service and is affected by its failures. The settlement-service logs reveal a configuration parsing failure due to a missing key 'upstream.timeout_ms' during startup, causing its startup sequence to be interrupted. Since settlement-serv"
+ },
+ {
+  "id": "INC-2026-015",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "settlement-service"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "settlement-service"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "bad_config_deploy",
+    "settlement-service"
+   ],
+   [
+    "bad_config_deploy",
+    "settlement-service"
+   ],
+   [
+    "bad_config_deploy",
+    "settlement-service"
+   ],
+   [
+    "bad_config_deploy",
+    "settlement-service"
+   ],
+   [
+    "bad_config_deploy",
+    "settlement-service"
+   ]
+  ],
+  "usd": 0.005655,
+  "calls": 5,
+  "seconds": 20.79,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-015",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "settlement-service"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "settlement-service"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "bad_config_deploy",
+    "settlement-service"
+   ],
+   [
+    "bad_config_deploy",
+    "settlement-service"
+   ],
+   [
+    "bad_config_deploy",
+    "settlement-service"
+   ]
+  ],
+  "usd": 0.002668,
+  "calls": 3,
+  "seconds": 11.81,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-016",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "kafka_consumer_lag",
+   "event-bus"
+  ],
+  "gold": [
+   "kafka_consumer_lag",
+   "chargeback-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000731,
+  "calls": 1,
+  "seconds": 0.85,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-016",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "kafka_consumer_lag",
+   "event-bus"
+  ],
+  "gold": [
+   "kafka_consumer_lag",
+   "chargeback-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000874,
+  "calls": 1,
+  "seconds": 0.82,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-016",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "kafka_consumer_lag",
+   "chargeback-service"
+  ],
+  "gold": [
+   "kafka_consumer_lag",
+   "chargeback-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000876,
+  "calls": 1,
+  "seconds": 1.3,
+  "reasoning": "examples: PM-2025-034, PM-2025-033, PM-2025-030"
+ },
+ {
+  "id": "INC-2026-016",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "kafka_consumer_lag",
+   "event-bus"
+  ],
+  "gold": [
+   "kafka_consumer_lag",
+   "chargeback-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000969,
+  "calls": 1,
+  "seconds": 3.66,
+  "reasoning": "The logs indicate that the initial problem is with the event processing system, specifically with the payments.events Kafka topic partition 7. Multiple services (payment-reconciliation-service, notification-service, chargeback-service) report timeouts, retries, and increasing backlog related to this event stream. The chargeback-service logs explicitly mention consumer group delay and backlog growth, indicating that events are not being processed in a timely manner. There are no signs of resource exhaustion, TLS issues, or configuration errors mentioned. The symptoms align with Kafka consumer l"
+ },
+ {
+  "id": "INC-2026-016",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "kafka_consumer_lag",
+   "event-bus"
+  ],
+  "gold": [
+   "kafka_consumer_lag",
+   "chargeback-service"
+  ],
+  "agreement": 0.8,
+  "votes": [
+   [
+    "kafka_consumer_lag",
+    "event-bus"
+   ],
+   [
+    "kafka_consumer_lag",
+    "event-bus"
+   ],
+   [
+    "kafka_consumer_lag",
+    "event-bus"
+   ],
+   [
+    "kafka_consumer_lag",
+    "payment-gateway"
+   ],
+   [
+    "kafka_consumer_lag",
+    "event-bus"
+   ]
+  ],
+  "usd": 0.005148,
+  "calls": 5,
+  "seconds": 17.14,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-016",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "kafka_consumer_lag",
+   "event-bus"
+  ],
+  "gold": [
+   "kafka_consumer_lag",
+   "chargeback-service"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "kafka_consumer_lag",
+    "event-bus"
+   ],
+   [
+    "kafka_consumer_lag",
+    "event-bus"
+   ],
+   [
+    "kafka_consumer_lag",
+    "event-bus"
+   ]
+  ],
+  "usd": 0.002373,
+  "calls": 3,
+  "seconds": 9.11,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-017",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "lock_contention_migration",
+   "user-db"
+  ],
+  "gold": [
+   "lock_contention_migration",
+   "user-db"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000746,
+  "calls": 1,
+  "seconds": 0.8,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-017",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "lock_contention_migration",
+   "user-db"
+  ],
+  "gold": [
+   "lock_contention_migration",
+   "user-db"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000889,
+  "calls": 1,
+  "seconds": 1.03,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-017",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "lock_contention_migration",
+   "user-db"
+  ],
+  "gold": [
+   "lock_contention_migration",
+   "user-db"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000898,
+  "calls": 1,
+  "seconds": 0.91,
+  "reasoning": "examples: PM-2025-037, PM-2025-054, PM-2025-033"
+ },
+ {
+  "id": "INC-2026-017",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "lock_contention_migration",
+   "user-db"
+  ],
+  "gold": [
+   "lock_contention_migration",
+   "user-db"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001035,
+  "calls": 1,
+  "seconds": 3.07,
+  "reasoning": "The incident starts with 502 and 504 errors at the api-gateway, indicating downstream service failures. Auth-service and kyc-service report retries and timeouts when calling user-service, suggesting user-service is slow or unresponsive. User-service logs show delayed query execution and database timeouts, pointing to database issues. The user-db log about waiting for an exclusive lock on the payments table indicates lock contention in the database. Since user-service depends on user-db, and the lock is on a payments table (likely shared or related), this lock contention is causing queries to h"
+ },
+ {
+  "id": "INC-2026-017",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "lock_contention_migration",
+   "user-db"
+  ],
+  "gold": [
+   "lock_contention_migration",
+   "user-db"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "lock_contention_migration",
+    "user-db"
+   ],
+   [
+    "lock_contention_migration",
+    "user-db"
+   ],
+   [
+    "lock_contention_migration",
+    "user-db"
+   ],
+   [
+    "lock_contention_migration",
+    "user-db"
+   ],
+   [
+    "lock_contention_migration",
+    "user-db"
+   ]
+  ],
+  "usd": 0.005654,
+  "calls": 5,
+  "seconds": 19.11,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-017",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "lock_contention_migration",
+   "user-db"
+  ],
+  "gold": [
+   "lock_contention_migration",
+   "user-db"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "lock_contention_migration",
+    "user-db"
+   ],
+   [
+    "lock_contention_migration",
+    "user-db"
+   ],
+   [
+    "lock_contention_migration",
+    "user-db"
+   ]
+  ],
+  "usd": 0.002668,
+  "calls": 3,
+  "seconds": 11.62,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-018",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "third_party_outage",
+   "fx-provider"
+  ],
+  "gold": [
+   "third_party_outage",
+   "fx-provider"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000733,
+  "calls": 1,
+  "seconds": 0.84,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-018",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "third_party_outage",
+   "fx-provider"
+  ],
+  "gold": [
+   "third_party_outage",
+   "fx-provider"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000877,
+  "calls": 1,
+  "seconds": 1.1,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-018",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "third_party_outage",
+   "fx-provider"
+  ],
+  "gold": [
+   "third_party_outage",
+   "fx-provider"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000868,
+  "calls": 1,
+  "seconds": 0.99,
+  "reasoning": "examples: PM-2025-050, PM-2025-026, PM-2025-055"
+ },
+ {
+  "id": "INC-2026-018",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "third_party_outage",
+   "fx-provider"
+  ],
+  "gold": [
+   "third_party_outage",
+   "fx-provider"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001069,
+  "calls": 1,
+  "seconds": 3.51,
+  "reasoning": "The alerts started at 00:00 with currency-service and pricing-service showing 503 and 504 errors and timeouts. Both services depend on fx-provider for exchange rates and currency data. The logs show currency-service and pricing-service failing with 503 and 504 errors, indicating their upstream dependency is failing. The fx-provider logs show increased error rates connecting to an external endpoint, including 503 errors and timeouts connecting to a third-party API. There are no recent deployments or config changes in currency-service or pricing-service, so bad_config_deploy is unlikely. The err"
+ },
+ {
+  "id": "INC-2026-018",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "third_party_outage",
+   "fx-provider"
+  ],
+  "gold": [
+   "third_party_outage",
+   "fx-provider"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "third_party_outage",
+    "fx-provider"
+   ],
+   [
+    "third_party_outage",
+    "fx-provider"
+   ],
+   [
+    "third_party_outage",
+    "fx-provider"
+   ],
+   [
+    "third_party_outage",
+    "fx-provider"
+   ],
+   [
+    "third_party_outage",
+    "fx-provider"
+   ]
+  ],
+  "usd": 0.005165,
+  "calls": 5,
+  "seconds": 15.64,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-018",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "third_party_outage",
+   "fx-provider"
+  ],
+  "gold": [
+   "third_party_outage",
+   "fx-provider"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "third_party_outage",
+    "fx-provider"
+   ],
+   [
+    "third_party_outage",
+    "fx-provider"
+   ],
+   [
+    "third_party_outage",
+    "fx-provider"
+   ]
+  ],
+  "usd": 0.00256,
+  "calls": 3,
+  "seconds": 11.27,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-019",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "cache_stampede",
+   "session-cache"
+  ],
+  "gold": [
+   "cache_stampede",
+   "session-cache"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000746,
+  "calls": 1,
+  "seconds": 0.74,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-019",
+  "method": "fewshot",
+  "cause_ok": false,
+  "origin_ok": true,
+  "both_ok": false,
+  "pred": [
+   "connection_pool_exhaustion",
+   "session-cache"
+  ],
+  "gold": [
+   "cache_stampede",
+   "session-cache"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000893,
+  "calls": 1,
+  "seconds": 0.91,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-019",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "cache_stampede",
+   "session-cache"
+  ],
+  "gold": [
+   "cache_stampede",
+   "session-cache"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000896,
+  "calls": 1,
+  "seconds": 0.84,
+  "reasoning": "examples: PM-2025-018, PM-2025-022, PM-2025-037"
+ },
+ {
+  "id": "INC-2026-019",
+  "method": "cot",
+  "cause_ok": false,
+  "origin_ok": true,
+  "both_ok": false,
+  "pred": [
+   "connection_pool_exhaustion",
+   "session-cache"
+  ],
+  "gold": [
+   "cache_stampede",
+   "session-cache"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001143,
+  "calls": 1,
+  "seconds": 3.86,
+  "reasoning": "The initial errors appear in multiple API services (api-gateway, auth-service, checkout-service, currency-service, feature-flags, fraud-service, pricing-service, rate-limiter) starting around 16:10. These services depend heavily on session-cache (Redis) for session data, feature flags, rate limiting, and caching. The logs show Redis connection lost and refused connection warnings at session-cache starting at 16:11:27, followed by a spike in cache miss rate to 97%. This indicates that the Redis cache is either down or unreachable, causing all dependent services to experience timeouts and errors"
+ },
+ {
+  "id": "INC-2026-019",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "cache_stampede",
+   "session-cache"
+  ],
+  "gold": [
+   "cache_stampede",
+   "session-cache"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "cache_stampede",
+    "session-cache"
+   ],
+   [
+    "cache_stampede",
+    "session-cache"
+   ],
+   [
+    "cache_stampede",
+    "session-cache"
+   ],
+   [
+    "cache_stampede",
+    "session-cache"
+   ],
+   [
+    "cache_stampede",
+    "session-cache"
+   ]
+  ],
+  "usd": 0.005743,
+  "calls": 5,
+  "seconds": 20.61,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-019",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "cache_stampede",
+   "session-cache"
+  ],
+  "gold": [
+   "cache_stampede",
+   "session-cache"
+  ],
+  "agreement": 0.6666666666666666,
+  "votes": [
+   [
+    "cache_stampede",
+    "session-cache"
+   ],
+   [
+    "cache_stampede",
+    "session-cache"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "session-cache"
+   ]
+  ],
+  "usd": 0.002715,
+  "calls": 3,
+  "seconds": 11.51,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-020",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "cron_overlap",
+   "ledger-reconciler"
+  ],
+  "gold": [
+   "cron_overlap",
+   "ledger-reconciler"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000728,
+  "calls": 1,
+  "seconds": 0.79,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-020",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "cron_overlap",
+   "ledger-reconciler"
+  ],
+  "gold": [
+   "cron_overlap",
+   "ledger-reconciler"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000871,
+  "calls": 1,
+  "seconds": 0.93,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-020",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "cron_overlap",
+   "ledger-reconciler"
+  ],
+  "gold": [
+   "cron_overlap",
+   "ledger-reconciler"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000871,
+  "calls": 1,
+  "seconds": 1.01,
+  "reasoning": "examples: PM-2025-001, PM-2025-019, PM-2025-016"
+ },
+ {
+  "id": "INC-2026-020",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "cron_overlap",
+   "ledger-reconciler"
+  ],
+  "gold": [
+   "cron_overlap",
+   "ledger-reconciler"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001111,
+  "calls": 1,
+  "seconds": 3.75,
+  "reasoning": "The initial alert mentions delayed processing and increased job durations platform-wide, with specific warnings about job overlaps in the ledger-reconciler logs starting at 08:45. The ledger-reconciler is a scheduled job that depends on ledger-db, payments-db, and bank-statement-sftp. The logs show that job 88214 started before job 88213 completed, indicating overlapping runs. This suggests that the ledger-reconciler jobs are taking longer than expected, causing the next scheduled job to start prematurely.\n\nDownstream services like payment-processor and transaction-service show timeouts, retri"
+ },
+ {
+  "id": "INC-2026-020",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "cron_overlap",
+   "ledger-reconciler"
+  ],
+  "gold": [
+   "cron_overlap",
+   "ledger-reconciler"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "cron_overlap",
+    "ledger-reconciler"
+   ],
+   [
+    "cron_overlap",
+    "ledger-reconciler"
+   ],
+   [
+    "cron_overlap",
+    "ledger-reconciler"
+   ],
+   [
+    "cron_overlap",
+    "ledger-reconciler"
+   ],
+   [
+    "cron_overlap",
+    "ledger-reconciler"
+   ]
+  ],
+  "usd": 0.005151,
+  "calls": 5,
+  "seconds": 17.95,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-020",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "cron_overlap",
+   "ledger-reconciler"
+  ],
+  "gold": [
+   "cron_overlap",
+   "ledger-reconciler"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "cron_overlap",
+    "ledger-reconciler"
+   ],
+   [
+    "cron_overlap",
+    "ledger-reconciler"
+   ],
+   [
+    "cron_overlap",
+    "ledger-reconciler"
+   ]
+  ],
+  "usd": 0.002574,
+  "calls": 3,
+  "seconds": 10.9,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-021",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "merchant-service"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "merchant-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000741,
+  "calls": 1,
+  "seconds": 0.76,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-021",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "merchant-service"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "merchant-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000885,
+  "calls": 1,
+  "seconds": 0.99,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-021",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "merchant-service"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "merchant-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000888,
+  "calls": 1,
+  "seconds": 0.98,
+  "reasoning": "examples: PM-2025-051, PM-2025-038, PM-2025-011"
+ },
+ {
+  "id": "INC-2026-021",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "merchant-service"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "merchant-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001078,
+  "calls": 1,
+  "seconds": 3.27,
+  "reasoning": "The initial alerts start at 06:40 with api-gateway returning 502 and 504 errors, indicating upstream service timeouts. This suggests that services downstream of api-gateway are slow or unresponsive. Merchant-dashboard shows slow responses and 500 errors shortly after, indicating it is affected by the upstream issues. Notifications-worker logs retries and timeouts sending messages, and webhook-dispatcher reports connection timeouts to downstream services, indicating widespread timeout issues. Merchant-service logs warnings about missing or invalid configuration parameters related to timeouts, w"
+ },
+ {
+  "id": "INC-2026-021",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "merchant-service"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "merchant-service"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "bad_config_deploy",
+    "merchant-service"
+   ],
+   [
+    "bad_config_deploy",
+    "merchant-service"
+   ],
+   [
+    "bad_config_deploy",
+    "merchant-service"
+   ],
+   [
+    "bad_config_deploy",
+    "merchant-service"
+   ],
+   [
+    "bad_config_deploy",
+    "merchant-service"
+   ]
+  ],
+  "usd": 0.005565,
+  "calls": 5,
+  "seconds": 20.94,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-021",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "merchant-service"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "merchant-service"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "bad_config_deploy",
+    "merchant-service"
+   ],
+   [
+    "bad_config_deploy",
+    "merchant-service"
+   ],
+   [
+    "bad_config_deploy",
+    "merchant-service"
+   ]
+  ],
+  "usd": 0.002563,
+  "calls": 3,
+  "seconds": 11.32,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-022",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "cache_stampede",
+   "session-cache"
+  ],
+  "gold": [
+   "cache_stampede",
+   "feature-store"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000769,
+  "calls": 1,
+  "seconds": 1.13,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-022",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "cache_stampede",
+   "session-cache"
+  ],
+  "gold": [
+   "cache_stampede",
+   "feature-store"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000912,
+  "calls": 1,
+  "seconds": 0.95,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-022",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "cache_stampede",
+   "feature-store"
+  ],
+  "gold": [
+   "cache_stampede",
+   "feature-store"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000906,
+  "calls": 1,
+  "seconds": 0.85,
+  "reasoning": "examples: PM-2025-022, PM-2025-018, PM-2025-033"
+ },
+ {
+  "id": "INC-2026-022",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "cache_stampede",
+   "feature-store"
+  ],
+  "gold": [
+   "cache_stampede",
+   "feature-store"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001135,
+  "calls": 1,
+  "seconds": 5.19,
+  "reasoning": "The initial errors appear in checkout-service with 500 Internal Server Errors and retry attempts, indicating it is struggling to fulfill requests. Fraud-service logs show timeouts fetching cache data and 503 Service Unavailable errors, suggesting it cannot access its cache dependency. Fraud-model reports a very high cache miss rate (~0.96-0.97), indicating the cache is not serving data effectively. Redis logs show connection refusal errors, meaning the cache backend is intermittently unreachable. Redis then logs re-establishing connections, indicating transient connectivity issues. The feature"
+ },
+ {
+  "id": "INC-2026-022",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "cache_stampede",
+   "session-cache"
+  ],
+  "gold": [
+   "cache_stampede",
+   "feature-store"
+  ],
+  "agreement": 0.8,
+  "votes": [
+   [
+    "cache_stampede",
+    "session-cache"
+   ],
+   [
+    "cache_stampede",
+    "feature-store"
+   ],
+   [
+    "cache_stampede",
+    "session-cache"
+   ],
+   [
+    "cache_stampede",
+    "session-cache"
+   ],
+   [
+    "cache_stampede",
+    "session-cache"
+   ]
+  ],
+  "usd": 0.00569,
+  "calls": 5,
+  "seconds": 20.1,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-022",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "cache_stampede",
+   "session-cache"
+  ],
+  "gold": [
+   "cache_stampede",
+   "feature-store"
+  ],
+  "agreement": 0.6666666666666666,
+  "votes": [
+   [
+    "cache_stampede",
+    "feature-store"
+   ],
+   [
+    "cache_stampede",
+    "session-cache"
+   ],
+   [
+    "cache_stampede",
+    "session-cache"
+   ]
+  ],
+  "usd": 0.002814,
+  "calls": 3,
+  "seconds": 12.84,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-023",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "disk_full",
+   "pricing-db"
+  ],
+  "gold": [
+   "disk_full",
+   "pricing-db"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000724,
+  "calls": 1,
+  "seconds": 0.97,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-023",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "disk_full",
+   "pricing-db"
+  ],
+  "gold": [
+   "disk_full",
+   "pricing-db"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000867,
+  "calls": 1,
+  "seconds": 0.88,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-023",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "disk_full",
+   "pricing-db"
+  ],
+  "gold": [
+   "disk_full",
+   "pricing-db"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000873,
+  "calls": 1,
+  "seconds": 0.86,
+  "reasoning": "examples: PM-2025-017, PM-2025-036, PM-2025-034"
+ },
+ {
+  "id": "INC-2026-023",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "disk_full",
+   "pricing-db"
+  ],
+  "gold": [
+   "disk_full",
+   "pricing-db"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001054,
+  "calls": 1,
+  "seconds": 4.81,
+  "reasoning": "The alerts indicate multiple errors and timeouts in checkout-service and pricing-service, with intermittent database query failures. The logs show checkout-service experiencing request timeouts and errors receiving 503 responses from pricing-service, indicating pricing-service is failing to respond properly. Pricing-service logs show retries on queries, database query timeouts, 500 internal server errors, and query cancellations due to server resource constraints. Pricing-db logs reveal errors related to file write failures and insufficient available space, suggesting storage capacity issues. "
+ },
+ {
+  "id": "INC-2026-023",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "disk_full",
+   "pricing-db"
+  ],
+  "gold": [
+   "disk_full",
+   "pricing-db"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "disk_full",
+    "pricing-db"
+   ],
+   [
+    "disk_full",
+    "pricing-db"
+   ],
+   [
+    "disk_full",
+    "pricing-db"
+   ],
+   [
+    "disk_full",
+    "pricing-db"
+   ],
+   [
+    "disk_full",
+    "pricing-db"
+   ]
+  ],
+  "usd": 0.005002,
+  "calls": 5,
+  "seconds": 15.6,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-023",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "disk_full",
+   "pricing-db"
+  ],
+  "gold": [
+   "disk_full",
+   "pricing-db"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "disk_full",
+    "pricing-db"
+   ],
+   [
+    "disk_full",
+    "pricing-db"
+   ],
+   [
+    "disk_full",
+    "pricing-db"
+   ]
+  ],
+  "usd": 0.002466,
+  "calls": 3,
+  "seconds": 10.51,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-024",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "expired_secret",
+   "auth-service"
+  ],
+  "gold": [
+   "expired_secret",
+   "auth-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.00074,
+  "calls": 1,
+  "seconds": 1.0,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-024",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "expired_secret",
+   "auth-service"
+  ],
+  "gold": [
+   "expired_secret",
+   "auth-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000884,
+  "calls": 1,
+  "seconds": 0.92,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-024",
+  "method": "fewshot_sim",
+  "cause_ok": false,
+  "origin_ok": true,
+  "both_ok": false,
+  "pred": [
+   "connection_pool_exhaustion",
+   "auth-service"
+  ],
+  "gold": [
+   "expired_secret",
+   "auth-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000897,
+  "calls": 1,
+  "seconds": 1.1,
+  "reasoning": "examples: PM-2025-037, PM-2025-054, PM-2025-033"
+ },
+ {
+  "id": "INC-2026-024",
+  "method": "cot",
+  "cause_ok": false,
+  "origin_ok": true,
+  "both_ok": false,
+  "pred": [
+   "connection_pool_exhaustion",
+   "auth-service"
+  ],
+  "gold": [
+   "expired_secret",
+   "auth-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001154,
+  "calls": 1,
+  "seconds": 4.68,
+  "reasoning": "The initial alerts show authentication failures and timeouts in api-gateway and merchant-dashboard. Both depend on auth-service for authentication. The auth-service logs show 'Authentication failed for service user svc_payments: invalid credentials' and 'Attempting to connect to database: connection refused'. This indicates auth-service is having trouble connecting to its user-db database, which is critical for authentication. The database connection errors are sporadic but coincide with the timing of the failures upstream. No recent deploy or config changes rule out bad_config_deploy. The err"
+ },
+ {
+  "id": "INC-2026-024",
+  "method": "self_consist",
+  "cause_ok": false,
+  "origin_ok": true,
+  "both_ok": false,
+  "pred": [
+   "connection_pool_exhaustion",
+   "auth-service"
+  ],
+  "gold": [
+   "expired_secret",
+   "auth-service"
+  ],
+  "agreement": 0.6,
+  "votes": [
+   [
+    "connection_pool_exhaustion",
+    "user-db"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "auth-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "auth-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "user-db"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "auth-service"
+   ]
+  ],
+  "usd": 0.005932,
+  "calls": 5,
+  "seconds": 24.06,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-024",
+  "method": "ensemble",
+  "cause_ok": false,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "connection_pool_exhaustion",
+   "user-db"
+  ],
+  "gold": [
+   "expired_secret",
+   "auth-service"
+  ],
+  "agreement": 0.6666666666666666,
+  "votes": [
+   [
+    "connection_pool_exhaustion",
+    "auth-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "user-db"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "user-db"
+   ]
+  ],
+  "usd": 0.002709,
+  "calls": 3,
+  "seconds": 12.49,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-025",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "dns_resolution_failure",
+   "payouts-service"
+  ],
+  "gold": [
+   "dns_resolution_failure",
+   "payouts-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000733,
+  "calls": 1,
+  "seconds": 1.06,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-025",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "dns_resolution_failure",
+   "payouts-service"
+  ],
+  "gold": [
+   "dns_resolution_failure",
+   "payouts-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000876,
+  "calls": 1,
+  "seconds": 1.35,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-025",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "dns_resolution_failure",
+   "payouts-service"
+  ],
+  "gold": [
+   "dns_resolution_failure",
+   "payouts-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000896,
+  "calls": 1,
+  "seconds": 0.9,
+  "reasoning": "examples: PM-2025-028, PM-2025-060, PM-2025-034"
+ },
+ {
+  "id": "INC-2026-025",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "dns_resolution_failure",
+   "payouts-service"
+  ],
+  "gold": [
+   "dns_resolution_failure",
+   "payouts-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001088,
+  "calls": 1,
+  "seconds": 3.85,
+  "reasoning": "The initial alerts are about settlement-service showing timeouts and 5xx errors starting at 04:07 UTC. However, settlement-service depends on ledger-service, payouts-service, and event-bus. The logs show settlement-service errors but also payouts-service logs indicating connection attempts failing due to lookup failures on host payments-db.internal. This suggests payouts-service cannot resolve or connect to payments-db.internal. Since payouts-service depends on payouts-db and bank-api, and the error is about payments-db.internal, it indicates a DNS resolution failure or network issue affecting"
+ },
+ {
+  "id": "INC-2026-025",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "dns_resolution_failure",
+   "payouts-service"
+  ],
+  "gold": [
+   "dns_resolution_failure",
+   "payouts-service"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "dns_resolution_failure",
+    "payouts-service"
+   ],
+   [
+    "dns_resolution_failure",
+    "payouts-service"
+   ],
+   [
+    "dns_resolution_failure",
+    "payouts-service"
+   ],
+   [
+    "dns_resolution_failure",
+    "payouts-service"
+   ],
+   [
+    "dns_resolution_failure",
+    "payouts-service"
+   ]
+  ],
+  "usd": 0.005464,
+  "calls": 5,
+  "seconds": 20.42,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-025",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "dns_resolution_failure",
+   "payouts-service"
+  ],
+  "gold": [
+   "dns_resolution_failure",
+   "payouts-service"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "dns_resolution_failure",
+    "payouts-service"
+   ],
+   [
+    "dns_resolution_failure",
+    "payouts-service"
+   ],
+   [
+    "dns_resolution_failure",
+    "payouts-service"
+   ]
+  ],
+  "usd": 0.002544,
+  "calls": 3,
+  "seconds": 10.63,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-026",
+  "method": "direct",
+  "cause_ok": false,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "retry_storm",
+   "checkout-service"
+  ],
+  "gold": [
+   "feature_flag_misconfig",
+   "feature-flags"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000743,
+  "calls": 1,
+  "seconds": 0.81,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-026",
+  "method": "fewshot",
+  "cause_ok": false,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "retry_storm",
+   "checkout-service"
+  ],
+  "gold": [
+   "feature_flag_misconfig",
+   "feature-flags"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000886,
+  "calls": 1,
+  "seconds": 0.95,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-026",
+  "method": "fewshot_sim",
+  "cause_ok": false,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "retry_storm",
+   "checkout-service"
+  ],
+  "gold": [
+   "feature_flag_misconfig",
+   "feature-flags"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.0009,
+  "calls": 1,
+  "seconds": 0.92,
+  "reasoning": "examples: PM-2025-055, PM-2025-040, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-026",
+  "method": "cot",
+  "cause_ok": false,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "connection_pool_exhaustion",
+   "payments-service"
+  ],
+  "gold": [
+   "feature_flag_misconfig",
+   "feature-flags"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001213,
+  "calls": 1,
+  "seconds": 4.94,
+  "reasoning": "The initial errors start at api-gateway with 503 upstream timeouts at 13:35:02, indicating that api-gateway cannot get timely responses from its downstream services. The checkout-service logs show retries and 504 Gateway Timeouts shortly after, indicating it is also experiencing downstream delays or failures. The circuit breaker opening for checkout-service requests at api-gateway suggests persistent failures in checkout-service. The checkout-service logs an internal server error with an unexpected null value, which may indicate a service-side issue rather than a downstream dependency failure."
+ },
+ {
+  "id": "INC-2026-026",
+  "method": "self_consist",
+  "cause_ok": false,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "retry_storm",
+   "payments-service"
+  ],
+  "gold": [
+   "feature_flag_misconfig",
+   "feature-flags"
+  ],
+  "agreement": 0.6,
+  "votes": [
+   [
+    "connection_pool_exhaustion",
+    "payments-service"
+   ],
+   [
+    "retry_storm",
+    "checkout-service"
+   ],
+   [
+    "retry_storm",
+    "payments-service"
+   ],
+   [
+    "retry_storm",
+    "payments-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "payments-service"
+   ]
+  ],
+  "usd": 0.006411,
+  "calls": 5,
+  "seconds": 27.74,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-026",
+  "method": "ensemble",
+  "cause_ok": false,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "retry_storm",
+   "checkout-service"
+  ],
+  "gold": [
+   "feature_flag_misconfig",
+   "feature-flags"
+  ],
+  "agreement": 0.3333333333333333,
+  "votes": [
+   [
+    "retry_storm",
+    "payments-service"
+   ],
+   [
+    "third_party_outage",
+    "checkout-service"
+   ],
+   [
+    "bad_config_deploy",
+    "checkout-service"
+   ]
+  ],
+  "usd": 0.002947,
+  "calls": 3,
+  "seconds": 15.94,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-027",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "clock_skew",
+   "payments-service"
+  ],
+  "gold": [
+   "clock_skew",
+   "payment-gateway"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000754,
+  "calls": 1,
+  "seconds": 0.85,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-027",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "clock_skew",
+   "payments-service"
+  ],
+  "gold": [
+   "clock_skew",
+   "payment-gateway"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000898,
+  "calls": 1,
+  "seconds": 0.89,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-027",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "clock_skew",
+   "payments-service"
+  ],
+  "gold": [
+   "clock_skew",
+   "payment-gateway"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000902,
+  "calls": 1,
+  "seconds": 1.02,
+  "reasoning": "examples: PM-2025-032, PM-2025-048, PM-2025-002"
+ },
+ {
+  "id": "INC-2026-027",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "clock_skew",
+   "payments-service"
+  ],
+  "gold": [
+   "clock_skew",
+   "payment-gateway"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001011,
+  "calls": 1,
+  "seconds": 3.52,
+  "reasoning": "The errors start with payments-service reporting malformed JWT tokens and JWT validation errors indicating tokens appear to be from a future issuance date. This suggests a clock skew issue where the system clock on some hosts is ahead of the token issuance time, causing tokens to be rejected. Downstream services like chargeback-service, checkout-service, and refunds-service experience timeouts and 5xx errors when calling payments-service, which is consistent with payments-service rejecting requests due to token validation failures. The JWT errors and token iat (issued at) ahead of system clock"
+ },
+ {
+  "id": "INC-2026-027",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "clock_skew",
+   "payments-service"
+  ],
+  "gold": [
+   "clock_skew",
+   "payment-gateway"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "clock_skew",
+    "payments-service"
+   ],
+   [
+    "clock_skew",
+    "payments-service"
+   ],
+   [
+    "clock_skew",
+    "payments-service"
+   ],
+   [
+    "clock_skew",
+    "payments-service"
+   ],
+   [
+    "clock_skew",
+    "payments-service"
+   ]
+  ],
+  "usd": 0.005379,
+  "calls": 5,
+  "seconds": 18.23,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-027",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "clock_skew",
+   "payments-service"
+  ],
+  "gold": [
+   "clock_skew",
+   "payment-gateway"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "clock_skew",
+    "payments-service"
+   ],
+   [
+    "clock_skew",
+    "payments-service"
+   ],
+   [
+    "clock_skew",
+    "payments-service"
+   ]
+  ],
+  "usd": 0.002532,
+  "calls": 3,
+  "seconds": 11.04,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-028",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "disk_full",
+   "search-cluster"
+  ],
+  "gold": [
+   "disk_full",
+   "search-cluster"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000738,
+  "calls": 1,
+  "seconds": 0.92,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-028",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "disk_full",
+   "search-cluster"
+  ],
+  "gold": [
+   "disk_full",
+   "search-cluster"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000882,
+  "calls": 1,
+  "seconds": 0.9,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-028",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "disk_full",
+   "search-service"
+  ],
+  "gold": [
+   "disk_full",
+   "search-cluster"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000878,
+  "calls": 1,
+  "seconds": 0.86,
+  "reasoning": "examples: PM-2025-033, PM-2025-039, PM-2025-029"
+ },
+ {
+  "id": "INC-2026-028",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "disk_full",
+   "search-service"
+  ],
+  "gold": [
+   "disk_full",
+   "search-cluster"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001053,
+  "calls": 1,
+  "seconds": 3.59,
+  "reasoning": "The initial errors start with merchant-service reporting timeouts and 500 errors indicating inability to fetch merchant data. Reporting-service then shows gateway timeouts and downstream service failures, suggesting it depends on merchant-service or search-service which are failing. Search-service logs show warnings about file handling issues and errors about insufficient storage and file write failures due to no space. This points to a disk space issue on search-service. Since search-service depends on search-cluster (a database), but no explicit database errors are reported, and the errors a"
+ },
+ {
+  "id": "INC-2026-028",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "disk_full",
+   "search-service"
+  ],
+  "gold": [
+   "disk_full",
+   "search-cluster"
+  ],
+  "agreement": 0.6,
+  "votes": [
+   [
+    "disk_full",
+    "search-service"
+   ],
+   [
+    "disk_full",
+    "search-cluster"
+   ],
+   [
+    "disk_full",
+    "search-service"
+   ],
+   [
+    "disk_full",
+    "search-service"
+   ],
+   [
+    "disk_full",
+    "search-cluster"
+   ]
+  ],
+  "usd": 0.005204,
+  "calls": 5,
+  "seconds": 19.3,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-028",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "disk_full",
+   "search-service"
+  ],
+  "gold": [
+   "disk_full",
+   "search-cluster"
+  ],
+  "agreement": 0.6666666666666666,
+  "votes": [
+   [
+    "disk_full",
+    "search-cluster"
+   ],
+   [
+    "disk_full",
+    "search-service"
+   ],
+   [
+    "disk_full",
+    "search-service"
+   ]
+  ],
+  "usd": 0.002456,
+  "calls": 3,
+  "seconds": 10.89,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-029",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "kafka_consumer_lag",
+   "settlement-service"
+  ],
+  "gold": [
+   "kafka_consumer_lag",
+   "settlement-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000734,
+  "calls": 1,
+  "seconds": 1.03,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-029",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "kafka_consumer_lag",
+   "settlement-service"
+  ],
+  "gold": [
+   "kafka_consumer_lag",
+   "settlement-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000878,
+  "calls": 1,
+  "seconds": 1.41,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-029",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "kafka_consumer_lag",
+   "settlement-service"
+  ],
+  "gold": [
+   "kafka_consumer_lag",
+   "settlement-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000875,
+  "calls": 1,
+  "seconds": 1.08,
+  "reasoning": "examples: PM-2025-032, PM-2025-056, PM-2025-034"
+ },
+ {
+  "id": "INC-2026-029",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "kafka_consumer_lag",
+   "settlement-service"
+  ],
+  "gold": [
+   "kafka_consumer_lag",
+   "settlement-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001028,
+  "calls": 1,
+  "seconds": 3.51,
+  "reasoning": "The alerts started at 16:00 with increased processing times and delayed event handling in payment workflows. Logs show that the settlement-service consumer is paused due to resource constraints and is lagging behind expected offsets, indicating it is not processing events timely. This backlog causes payment-gateway to experience slow responses and timeouts, leading to retries and 504 Gateway Timeout errors. Notification-service also experiences delays and timeouts contacting the external SMS provider, likely due to the backlog and delayed event processing. The key symptom is the settlement-ser"
+ },
+ {
+  "id": "INC-2026-029",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "kafka_consumer_lag",
+   "settlement-service"
+  ],
+  "gold": [
+   "kafka_consumer_lag",
+   "settlement-service"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "kafka_consumer_lag",
+    "settlement-service"
+   ],
+   [
+    "kafka_consumer_lag",
+    "settlement-service"
+   ],
+   [
+    "kafka_consumer_lag",
+    "settlement-service"
+   ],
+   [
+    "kafka_consumer_lag",
+    "settlement-service"
+   ],
+   [
+    "kafka_consumer_lag",
+    "settlement-service"
+   ]
+  ],
+  "usd": 0.005631,
+  "calls": 5,
+  "seconds": 21.66,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-029",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "kafka_consumer_lag",
+   "settlement-service"
+  ],
+  "gold": [
+   "kafka_consumer_lag",
+   "settlement-service"
+  ],
+  "agreement": 0.3333333333333333,
+  "votes": [
+   [
+    "kafka_consumer_lag",
+    "settlement-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "settlement-service"
+   ],
+   [
+    "retry_storm",
+    "settlement-service"
+   ]
+  ],
+  "usd": 0.002771,
+  "calls": 3,
+  "seconds": 13.97,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-030",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "memory_leak_oom",
+   "search-service"
+  ],
+  "gold": [
+   "memory_leak_oom",
+   "search-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000747,
+  "calls": 1,
+  "seconds": 1.01,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-030",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "memory_leak_oom",
+   "search-service"
+  ],
+  "gold": [
+   "memory_leak_oom",
+   "search-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.00089,
+  "calls": 1,
+  "seconds": 0.84,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-030",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "memory_leak_oom",
+   "search-service"
+  ],
+  "gold": [
+   "memory_leak_oom",
+   "search-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000893,
+  "calls": 1,
+  "seconds": 1.3,
+  "reasoning": "examples: PM-2025-029, PM-2025-033, PM-2025-011"
+ },
+ {
+  "id": "INC-2026-030",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "memory_leak_oom",
+   "search-service"
+  ],
+  "gold": [
+   "memory_leak_oom",
+   "search-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.00118,
+  "calls": 1,
+  "seconds": 4.73,
+  "reasoning": "The initial errors appear at the api-gateway with 502 and 503 errors when proxying requests to merchant-dashboard and reporting-service, indicating downstream services are not responding properly. Merchant-dashboard times out waiting for merchant-service, which itself reports request timeouts (DeadlineExceeded). Webhook-dispatcher also experiences connection refused errors when trying to dispatch webhooks, suggesting downstream services are unavailable or unresponsive. Reporting-service shows slow responses for analytics queries, which depend on analytics-warehouse and search-service. Notably,"
+ },
+ {
+  "id": "INC-2026-030",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "memory_leak_oom",
+   "search-service"
+  ],
+  "gold": [
+   "memory_leak_oom",
+   "search-service"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "memory_leak_oom",
+    "search-service"
+   ],
+   [
+    "memory_leak_oom",
+    "search-service"
+   ],
+   [
+    "memory_leak_oom",
+    "search-service"
+   ],
+   [
+    "memory_leak_oom",
+    "search-service"
+   ],
+   [
+    "memory_leak_oom",
+    "search-service"
+   ]
+  ],
+  "usd": 0.005905,
+  "calls": 5,
+  "seconds": 23.63,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-030",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "memory_leak_oom",
+   "search-service"
+  ],
+  "gold": [
+   "memory_leak_oom",
+   "search-service"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "memory_leak_oom",
+    "search-service"
+   ],
+   [
+    "memory_leak_oom",
+    "search-service"
+   ],
+   [
+    "memory_leak_oom",
+    "search-service"
+   ]
+  ],
+  "usd": 0.002748,
+  "calls": 3,
+  "seconds": 12.04,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-031",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "third_party_outage",
+   "kyc-provider"
+  ],
+  "gold": [
+   "third_party_outage",
+   "kyc-provider"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000756,
+  "calls": 1,
+  "seconds": 0.83,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-031",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "third_party_outage",
+   "kyc-provider"
+  ],
+  "gold": [
+   "third_party_outage",
+   "kyc-provider"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000899,
+  "calls": 1,
+  "seconds": 0.88,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-031",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "third_party_outage",
+   "kyc-provider"
+  ],
+  "gold": [
+   "third_party_outage",
+   "kyc-provider"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000907,
+  "calls": 1,
+  "seconds": 1.12,
+  "reasoning": "examples: PM-2025-003, PM-2025-008, PM-2025-055"
+ },
+ {
+  "id": "INC-2026-031",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "third_party_outage",
+   "kyc-provider"
+  ],
+  "gold": [
+   "third_party_outage",
+   "kyc-provider"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001104,
+  "calls": 1,
+  "seconds": 4.13,
+  "reasoning": "The alerts indicate multiple 503 errors and increased latency in user-service and kyc-service. The logs show user-service returning 503 errors and retrying requests, but ultimately failing and opening a circuit breaker due to upstream failures. Kyc-service logs show timeouts and 503 errors when calling an external dependency, specifically the kyc-provider, which itself logs 503 errors from its external partner service. This points to the root cause being external to user-service and kyc-service, specifically at the kyc-provider's external partner service. Since the errors are 503 (Service Unav"
+ },
+ {
+  "id": "INC-2026-031",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "third_party_outage",
+   "kyc-provider"
+  ],
+  "gold": [
+   "third_party_outage",
+   "kyc-provider"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "third_party_outage",
+    "kyc-provider"
+   ],
+   [
+    "third_party_outage",
+    "kyc-provider"
+   ],
+   [
+    "third_party_outage",
+    "kyc-provider"
+   ],
+   [
+    "third_party_outage",
+    "kyc-provider"
+   ],
+   [
+    "third_party_outage",
+    "kyc-provider"
+   ]
+  ],
+  "usd": 0.005558,
+  "calls": 5,
+  "seconds": 20.15,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-031",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "third_party_outage",
+   "kyc-provider"
+  ],
+  "gold": [
+   "third_party_outage",
+   "kyc-provider"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "third_party_outage",
+    "kyc-provider"
+   ],
+   [
+    "third_party_outage",
+    "kyc-provider"
+   ],
+   [
+    "third_party_outage",
+    "kyc-provider"
+   ]
+  ],
+  "usd": 0.0026,
+  "calls": 3,
+  "seconds": 12.87,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-032",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "connection_pool_exhaustion",
+   "kyc-service"
+  ],
+  "gold": [
+   "connection_pool_exhaustion",
+   "kyc-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000732,
+  "calls": 1,
+  "seconds": 0.81,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-032",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "connection_pool_exhaustion",
+   "kyc-service"
+  ],
+  "gold": [
+   "connection_pool_exhaustion",
+   "kyc-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000876,
+  "calls": 1,
+  "seconds": 0.78,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-032",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "connection_pool_exhaustion",
+   "kyc-service"
+  ],
+  "gold": [
+   "connection_pool_exhaustion",
+   "kyc-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000879,
+  "calls": 1,
+  "seconds": 0.91,
+  "reasoning": "examples: PM-2025-033, PM-2025-034, PM-2025-009"
+ },
+ {
+  "id": "INC-2026-032",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "connection_pool_exhaustion",
+   "kyc-service"
+  ],
+  "gold": [
+   "connection_pool_exhaustion",
+   "kyc-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001164,
+  "calls": 1,
+  "seconds": 4.23,
+  "reasoning": "The initial alerts show 504 Gateway Timeout errors at the api-gateway and user-service starting at 18:00. These errors indicate that the api-gateway and user-service are not receiving timely responses from their downstream dependencies. The user-service logs show retries due to timeouts and eventual failures, indicating that the problem is downstream of user-service. The kyc-service, which user-service depends on, logs warnings about resource acquisition delays and increased latency starting at the same time. This suggests that kyc-service is experiencing resource contention or exhaustion. Sin"
+ },
+ {
+  "id": "INC-2026-032",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "connection_pool_exhaustion",
+   "kyc-service"
+  ],
+  "gold": [
+   "connection_pool_exhaustion",
+   "kyc-service"
+  ],
+  "agreement": 0.8,
+  "votes": [
+   [
+    "connection_pool_exhaustion",
+    "kyc-service"
+   ],
+   [
+    "retry_storm",
+    "kyc-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "kyc-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "kyc-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "kyc-service"
+   ]
+  ],
+  "usd": 0.005609,
+  "calls": 5,
+  "seconds": 20.01,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-032",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "connection_pool_exhaustion",
+   "kyc-service"
+  ],
+  "gold": [
+   "connection_pool_exhaustion",
+   "kyc-service"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "connection_pool_exhaustion",
+    "kyc-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "kyc-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "kyc-service"
+   ]
+  ],
+  "usd": 0.002587,
+  "calls": 3,
+  "seconds": 10.27,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-033",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "rate-limiter"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "rate-limiter"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000755,
+  "calls": 1,
+  "seconds": 0.85,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-033",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "rate-limiter"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "rate-limiter"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000898,
+  "calls": 1,
+  "seconds": 0.83,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-033",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "rate-limiter"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "rate-limiter"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000926,
+  "calls": 1,
+  "seconds": 0.94,
+  "reasoning": "examples: PM-2025-037, PM-2025-031, PM-2025-054"
+ },
+ {
+  "id": "INC-2026-033",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "rate-limiter"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "rate-limiter"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001047,
+  "calls": 1,
+  "seconds": 3.25,
+  "reasoning": "The initial alerts are 504 Gateway Timeout errors in api-gateway starting at 16:07, indicating that api-gateway is not receiving timely responses from its downstream services. Merchant-dashboard, which depends on api-gateway, shows 502 Bad Gateway errors and retries, consistent with api-gateway being slow or unresponsive. Rate-limiter logs show warnings about missing configuration entries related to 'upstream_timeout_ms' starting shortly after the first errors, indicating a configuration issue affecting timeout settings. No CPU spikes or crashes suggest no resource exhaustion or memory leaks. "
+ },
+ {
+  "id": "INC-2026-033",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "rate-limiter"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "rate-limiter"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "bad_config_deploy",
+    "rate-limiter"
+   ],
+   [
+    "bad_config_deploy",
+    "rate-limiter"
+   ],
+   [
+    "bad_config_deploy",
+    "rate-limiter"
+   ],
+   [
+    "bad_config_deploy",
+    "rate-limiter"
+   ],
+   [
+    "bad_config_deploy",
+    "rate-limiter"
+   ]
+  ],
+  "usd": 0.005762,
+  "calls": 5,
+  "seconds": 20.82,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-033",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "bad_config_deploy",
+   "rate-limiter"
+  ],
+  "gold": [
+   "bad_config_deploy",
+   "rate-limiter"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "bad_config_deploy",
+    "rate-limiter"
+   ],
+   [
+    "bad_config_deploy",
+    "rate-limiter"
+   ],
+   [
+    "bad_config_deploy",
+    "rate-limiter"
+   ]
+  ],
+  "usd": 0.0028,
+  "calls": 3,
+  "seconds": 14.43,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-034",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "provider_rate_limit",
+   "payment-gateway"
+  ],
+  "gold": [
+   "provider_rate_limit",
+   "payment-gateway"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000746,
+  "calls": 1,
+  "seconds": 0.81,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-034",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "provider_rate_limit",
+   "payment-gateway"
+  ],
+  "gold": [
+   "provider_rate_limit",
+   "payment-gateway"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000889,
+  "calls": 1,
+  "seconds": 0.95,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-034",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "provider_rate_limit",
+   "payment-gateway"
+  ],
+  "gold": [
+   "provider_rate_limit",
+   "payment-gateway"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000895,
+  "calls": 1,
+  "seconds": 1.0,
+  "reasoning": "examples: PM-2025-048, PM-2025-032, PM-2025-023"
+ },
+ {
+  "id": "INC-2026-034",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "provider_rate_limit",
+   "payment-gateway"
+  ],
+  "gold": [
+   "provider_rate_limit",
+   "payment-gateway"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001072,
+  "calls": 1,
+  "seconds": 4.06,
+  "reasoning": "The alerts and logs indicate that multiple payment-related services (chargeback-service, checkout-service, payments-service, refunds-service) are experiencing elevated error rates and timeouts around the same time (01:45). The errors include HTTP 503, 504, and 500-level errors, along with retries. The payment-gateway logs show HTTP 429 responses with retry-after headers, indicating that the payment-gateway is rate limiting requests. Since payment-gateway is a dependency of payments-service, which in turn is a dependency of chargeback-service and refunds-service, the root cause likely originate"
+ },
+ {
+  "id": "INC-2026-034",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "provider_rate_limit",
+   "payment-gateway"
+  ],
+  "gold": [
+   "provider_rate_limit",
+   "payment-gateway"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "provider_rate_limit",
+    "payment-gateway"
+   ],
+   [
+    "provider_rate_limit",
+    "payment-gateway"
+   ],
+   [
+    "provider_rate_limit",
+    "payment-gateway"
+   ],
+   [
+    "provider_rate_limit",
+    "payment-gateway"
+   ],
+   [
+    "provider_rate_limit",
+    "payment-gateway"
+   ]
+  ],
+  "usd": 0.005524,
+  "calls": 5,
+  "seconds": 19.11,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-034",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "provider_rate_limit",
+   "payment-gateway"
+  ],
+  "gold": [
+   "provider_rate_limit",
+   "payment-gateway"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "provider_rate_limit",
+    "payment-gateway"
+   ],
+   [
+    "provider_rate_limit",
+    "payment-gateway"
+   ],
+   [
+    "provider_rate_limit",
+    "payment-gateway"
+   ]
+  ],
+  "usd": 0.002821,
+  "calls": 3,
+  "seconds": 12.85,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-035",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "retry_storm",
+   "payment-gateway"
+  ],
+  "gold": [
+   "retry_storm",
+   "payment-gateway"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000757,
+  "calls": 1,
+  "seconds": 0.96,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-035",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "retry_storm",
+   "payment-gateway"
+  ],
+  "gold": [
+   "retry_storm",
+   "payment-gateway"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000901,
+  "calls": 1,
+  "seconds": 1.2,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-035",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "retry_storm",
+   "payment-gateway"
+  ],
+  "gold": [
+   "retry_storm",
+   "payment-gateway"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000907,
+  "calls": 1,
+  "seconds": 1.17,
+  "reasoning": "examples: PM-2025-053, PM-2025-042, PM-2025-055"
+ },
+ {
+  "id": "INC-2026-035",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "retry_storm",
+   "payment-gateway"
+  ],
+  "gold": [
+   "retry_storm",
+   "payment-gateway"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001034,
+  "calls": 1,
+  "seconds": 3.32,
+  "reasoning": "The incident starts with chargeback-service timing out when calling payments-service, indicating initial latency or unavailability there. Checkout-service retries requests to refunds-service and payments-service with zero delay, suggesting aggressive retries. Payments-service logs 503 errors from chargeback-service and 504 timeouts from payment-gateway, indicating bidirectional issues and downstream problems. Refunds-service reports 502 Bad Gateway from payment-gateway and 5xx errors from chargeback-service, showing cascading failures. Payment-gateway logs increased retry counts with no delay,"
+ },
+ {
+  "id": "INC-2026-035",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "retry_storm",
+   "payment-gateway"
+  ],
+  "gold": [
+   "retry_storm",
+   "payment-gateway"
+  ],
+  "agreement": 0.6,
+  "votes": [
+   [
+    "retry_storm",
+    "payment-gateway"
+   ],
+   [
+    "retry_storm",
+    "payment-gateway"
+   ],
+   [
+    "retry_storm",
+    "payment-gateway"
+   ],
+   [
+    "retry_storm",
+    "chargeback-service"
+   ],
+   [
+    "retry_storm",
+    "chargeback-service"
+   ]
+  ],
+  "usd": 0.005502,
+  "calls": 5,
+  "seconds": 18.7,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-035",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "retry_storm",
+   "payment-gateway"
+  ],
+  "gold": [
+   "retry_storm",
+   "payment-gateway"
+  ],
+  "agreement": 0.6666666666666666,
+  "votes": [
+   [
+    "retry_storm",
+    "payment-gateway"
+   ],
+   [
+    "third_party_outage",
+    "payment-gateway"
+   ],
+   [
+    "retry_storm",
+    "payment-gateway"
+   ]
+  ],
+  "usd": 0.002616,
+  "calls": 3,
+  "seconds": 11.06,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-036",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "dns_resolution_failure",
+   "search-service"
+  ],
+  "gold": [
+   "dns_resolution_failure",
+   "search-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000771,
+  "calls": 1,
+  "seconds": 0.81,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-036",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "dns_resolution_failure",
+   "search-service"
+  ],
+  "gold": [
+   "dns_resolution_failure",
+   "search-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000914,
+  "calls": 1,
+  "seconds": 0.98,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-036",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "dns_resolution_failure",
+   "search-service"
+  ],
+  "gold": [
+   "dns_resolution_failure",
+   "search-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000923,
+  "calls": 1,
+  "seconds": 1.03,
+  "reasoning": "examples: PM-2025-039, PM-2025-029, PM-2025-037"
+ },
+ {
+  "id": "INC-2026-036",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "dns_resolution_failure",
+   "search-service"
+  ],
+  "gold": [
+   "dns_resolution_failure",
+   "search-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001126,
+  "calls": 1,
+  "seconds": 3.56,
+  "reasoning": "The initial errors start at api-gateway failing to connect to merchant-service due to i/o timeouts, indicating network or dependency issues. Merchant-dashboard and merchant-service report timeouts and 504 Gateway Timeout errors when calling downstream services like reporting-service. Reporting-service logs show connection resets when fetching data from webhook-dispatcher, which itself logs DNS lookup failures for webhook-endpoint.internal. Concurrently, search-service logs DNS query timeouts and lookup failures for payments-db.internal, indicating DNS resolution problems. Merchant-service also"
+ },
+ {
+  "id": "INC-2026-036",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "dns_resolution_failure",
+   "search-service"
+  ],
+  "gold": [
+   "dns_resolution_failure",
+   "search-service"
+  ],
+  "agreement": 0.8,
+  "votes": [
+   [
+    "dns_resolution_failure",
+    "webhook-dispatcher"
+   ],
+   [
+    "dns_resolution_failure",
+    "search-service"
+   ],
+   [
+    "dns_resolution_failure",
+    "search-service"
+   ],
+   [
+    "dns_resolution_failure",
+    "search-service"
+   ],
+   [
+    "dns_resolution_failure",
+    "search-service"
+   ]
+  ],
+  "usd": 0.006002,
+  "calls": 5,
+  "seconds": 24.57,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-036",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "dns_resolution_failure",
+   "search-service"
+  ],
+  "gold": [
+   "dns_resolution_failure",
+   "search-service"
+  ],
+  "agreement": 0.6666666666666666,
+  "votes": [
+   [
+    "dns_resolution_failure",
+    "search-service"
+   ],
+   [
+    "dns_resolution_failure",
+    "search-service"
+   ],
+   [
+    "dns_resolution_failure",
+    "webhook-dispatcher"
+   ]
+  ],
+  "usd": 0.002672,
+  "calls": 3,
+  "seconds": 11.46,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-037",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "feature_flag_misconfig",
+   "feature-flags"
+  ],
+  "gold": [
+   "feature_flag_misconfig",
+   "checkout-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000734,
+  "calls": 1,
+  "seconds": 1.13,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-037",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "feature_flag_misconfig",
+   "feature-flags"
+  ],
+  "gold": [
+   "feature_flag_misconfig",
+   "checkout-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000878,
+  "calls": 1,
+  "seconds": 0.94,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-037",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "feature_flag_misconfig",
+   "checkout-service"
+  ],
+  "gold": [
+   "feature_flag_misconfig",
+   "checkout-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000905,
+  "calls": 1,
+  "seconds": 1.22,
+  "reasoning": "examples: PM-2025-040, PM-2025-031, PM-2025-037"
+ },
+ {
+  "id": "INC-2026-037",
+  "method": "cot",
+  "cause_ok": false,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "cache_stampede",
+   "feature-flags"
+  ],
+  "gold": [
+   "feature_flag_misconfig",
+   "checkout-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001129,
+  "calls": 1,
+  "seconds": 4.24,
+  "reasoning": "The api-gateway and merchant-dashboard are showing high error rates and latency spikes, with multiple 504 Gateway Timeout errors and 502 Bad Gateway errors indicating downstream service timeouts or failures. The merchant-dashboard depends on api-gateway and merchant-service, and the api-gateway depends on checkout-service among others. Checkout-service logs show warnings about feature flag evaluations, specifically the 'installments-engine' feature flag taking 500ms to evaluate, which is unusually high latency for a feature flag check. This suggests the feature-flags service might be slow or o"
+ },
+ {
+  "id": "INC-2026-037",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "feature_flag_misconfig",
+   "feature-flags"
+  ],
+  "gold": [
+   "feature_flag_misconfig",
+   "checkout-service"
+  ],
+  "agreement": 0.4,
+  "votes": [
+   [
+    "feature_flag_misconfig",
+    "feature-flags"
+   ],
+   [
+    "cache_stampede",
+    "feature-flags"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "session-cache"
+   ],
+   [
+    "feature_flag_misconfig",
+    "feature-flags"
+   ],
+   [
+    "cache_stampede",
+    "session-cache"
+   ]
+  ],
+  "usd": 0.006306,
+  "calls": 5,
+  "seconds": 26.49,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-037",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "feature_flag_misconfig",
+   "feature-flags"
+  ],
+  "gold": [
+   "feature_flag_misconfig",
+   "checkout-service"
+  ],
+  "agreement": 0.3333333333333333,
+  "votes": [
+   [
+    "feature_flag_misconfig",
+    "feature-flags"
+   ],
+   [
+    "bad_config_deploy",
+    "checkout-service"
+   ],
+   [
+    "cache_stampede",
+    "feature-flags"
+   ]
+  ],
+  "usd": 0.00279,
+  "calls": 3,
+  "seconds": 13.65,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-038",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "retry_storm",
+   "kyc-service"
+  ],
+  "gold": [
+   "retry_storm",
+   "kyc-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000732,
+  "calls": 1,
+  "seconds": 0.94,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-038",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "retry_storm",
+   "kyc-service"
+  ],
+  "gold": [
+   "retry_storm",
+   "kyc-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000876,
+  "calls": 1,
+  "seconds": 0.93,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-038",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "retry_storm",
+   "kyc-service"
+  ],
+  "gold": [
+   "retry_storm",
+   "kyc-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000879,
+  "calls": 1,
+  "seconds": 0.98,
+  "reasoning": "examples: PM-2025-034, PM-2025-009, PM-2025-033"
+ },
+ {
+  "id": "INC-2026-038",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "retry_storm",
+   "user-service"
+  ],
+  "gold": [
+   "retry_storm",
+   "kyc-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001023,
+  "calls": 1,
+  "seconds": 3.68,
+  "reasoning": "The alerts show high error rates and latency in api-gateway and user-service, with multiple timeout errors and 503 responses. Logs indicate api-gateway requests to user-service timing out after 5000ms and receiving 503 errors. User-service logs show multiple retry attempts due to timeouts, increasing up to 8/10 attempts, and eventually failing after multiple retries. Kyc-service, which user-service depends on, is sending repeated requests with minimal delay, indicating it is retrying aggressively as well. This pattern of rapid retries with minimal delay from kyc-service to user-service, and fr"
+ },
+ {
+  "id": "INC-2026-038",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "retry_storm",
+   "user-service"
+  ],
+  "gold": [
+   "retry_storm",
+   "kyc-service"
+  ],
+  "agreement": 0.6,
+  "votes": [
+   [
+    "retry_storm",
+    "user-service"
+   ],
+   [
+    "retry_storm",
+    "kyc-service"
+   ],
+   [
+    "retry_storm",
+    "kyc-service"
+   ],
+   [
+    "retry_storm",
+    "user-service"
+   ],
+   [
+    "retry_storm",
+    "user-service"
+   ]
+  ],
+  "usd": 0.004993,
+  "calls": 5,
+  "seconds": 14.77,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-038",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "retry_storm",
+   "kyc-service"
+  ],
+  "gold": [
+   "retry_storm",
+   "kyc-service"
+  ],
+  "agreement": 0.6666666666666666,
+  "votes": [
+   [
+    "retry_storm",
+    "kyc-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "user-service"
+   ],
+   [
+    "retry_storm",
+    "kyc-service"
+   ]
+  ],
+  "usd": 0.002581,
+  "calls": 3,
+  "seconds": 11.17,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-039",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "connection_pool_exhaustion",
+   "auth-service"
+  ],
+  "gold": [
+   "connection_pool_exhaustion",
+   "auth-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000788,
+  "calls": 1,
+  "seconds": 1.01,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-039",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "connection_pool_exhaustion",
+   "auth-service"
+  ],
+  "gold": [
+   "connection_pool_exhaustion",
+   "auth-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000931,
+  "calls": 1,
+  "seconds": 1.13,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-039",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "connection_pool_exhaustion",
+   "auth-service"
+  ],
+  "gold": [
+   "connection_pool_exhaustion",
+   "auth-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000931,
+  "calls": 1,
+  "seconds": 1.49,
+  "reasoning": "examples: PM-2025-037, PM-2025-033, PM-2025-039"
+ },
+ {
+  "id": "INC-2026-039",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "connection_pool_exhaustion",
+   "auth-service"
+  ],
+  "gold": [
+   "connection_pool_exhaustion",
+   "auth-service"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001106,
+  "calls": 1,
+  "seconds": 3.16,
+  "reasoning": "The alerts show 503 and 504 errors on api-gateway and merchant-dashboard, indicating backend service failures and timeouts. The logs mention retry attempts and backend connection failures, which are symptoms downstream of the root cause. The auth-service logs show warnings from HikariPool-1 about inability to acquire database connections and connection wait times exceeding thresholds. HikariPool is a JDBC connection pool, so these warnings indicate database connection pool exhaustion in auth-service. Since auth-service depends on user-db, the connection pool exhaustion is likely in auth-servic"
+ },
+ {
+  "id": "INC-2026-039",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "connection_pool_exhaustion",
+   "auth-service"
+  ],
+  "gold": [
+   "connection_pool_exhaustion",
+   "auth-service"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "connection_pool_exhaustion",
+    "auth-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "auth-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "auth-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "auth-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "auth-service"
+   ]
+  ],
+  "usd": 0.005989,
+  "calls": 5,
+  "seconds": 21.93,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-039",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "connection_pool_exhaustion",
+   "auth-service"
+  ],
+  "gold": [
+   "connection_pool_exhaustion",
+   "auth-service"
+  ],
+  "agreement": 1.0,
+  "votes": [
+   [
+    "connection_pool_exhaustion",
+    "auth-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "auth-service"
+   ],
+   [
+    "connection_pool_exhaustion",
+    "auth-service"
+   ]
+  ],
+  "usd": 0.002608,
+  "calls": 3,
+  "seconds": 10.25,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-040",
+  "method": "direct",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "third_party_outage",
+   "bank-api"
+  ],
+  "gold": [
+   "third_party_outage",
+   "bank-api"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000731,
+  "calls": 1,
+  "seconds": 0.94,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-040",
+  "method": "fewshot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "third_party_outage",
+   "bank-api"
+  ],
+  "gold": [
+   "third_party_outage",
+   "bank-api"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000874,
+  "calls": 1,
+  "seconds": 0.96,
+  "reasoning": "examples: PM-2025-010, PM-2025-020, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-040",
+  "method": "fewshot_sim",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "third_party_outage",
+   "bank-api"
+  ],
+  "gold": [
+   "third_party_outage",
+   "bank-api"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.000882,
+  "calls": 1,
+  "seconds": 1.16,
+  "reasoning": "examples: PM-2025-008, PM-2025-055, PM-2025-003"
+ },
+ {
+  "id": "INC-2026-040",
+  "method": "cot",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "third_party_outage",
+   "bank-api"
+  ],
+  "gold": [
+   "third_party_outage",
+   "bank-api"
+  ],
+  "agreement": 1.0,
+  "votes": [],
+  "usd": 0.001018,
+  "calls": 1,
+  "seconds": 3.41,
+  "reasoning": "The alerts indicate increased 5xx errors and timeouts in payouts-service and settlement-service. Both services depend on bank-api, which itself logs gateway timeouts and 503 errors when calling a third-party processor. There were no recent deployments or traffic spikes, so bad config deploy or retry storm are unlikely. The errors are persistent 503s from an external payment gateway and timeouts in settlement-service when confirming transactions, which also relies on bank-api. The bank-api logs show delayed responses and 503s from the third-party processor, indicating the root cause is external"
+ },
+ {
+  "id": "INC-2026-040",
+  "method": "self_consist",
+  "cause_ok": true,
+  "origin_ok": false,
+  "both_ok": false,
+  "pred": [
+   "third_party_outage",
+   "payment-gateway"
+  ],
+  "gold": [
+   "third_party_outage",
+   "bank-api"
+  ],
+  "agreement": 0.4,
+  "votes": [
+   [
+    "third_party_outage",
+    "payment-gateway"
+   ],
+   [
+    "third_party_outage",
+    "bank-api"
+   ],
+   [
+    "third_party_outage",
+    "bank-api"
+   ],
+   [
+    "third_party_outage",
+    "payouts-service"
+   ],
+   [
+    "third_party_outage",
+    "payment-gateway"
+   ]
+  ],
+  "usd": 0.004986,
+  "calls": 5,
+  "seconds": 16.62,
+  "reasoning": ""
+ },
+ {
+  "id": "INC-2026-040",
+  "method": "ensemble",
+  "cause_ok": true,
+  "origin_ok": true,
+  "both_ok": true,
+  "pred": [
+   "third_party_outage",
+   "bank-api"
+  ],
+  "gold": [
+   "third_party_outage",
+   "bank-api"
+  ],
+  "agreement": 0.3333333333333333,
+  "votes": [
+   [
+    "third_party_outage",
+    "bank-api"
+   ],
+   [
+    "third_party_outage",
+    "payment-gateway"
+   ],
+   [
+    "third_party_outage",
+    "payouts-service"
+   ]
+  ],
+  "usd": 0.002409,
+  "calls": 3,
+  "seconds": 10.17,
+  "reasoning": ""
+ }
+]

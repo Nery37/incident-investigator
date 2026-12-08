@@ -26,7 +26,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-evals = ["ragas>=0.2", "pandas>=2.2"]
+evals = ["ragas>=0.4", "pandas>=2.2"]   # 0.4: metrics.collections API (phase 7)
 ocr = ["rapidocr-onnxruntime>=1.3"]   # scanned PDFs (phase 3b); CI tests never run OCR
 serve = ["fastapi>=0.115", "uvicorn[standard]>=0.30", "mcp>=1.2", "langchain-mcp-adapters>=0.1", "a2a-sdk>=0.2"]
 dev = ["pytest>=8", "ruff>=0.6"]
