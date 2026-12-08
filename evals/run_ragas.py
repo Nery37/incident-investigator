@@ -1,8 +1,8 @@
 """Phase 7: RAGAS on qa_golden, per system and per question type, and a check of RAGAS itself.
 
     python -m evals.run_ragas --limit 6 --systems fixed_rag      # smoke / CI (~$0.03)
-    python -m evals.run_ragas                                    # 53 questions x 4 systems (~$1.30)
-    python -m evals.run_ragas --rescore                          # score the cached answers again (RAGAS cost only)
+    python -m evals.run_ragas                                    # 53 questions x 4 systems (~$1.70)
+    python -m evals.run_ragas --rescore                          # score the cached answers again (RAGAS cost only, ~$1.30)
 
 Two stages. `generate` runs each system and caches question, answer and retrieved contexts in runs/ragas_answers.json.
 `score` runs four RAGAS metrics on every cached sample with gpt-4o-mini as the evaluator LLM:
@@ -181,7 +181,12 @@ class RagasScorer:
                  "context_precision": self.precision.ascore(user_input=q, reference=ref, retrieved_contexts=ctx),
                  "context_recall": self.recall.ascore(user_input=q, retrieved_contexts=ctx, reference=ref)}
         async with self.sem:
-            self.budget.check()
+            try:
+                self.budget.check()
+            except BudgetExceeded:              # stop cleanly: what was scored so far is still saved
+                for c in calls.values():
+                    c.close()
+                return r | {"skipped": True}
             outs = await asyncio.gather(*calls.values(), return_exceptions=True)
         scores = {}
         for name, o in zip(calls, outs, strict=True):
@@ -238,8 +243,27 @@ def report(rows: list[dict], systems: tuple[str, ...]) -> str:
     return "\n".join(out)
 
 
-def main(limit: int = 0, systems: str = ",".join(SYSTEMS), workers: int = 4, budget_usd: float = 1.8,
-         rescore: bool = False) -> None:
+# CI regression gate: floors well under the full run (agentic: faithfulness 0.96, context_recall 0.86), because
+# the CI subset is small (6 questions) and noisy. It catches breakage (retrieval returning nothing, answers that
+# ignore the context), not 2-point drifts.
+GATE = {"faithfulness": 0.80, "context_recall": 0.60}
+
+
+def check_gate(rows: list[dict], floors: dict[str, float] = GATE) -> list[str]:
+    out = []
+    for m, floor in floors.items():
+        xs = [r[m] for r in rows if r.get(m) is not None]
+        if not xs:
+            out.append(f"{m}: no scores")
+        elif statistics.mean(xs) < floor:
+            out.append(f"{m} {statistics.mean(xs):.2f} < {floor}")
+    return out
+
+
+def main(limit: int = 0, systems: str = ",".join(SYSTEMS), workers: int = 4, gen_usd: float = 0.8,
+         score_usd: float = 1.5, rescore: bool = False, gate: bool = False) -> None:
+    """Measured: about $0.002 per answer to generate and $0.006 per sample to score (context_precision makes one
+    call per context, each carrying RAGAS's own ~1.5k-token prompt)."""
     chosen = tuple(s.strip() for s in systems.split(",") if s.strip())
     cache = runs_dir() / CACHE
     golden = [json.loads(x) for x in (DATA / "golden" / "qa_golden.jsonl").read_text(encoding="utf-8").splitlines()]
@@ -249,13 +273,17 @@ def main(limit: int = 0, systems: str = ",".join(SYSTEMS), workers: int = 4, bud
         ids = {g["id"] for g in golden}
         rows = [r for r in json.loads(cache.read_text(encoding="utf-8")) if r["system"] in chosen and r["id"] in ids]
     else:
-        rows = generate(golden, chosen, workers, budget_usd * 0.55)
+        rows = generate(golden, chosen, workers, gen_usd)
         if not limit:
             cache.write_text(json.dumps(rows, indent=1, ensure_ascii=False), encoding="utf-8")
     cfg = load_config()["budget"]
-    b = BudgetTracker(budget_usd * 0.45, cfg["project_usd"], Ledger(runs_dir() / "spend.json"), "ragas-score")
+    b = BudgetTracker(score_usd, cfg["project_usd"], Ledger(runs_dir() / "spend.json"), "ragas-score")
     t = time.perf_counter()
     rows = RagasScorer(b).run(rows)
+    skipped = sum(r.pop("skipped", False) for r in rows)
+    if skipped:
+        print(f"budget reached: {skipped} samples not scored")
+    rows = [r for r in rows if "faithfulness" in r]
     print(f"RAGAS: ${b.spent:.4f} in {b.calls} calls, {time.perf_counter() - t:.0f} s")
     text = report(rows, chosen)
     print(text)
@@ -264,6 +292,13 @@ def main(limit: int = 0, systems: str = ",".join(SYSTEMS), workers: int = 4, bud
     (RESULTS / f"{out}.md").write_text(f"# Phase 7: RAGAS\n\nEvaluator LLM: gpt-4o-mini. {len(rows)} samples.\n\n"
                                        + text + "\n", encoding="utf-8")
     (RESULTS / f"{out}.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False), encoding="utf-8")
+    if gate:
+        failures = check_gate(rows)
+        for f in failures:
+            print("GATE FAILED:", f)
+        if failures:
+            raise typer.Exit(1)
+        print("gate passed")
 
 
 if __name__ == "__main__":

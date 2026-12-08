@@ -38,3 +38,11 @@ def test_evidence_items_split_chunks_and_fact_lines():
 def test_spearman_needs_variation():
     assert _spearman([1, 1, 1, 1, 1], [0, 1, 0, 1, 0]) == "-"
     assert _spearman([0.1, 0.2, 0.3, 0.4, 0.5], [0, 0.5, 0.5, 1, 1]) != "-"
+
+
+def test_gate_flags_a_drop_and_missing_scores():
+    from evals.run_ragas import check_gate
+    ok = [{"faithfulness": 0.9, "context_recall": 0.8}] * 3
+    assert check_gate(ok) == []
+    bad = [{"faithfulness": 0.5, "context_recall": None}]
+    assert len(check_gate(bad)) == 2

@@ -1,0 +1,21 @@
+name: ragas-regression
+# Manual, because it spends real money (~$0.05) and needs OPENAI_API_KEY as a repository secret.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ragas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install ".[evals]"
+      - run: python -m investigator.retrieval.index          # builds the local Qdrant index (no API cost)
+      - run: python -m evals.run_ragas --limit 6 --systems agentic --gen-usd 0.05 --score-usd 0.1 --gate

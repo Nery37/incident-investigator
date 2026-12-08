@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "incident-investigator": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["-m", "investigator.mcp_server"]
+    }
+  }
+}

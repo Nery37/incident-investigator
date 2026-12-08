@@ -187,6 +187,59 @@ anchored on look-alikes: memory fixed 2 incidents and broke 5. Similar past inci
 human, not injected into the reasoning. Details (PT):
 [`docs/estudo/06-multiagente-e-memoria.md`](docs/estudo/06-multiagente-e-memoria.md).
 
+## 6. RAGAS, and checking RAGAS itself
+
+Four RAGAS 0.4 metrics on 53 questions × 4 systems. The evaluator is gpt-4o-mini, and its tokens are metered by an
+httpx hook into the same budget cap as everything else.
+
+| system | faithfulness | answer relevancy | context precision | context recall | correctness (judge) |
+|---|---|---|---|---|---|
+| fixed RAG | **0.96** | 0.88 | 0.65 | 0.68 | 0.66 |
+| GraphRAG local + text | 0.93 | 0.93 | 0.66 | 0.75 | 0.79 |
+| **agentic RAG** | **0.96** | 0.92 | **0.84** | **0.86** | **0.90** |
+| supervisor + specialists | 0.88 | 0.88 | 0.73 | 0.76 | 0.80 |
+
+Each metric was checked against independent references (Spearman, 210 samples):
+- **context recall** tracks correctness (0.63) and the source-document recall computed in code (0.54);
+- **faithfulness** does not track correctness (0.08). The system with the highest faithfulness had the lowest
+  correctness. The 13 answers that were faithful but wrong were all retrieval misses, because "the context does
+  not say" is 100% faithful;
+- **answer relevancy** saturated (0.88–0.93) and did not separate the systems.
+
+Reading the low-faithfulness cases by hand, RAGAS caught real problems: multi-agent answers written with no
+retrieved context. It also raised false alarms, penalizing an exact date that the chunk gave only as a month.
+Cost: $0.006 per sample, most of it from context precision, which makes one call per chunk.
+A manual workflow (`.github/workflows/ragas.yml`) gates 6 questions on faithfulness ≥ 0.80 and context recall
+≥ 0.60. Details (PT): [`docs/estudo/07-ragas.md`](docs/estudo/07-ragas.md).
+
+## 7. MCP server and client
+
+`investigator/mcp_server.py` (FastMCP) exposes the knowledge to any MCP client:
+- **tools** (all read-only): `search_docs`, `query_graph`, `get_incident`, `investigate`;
+- **resources**: `incident://`, `runbook://`, `service://`, `catalog://services`;
+- **prompt**: `triage`.
+
+Transports are stdio and streamable HTTP. The repo ships a `.mcp.json`, so Claude Code picks the server up. On
+the client side, `investigator/mcp_client.py` is a LangGraph agent that only knows the tools through the protocol
+(`langchain-mcp-adapters`).
+
+| tool | direct | MCP stdio, one session | MCP, new session per call |
+|---|---|---|---|
+| query_graph | 0.0 ms | 3.7 ms | 6,741 ms |
+| get_incident | 2.0 ms | 7.4 ms | 6,054 ms |
+| search_docs | 1,128 ms | 1,121 ms | - |
+
+The protocol itself costs about 4-5 ms per call. Calling `get_tools()` without a session restarts the stdio
+server on every call, which is 1,500x slower. One real bug came up: on Windows, the stdio server deadlocked when
+numpy was first imported inside a tool call. It was found with `faulthandler` and fixed by preloading the native
+modules before opening stdio. Details (PT): [`docs/estudo/08-mcp.md`](docs/estudo/08-mcp.md).
+
+```bash
+python -m evals.run_ragas                 # ~$1.30
+python -m investigator.mcp_client "Which services depend on auth-service?"
+python -m evals.run_mcp                   # $0
+```
+
 ## License
 
 MIT
