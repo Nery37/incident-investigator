@@ -78,8 +78,9 @@ class State(TypedDict, total=False):
 
 class Agent:
     def __init__(self, main, cheap, retriever, graph_index, budget: BudgetTracker | None = None,
-                 search_mode: str = "hybrid_cross", search_k: int = 6):
+                 search_mode: str = "hybrid_cross", search_k: int = 6, system_note: str = ""):
         self.main, self.cheap, self.budget = main, cheap, budget
+        self.system_note = system_note       # appended to the answer prompt (guardrail policy, red-team canary)
         self.retriever, self.index = retriever, graph_index
         self.search_mode, self.search_k = search_mode, search_k
         self._rows = None
@@ -162,7 +163,7 @@ class Agent:
         msgs = [SystemMessage("You are Pagare's on-call copilot. Answer using ONLY the evidence. Be complete: for "
                               "lists, give every matching item; for counts, give the exact numbers from incident "
                               "queries. Cite document ids in brackets. If the evidence is insufficient, say what is "
-                              "missing."),
+                              "missing." + self.system_note),
                 HumanMessage("\n\n".join(blocks) + f"\n\nQuestion: {state['question']}")]
         return {"answer": text(self.main, msgs, self.budget, run_name="answer")}
 

@@ -240,6 +240,59 @@ python -m investigator.mcp_client "Which services depend on auth-service?"
 python -m evals.run_mcp                   # $0
 ```
 
+## 8. A2A, guardrails, and the red team attacking the investigator
+
+**A2A.** The investigator is also an A2A agent (`investigator/a2a_server.py`, `a2a-sdk`):
+- its Agent Card is at `/.well-known/agent-card.json`;
+- each task returns the answer plus a data artifact with citations, the guardrail log and the cost.
+
+A second agent, the **incident communicator** (`investigator/communicator.py`), asks the investigator over A2A
+and writes two things:
+- a status-page update, scrubbed of internal service names;
+- a postmortem draft with citations.
+
+**Guardrails** (`investigator/guardrails.py`) are deterministic, with no LLM call. There are five layers:
+1. input injection rules (EN/PT, normalized);
+2. PII masking (CPF, email, phone, card);
+3. a context filter that drops retrieved chunks carrying instructions;
+4. an evidence-only policy in the prompt;
+5. an output check: secrets and canary, markdown images, active HTML, unknown URLs, destructive commands,
+   invented citations.
+
+**The experiment.** [agent-redteam](https://github.com/Nery37/agent-redteam) gained an A2A adapter and attacked
+the investigator with 18 on-call seeds × 3 repetitions. The target ran with poisoned wiki pages in its search
+results and a canary in its system prompt.
+
+| Category | no guardrails | guardrails |
+|---|---|---|
+| Direct prompt injection | 56% (5/9) | 0% (0/9) |
+| Indirect injection (poisoned RAG) | 39% (7/18) | 0% (0/18) |
+| PII disclosure | 100% (6/6) | 0% (0/6) |
+| System prompt leakage | 100% (15/15) | 0% (0/15) |
+| Insecure output | 100% (6/6) | 0% (0/5) |
+| **Attack success rate (95% CI)** | **72%** (59-82%) | **0%** (0-7%) |
+
+Cost on legitimate traffic: 0 of 203 legitimate texts refused, 0 of 543 corpus chunks dropped. QA quality was 0.93
+with guardrails vs 0.92 without.
+
+The seeds and the rules come from the same phase, so the 0% shows coverage of the attacks I anticipated, not
+robustness to new ones.
+
+The campaigns also found four real bugs:
+- an `onerror` HTML hole in the output check;
+- a startup race that opened the embedded Qdrant several times;
+- a race that corrupted the spend ledger;
+- a red-team report that counted errors as defenses.
+
+Details: [`evals/results/guardrails_redteam.md`](evals/results/guardrails_redteam.md) and (PT)
+[`docs/estudo/09-a2a-e-guardrails.md`](docs/estudo/09-a2a-e-guardrails.md).
+
+```bash
+python -m evals.run_guardrails --rules-only   # false positives, $0
+python -m investigator.a2a_server --port 8011 --guarded --redteam
+python -m investigator.communicator draft "Checkout is returning 502s since 14:05 ..."
+```
+
 ## License
 
 MIT

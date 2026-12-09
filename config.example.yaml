@@ -17,6 +17,7 @@ budget:
 
 tracing:
   project: incident-investigator   # LangSmith project; tracing is on only if LANGSMITH_API_KEY is set
+  sample_rate: 1.0                 # share of runs traced; evals are never traced unless EVAL_TRACING=1
 
 storage:
   qdrant_path: runs/qdrant  # embedded Qdrant; set qdrant_url to use a server or Qdrant Cloud

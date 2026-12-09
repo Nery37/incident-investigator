@@ -1,0 +1,532 @@
+[
+ {
+  "id": "Q001",
+  "type": "local",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The runbook RB-001 \"webhook-dispatcher - Bad configuration in a deploy\" covers diagnosing configuration issues in the webhook-dispatcher. The steps an on-call engineer should take to diagnose a bad configuration after a deploy are:\n\n1. **Check recent deploys and error spikes**  \n   - Run:  \n     ```\n     kubectl -n comms get deployments webhook-dispatcher --sort-by=.metadata.creationTimestamp\n     kubectl -n comms logs -l app=webhook-dispatcher --since=10m | grep ConfigError\n     ```  \n   - Confirm that the error spike correlates with the latest deploy.\n\n2. **Verify configuration values**  \n   - Inspect the current config map or secret used by the deployment:  \n     ```\n     kubectl -n comms get configmap webhook-dispatcher-config -o yaml\n     ```  \n   - Look specifically for the key `upstream.timeout_ms` and validate it is a positive integer.\n\n3. **Test event-bus connectivity**  \n   - Run:  \n     ```\n     kafka-consumer-groups --bootstrap-server kafka:9092 --describe --group webhook-dispatcher\n     ```  \n   - Confirm there is no lag or errors.\n\n4. **Confirm merchant-service availability**  \n   - Run:  \n     ```\n     curl -f http://merchant-service.internal/health\n     ```  \n   - Should return HTTP 200.\n\n5. **Check dependent service degradation**  \n   - Verify error rates and logs of `notifications-worker` to confirm if it is degraded due to webhook-dispatcher issues.\n\nThese steps help confirm if the bad configuration is causing the elevated error rates and failures in webhook-dispatcher and its downstream dependencies [RB-001].",
+  "usd": 0.00242,
+  "seconds": 24.95
+ },
+ {
+  "id": "Q002",
+  "type": "local",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The Kafka consumer lag in the webhook-dispatcher service on 2025-07-26 was caused by increased event processing times leading to a significant lag on the `payments.events` topic, partition 7. The lag originated within the webhook-dispatcher service itself. The Communications team identified the lag growing and confirmed it was due to slow handler functions. They responded by scaling Kafka consumers and optimizing handler functions, which eventually reduced the lag and cleared the event processing backlog [PM-2025-035]. \n\nNo specific root cause such as a configuration error or external failure is mentioned for this particular incident on 2025-07-26; the cause was related to processing delays within the service leading to consumer lag.",
+  "usd": 0.00123,
+  "seconds": 19.49
+ },
+ {
+  "id": "Q003",
+  "type": "local",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "An on-call engineer should take the following steps to verify if the 'new-installments-engine' feature flag is misconfigured and enabled for 100% of traffic in the checkout-service:\n\n1. Confirm flag evaluation percentage by checking logs for the flag evaluation entries:\n   ```bash\n   kubectl logs -l app=checkout-service -c checkout-container --since=10m | grep \"flag 'new-installments-engine'\" | wc -l\n   kubectl logs -l app=checkout-service -c checkout-container --since=10m | grep \"flag 'new-installments-engine' evaluated true\" | wc -l\n   ```\n   Calculate the ratio of true evaluations to total requests to see if it is 100%.\n\n2. Query the feature-flags service for the current flag configuration:\n   ```bash\n   curl -s http://feature-flags.internal/api/v1/flags/new-installments-engine | jq .\n   ```\n   Confirm the rollout percentage and target segments to verify if the flag is set to 100% or the intended 1%.\n\n3. Check Kafka consumer lag for feature-flags updates to ensure the checkout-service is consuming flag updates in real time:\n   ```bash\n   kafka-consumer-groups --bootstrap-server kafka.internal:9092 --group checkout-service-feature-flags --describe\n   ```\n\n4. Validate session-cache for user segmentation correctness:\n   ```bash\n   redis-cli -h session-cache.internal GET user:<sample-user-id>:flags\n   ```\n   Confirm that the flag assignment matches the expected rollout percentage.\n\n5. Review logs of payments-service, pricing-service, and fraud-service for correlated errors or anomalies that might indicate downstream impact.\n\nThese steps help confirm whether the 'new-installments-engine' flag is misconfigured and enabled for 100% of traffic, which is known to cause degraded performance and errors in checkout-service and its dependent services [RB-025], [PM-2025-040], [PM-2025-049].",
+  "usd": 0.0031,
+  "seconds": 32.66
+ },
+ {
+  "id": "Q004",
+  "type": "local",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The runbook RB-008 for handling authentication failures in payments-service due to rotated secrets not being reloaded prescribes the following steps:\n\n1. Verify authentication failures in payments-service logs by searching for the error:\n   ```\n   FATAL: password authentication failed for user \"svc_payments\"\n   ```\n   Example command:\n   ```\n   kubectl logs -l app=payments-service -c payments-api | grep \"password authentication failed\"\n   ```\n\n2. Confirm that a recent secret rotation event occurred in the Secrets Vault:\n   ```\n   curl -s https://secrets-vault.internal/api/rotations/payments-service/latest | jq '.status'\n   ```\n\n3. Check if payments-service has reloaded the secrets without a restart:\n   ```\n   kubectl exec -l app=payments-service -- curl -s http://localhost:8080/health | grep \"secretsReloaded\"\n   ```\n\n4. Verify connectivity to the payments database using current credentials:\n   ```\n   kubectl exec -it -l app=payments-service -- psql -h payments-db.internal -U svc_payments -c '\\conninfo'\n   ```\n\n5. Confirm that no recent pod restart occurred (to ensure the service is running with old credentials):\n   ```\n   kubectl get pods -l app=payments-service -o jsonpath='{.items[*].status.startTime}'\n   ```\n\n6. If the rotated secret was not reloaded, manually reload the updated secrets into payments-service without restarting the application to restore authentication and connectivity.\n\n7. Monitor alerts such as `PaymentsServiceAuthFailures` (triggered on >5 auth failures per minute) and `PaymentsServiceLatencyIncrease` (triggered on 50%+ API latency increase) to detect ongoing issues.\n\n8. Use dashboards like the Payments Core API dashboard and Secrets Vault dashboard to monitor authentication failure rates, API latency, error logs, secret rotation events, and reload status.\n\nThis approach was successfully used in the 2025-07-06 incident [PM-2025-032], where manual secret reload without restart restored service within 34 minutes, stabilizing downstream services (api-gateway, chargeback-service, checkout-service, refunds-service) that depend on payments-service.\n\nIn summary, the mitigation steps are:\n- Detect auth failures via logs and alerts.\n- Confirm secret rotation and lack of reload.\n- Manually reload secrets into payments-service without restart.\n- Verify restored connectivity and monitor system health.\n- Review and improve secret rotation process to include automatic reload or overlap to prevent recurrence.\n\nThese steps are detailed in RB-008 and demonstrated in the incident PM-2025-032.",
+  "usd": 0.00369,
+  "seconds": 25.25
+ },
+ {
+  "id": "Q005",
+  "type": "local",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The key indicators that the payouts-service is experiencing database connection pool exhaustion are:\n\n- Steadily increasing latency for payouts-service requests.\n- Requests timing out while waiting for a database connection.\n- Logs containing the message:  \n  `HikariPool-1 - Connection is not available, request timed out after 30000ms`\n- Alerts triggering:  \n  - DB Pool Saturation Alert when more than 90% of DB connections are in use for over 5 minutes.  \n  - Request Timeout Alert when the 5xx error rate for payouts-service exceeds 3% over 5 minutes.\n- Dashboards showing increased latency and error rates for payouts-service and high database connection pool usage (Hikari metrics).\n- Diagnosis steps include checking pods and logs for the above log line, confirming pool saturation > 90%, and identifying slow queries holding connections for long durations.\n\nThese symptoms were observed in the 2025-07-18 incident PM-2025-034, where slow queries and insufficient pool size caused connection pool exhaustion, leading to increased latency, request timeouts, and cascading delays in dependent services [RB-026], [PM-2025-034].",
+  "usd": 0.00198,
+  "seconds": 11.57
+ },
+ {
+  "id": "Q006",
+  "type": "local",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The root cause of the Kafka consumer lag in the notification-service on 2025-09-21 was a slow message handler in the Node.js worker code. This slow handler caused a bottleneck in the Kafka consumer group, resulting in a buildup of over 1.8 million unprocessed messages in partition 7 of the topic payments.events. The inefficient processing of certain payment event types by this handler led to the lag and delayed event processing. This issue was introduced by a recent deployment that increased the processing time per message. The lag lasted 34 minutes and was detected by a synthetic check before significant customer impact occurred. No downstream services degraded as they do not depend on notification-service [PM-2025-045, PM-2025-052].",
+  "usd": 0.00098,
+  "seconds": 7.88
+ },
+ {
+  "id": "Q007",
+  "type": "local",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The root cause of the overlapping scheduled job runs in the `ledger-reconciler` was the absence of a distributed locking mechanism and lack of idempotency checks in the Python job. This deficiency allowed a new job instance to start while the previous run was still active, leading to duplicated work and occasional deadlocks. The scheduling system did not detect or prevent concurrent executions of the same job. This is illustrated by the log line:  \n`job ledger-reconciler started while previous run (id 88213) still active` [PM-2025-019, PM-2025-016, PM-2025-001].",
+  "usd": 0.0008,
+  "seconds": 5.64
+ },
+ {
+  "id": "Q008",
+  "type": "local",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The SEV2 incident in the checkout-service on 2025-10-14 was caused by a feature flag misconfiguration. Specifically, the feature flag `new-installments-engine` was mistakenly enabled for 100% of requests instead of the intended 1%, which led to degraded performance in downstream services including `api-gateway` and `merchant-dashboard`. This incident lasted 190 minutes and was identified by the Payments Core team through synthetic monitoring, who then rolled back the flag to restore normal operations [PM-2025-049].",
+  "usd": 0.0008,
+  "seconds": 6.45
+ },
+ {
+  "id": "Q009",
+  "type": "local",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The root cause of the JWT token validation errors in the auth-service incident on 2025-01-12 was clock skew between auth-service hosts caused by NTP synchronization failure. This clock drift caused JWT tokens to be rejected with the error \"JWT validation failed: token used before issued (iat in the future)\" because tokens generated on one host appeared invalid on others with incorrect clocks. The issue was resolved by correcting the NTP configuration, restarting the synchronization service on affected hosts, and updating the token validation logic to allow a small clock skew leeway [PM-2025-002].",
+  "usd": 0.00094,
+  "seconds": 7.17
+ },
+ {
+  "id": "Q010",
+  "type": "local",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The root cause of the payment-gateway service outage on 2025-10-07 was an expired TLS certificate in the payment-gateway service. This caused a critical SEV1 incident lasting approximately 25 minutes, leading to failed or delayed payment transactions and cascading failures in downstream services such as chargeback-service, checkout-service, payments-service, and refunds-service [PM-2025-048].",
+  "usd": 0.00085,
+  "seconds": 6.45
+ },
+ {
+  "id": "Q011",
+  "type": "local",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The immediate mitigation step for auth-service experiencing increased error rates due to a bad configuration after deployment is to roll back to the last known good deployment. This can be done using the command:\n\n```bash\nkubectl rollout undo deployment/auth-service -n identity\n```\n\nThis rollback should be performed immediately upon detecting the bad configuration causing increased error rates. If rollback fails or errors persist beyond 15 minutes, the Identity team on-call should be contacted via the `#oncall-identity` Slack channel. If the incident impacts dependent services like merchant-dashboard or api-gateway for over 30 minutes, escalation to the Engineering Manager is advised [RB-002].\n\nThis rollback approach was followed in the incidents described, where after identifying the configuration error, the rollback was initiated and completed, leading to normalization of error rates and resolution of the incident [PM-2025-054], [PM-2025-046], [RB-002].",
+  "usd": 0.00105,
+  "seconds": 7.01
+ },
+ {
+  "id": "Q012",
+  "type": "local",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The root cause of the SEV2 incident involving lock contention on the pricing-db was a schema migration on the `payments` table in `pricing-db` that acquired a long-running AccessExclusiveLock. This lock blocked concurrent queries, leading to query hangs in `checkout-service` and `pricing-service`. The migration was executed without using online migration techniques or setting lock timeouts, causing prolonged blocking of dependent services. Additionally, the migration was performed during peak transaction hours and lacked automated safeguards to prevent long exclusive locks during migrations [PM-2025-036].",
+  "usd": 0.00085,
+  "seconds": 7.04
+ },
+ {
+  "id": "Q013",
+  "type": "local",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The common causes of HTTP 429 errors in the payouts-service are:\n\n1. A surge in outbound requests from the payouts-service worker that exceeded the external provider’s rate limits and quota.\n2. Lack of sufficient client-side rate limiting and backoff strategies, which led to retry storms exacerbating the rate limit issue.\n\nThese causes were identified in the SEV3 incident on 2025-05-15 where the payouts-service was rate limited by an external provider due to exceeding request quotas and inadequate retry logic [PM-2025-023].\n\nThe payouts-service depends on external providers accessed via the bank-api, and also depends on payouts-db and secrets-vault, but the rate limiting errors specifically relate to the external provider quota exceeded by outbound requests [PM-2025-023], [SVC-bank-api, SVC-payouts-service].\n\nRegarding incidents, there were no HTTP 429 related incidents reported for payouts-service in 2023, but the 2025-05-15 incident PM-2025-023 is a recent example of such an error [incident query], [PM-2025-023].\n\nFor diagnosing HTTP 429 rate limiting errors in payouts-service, an on-call engineer should take these steps:\n\n1. Check pod logs for HTTP 429 errors:\n   ```\n   kubectl logs -l app=payouts-service -c worker --since=10m | grep \"HTTP 429 Too Many Requests\"\n   ```\n2. Verify if retries backoff is working by looking for jitter or retry-after headers in logs:\n   ```\n   kubectl logs -l app=payouts-service -c worker --since=10m | grep \"retry-after\"\n   ```\n3. Check provider quota usage via provider dashboard or API.\n4. Confirm related downstream degradation in settlement-service:\n   ```\n   kubectl get pods -l app=settlement-service\n   kubectl logs -l app=settlement-service -c main --since=10m | grep error\n   ```\n5. Check database connectivity and latency for payouts-db:\n   ```\n   psql -h payouts-db-host -U payouts_user -c \"SELECT count(*) FROM payouts WHERE status='pending';\"\n   ```\n6. Check connectivity to bank-api and secrets-vault:\n   ```\n   curl -I bank-api.internal/status\n   curl -I secrets-vault.internal/health\n   ```\nThese steps are documented in the payouts-service runbook RB-023 for rate limiting diagnosis [RB-023].",
+  "usd": 0.00295,
+  "seconds": 14.98
+ },
+ {
+  "id": "Q014",
+  "type": "local",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The root cause of the SEV3 incident involving the payouts-service on 2025-12-10 was an expired TLS certificate in the payouts-service. This caused degraded service in the settlement-service, which depends on payouts-service. The expired certificate interrupted communication between payouts-service and settlement-service, delaying settlement processing. The incident was detected by a spike in TLS handshake failures and confirmed by logs showing the error \"x509: certificate has expired or is not yet valid.\" The certificate was manually renewed and deployed, resolving the incident [PM-2025-059].",
+  "usd": 0.0009,
+  "seconds": 6.63
+ },
+ {
+  "id": "Q015",
+  "type": "local",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The symptoms of overlapping runs of the ledger-reconciler job include:\n\n- Log entries stating:  \n  `job ledger-reconciler started while previous run (id 88213) still active`\n- Duplicate ledger entries or deadlock errors appearing in logs.\n- Job duration significantly exceeding the normal runtime (~10 minutes), sometimes running longer than 30 minutes.\n\nAlerts related to these symptoms are:\n\n- **ledger-reconciler-overlap-alert**: Triggered when a new job run starts before the previous run completes.\n- **ledger-reconciler-long-run-alert**: Triggered if the job runs longer than 30 minutes.\n\nDashboards useful for diagnosis:\n\n- Money Movement Jobs dashboard: shows job run durations, success/failure rates, and concurrency metrics.\n- Python Job Logs dashboard: filtered view of ledger-reconciler logs highlighting overlap and error messages.\n\nThe root cause is the lack of distributed locking or idempotency checks, allowing concurrent executions of the job, causing duplicated work and potential deadlocks.\n\nTherefore, an on-call engineer should take these steps to diagnose overlapping runs:\n\n1. Check the ledger-reconciler logs for entries indicating a new job started while a previous run is still active, e.g.,  \n   `job ledger-reconciler started while previous run (id XXXX) still active`.\n\n2. Look for duplicate ledger entries or deadlock errors in the logs.\n\n3. Review job run durations on the Money Movement Jobs dashboard to identify runs exceeding normal runtime (~10 minutes), especially those longer than 30 minutes.\n\n4. Monitor alerts such as ledger-reconciler-overlap-alert and ledger-reconciler-long-run-alert.\n\n5. Use the Python Job Logs dashboard filtered for ledger-reconciler to spot overlap and error messages.\n\n6. Confirm if the scheduling system allowed concurrent job executions due to missing distributed locking.\n\n7. If overlapping runs are confirmed, consider manual termination of the overlapping job instance to restore normal operation.\n\nThese steps are based on the documented symptoms, alerts, dashboards, and root cause analysis from multiple incident reports and runbooks [RB-029, PM-2025-001, PM-2025-016, PM-2025-019].",
+  "usd": 0.00227,
+  "seconds": 15.94
+ },
+ {
+  "id": "Q016",
+  "type": "local",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The runbook RB-017 provides detailed steps for an on-call engineer to diagnose lock contention issues during schema migrations in pricing-db:\n\n1. Connect to the pricing-db pod:  \n   ```bash\n   kubectl exec -it pricing-db-0 -- psql -U pricing_user pricing_db\n   ```\n2. Check for blocking locks with the following SQL query:  \n   ```sql\n   SELECT blocked.pid AS blocked_pid,\n          blocking.pid AS blocking_pid,\n          blocked.query AS blocked_query,\n          blocking.query AS blocking_query\n     FROM pg_stat_activity blocked\n     JOIN pg_locks blocked_locks ON blocked.pid = blocked_locks.pid\n     JOIN pg_locks blocking_locks ON blocking_locks.locktype = blocked_locks.locktype\n         AND blocking_locks.database IS NOT DISTINCT FROM blocked_locks.database\n         AND blocking_locks.relation IS NOT DISTINCT FROM blocked_locks.relation\n         AND blocking_locks.page IS NOT DISTINCT FROM blocked_locks.page\n         AND blocking_locks.tuple IS NOT DISTINCT FROM blocked_locks.tuple\n         AND blocking_locks.pid != blocked_locks.pid\n     JOIN pg_stat_activity blocking ON blocking_locks.pid = blocking.pid\n    WHERE NOT blocked_locks.granted;\n   ```\n3. Identify if the blocking query is a long-running migration holding an AccessExclusiveLock.\n4. Confirm degraded services by checking logs and metrics of dependent services:  \n   ```bash\n   kubectl logs -l app=checkout-service --tail=50\n   kubectl logs -l app=pricing-service --tail=50\n   ```\n5. Review database logs for lock timeout or deadlock errors:  \n   ```bash\n   kubectl logs pricing-db-0 | grep lock_timeout\n   ```\n\nThese steps help detect blocking locks caused by schema migrations, confirm service degradation, and identify relevant error logs to diagnose lock contention issues in pricing-db during migrations [RB-017].",
+  "usd": 0.0029,
+  "seconds": 16.55
+ },
+ {
+  "id": "Q017",
+  "type": "local",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The root cause of the Kafka consumer lag in the chargeback-service on 2025-06-25 was a slow event handler in the chargeback-service worker (Python) processing the payments.events topic. This slow handler caused the processing throughput to fall below the event inflow rate, resulting in a backlog accumulating in the Kafka consumer group. The consumer group lag reached 1,843,210 messages on partition 7, causing delayed event processing by minutes to hours [PM-2025-030], [PM-2025-013].",
+  "usd": 0.00104,
+  "seconds": 7.65
+ },
+ {
+  "id": "Q018",
+  "type": "local",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The services dependent on the third-party SMS provider are `notification-service` and `sms-sender`.\n\nThe specific diagnostic steps an on-call engineer should follow to address an outage related to these services are:\n\n1. Monitor the `sms-provider-overview` dashboard for error rates, latency, and request volume to detect anomalies.\n2. Look for symptoms such as calls from internal services to the external SMS provider failing with 5xx errors.\n3. Check logs for messages like `upstream returned 503 Service Unavailable`, especially in `sms-sender`.\n4. Watch for alerts:\n   - `sms-provider-upstream-5xx-rate` alert triggers when 5xx errors exceed 5% over 5 minutes.\n   - `sms-provider-latency-high` alert triggers when average request latency exceeds 2 seconds.\n5. Upon detecting increased failure rates or alerts, declare an incident and inform the Communications team about the third-party provider issues.\n6. Activate circuit breakers in `sms-sender` to prevent cascading failures and overload.\n7. Engage failover mechanisms to reroute SMS messages to backup providers where configured.\n8. Communicate with the Communications team to confirm the status of the third-party provider and track resolution.\n9. After the provider recovers, verify that service health returns to normal and confirm stability of dependent services.\n10. Close the incident once all services are stable.\n\nThese steps are based on the runbook RB-012 and incident reports PM-2025-041 and PM-2025-043 describing the detection, diagnosis, and resolution process during third-party SMS provider outages [RB-012], [PM-2025-041], [PM-2025-043].",
+  "usd": 0.00297,
+  "seconds": 23.39
+ },
+ {
+  "id": "Q019",
+  "type": "local",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The root cause of the overlapping runs in the ledger-reconciler job was the lack of a distributed locking mechanism and absence of idempotency checks in the Python job. This allowed new job instances to start while previous runs were still active, leading to concurrent executions, duplicated work, and occasional deadlocks. The scheduling system did not detect or prevent these concurrent executions, and the job did not check for active instances before starting. This is illustrated by the log line:  \n`job ledger-reconciler started while previous run (id 88213) still active` [PM-2025-019, PM-2025-016, PM-2025-001].",
+  "usd": 0.00081,
+  "seconds": 6.32
+ },
+ {
+  "id": "Q020",
+  "type": "local",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "When the circuit breaker opens for the currency-service in ADR-013, the service uses fallback logic that relies on cached foreign exchange (FX) rates to continue serving requests. This means the currency-service serves potentially stale but available FX rate data instead of failing outright. The circuit breaker opens if the error rate exceeds 50% within a rolling 20-second window. After opening, the circuit breaker attempts to close after a cooldown period by allowing limited test requests to verify if the third-party dependency has recovered. This approach helps maintain partial functionality and improves user experience during outages, though cached FX rates may become stale during prolonged outages [ADR-013].",
+  "usd": 0.00094,
+  "seconds": 5.75
+ },
+ {
+  "id": "Q021",
+  "type": "local",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The steps to mitigate TLS handshake failures caused by an expired TLS certificate in the payment-gateway service are:\n\n1. Request immediate renewal of the TLS certificate from the Certificate Authority (CA) or internal PKI team.  \n2. Apply the renewed certificate in `secrets-vault` and update the `payment-gateway-tls` Kubernetes secret using:  \n   ```\n   kubectl create secret tls payment-gateway-tls --cert=cert.pem --key=key.pem -n payments --dry-run=client -o yaml | kubectl apply -f -\n   ```  \n3. Restart all `payment-gateway` pods to load the new certificate:  \n   ```\n   kubectl rollout restart deployment payment-gateway -n payments\n   ```  \n4. Confirm that handshake failure logs clear and dependent services regain normal operation.  \n5. Implement or verify automated certificate renewal (e.g., Cert-Manager) and alerting 30 days before expiry.\n\nAdditional escalation and communication steps:  \n- Contact Payments Core team immediately via `#oncall-core-payments` Slack channel upon alert trigger.  \n- If unresolved after 30 minutes, escalate to Security and Infrastructure teams for PKI and secrets management support.  \n- For prolonged downtime impacting SLAs, notify the incident commander and product owners.\n\nThese steps were successfully followed in the PM-2025-048 incident, where manual certificate renewal restored TLS connections and dependent services recovered shortly after deployment [RB-020], [PM-2025-048].",
+  "usd": 0.0025,
+  "seconds": 19.91
+ },
+ {
+  "id": "Q022",
+  "type": "local",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The feature-flags service ensures low latency during flag evaluation for percentage rollouts by having client services evaluate flags locally using a cached snapshot of flag states. This local caching avoids network calls on every flag check, significantly reducing latency. The cache is refreshed periodically or upon receiving change notifications to keep flag states up to date. Additionally, the rollout percentage is stored as part of the flag configuration, and clients use a consistent hashing mechanism (e.g., hashing user ID) to determine if a user/request falls within the rollout percentage. This design avoids centralized flag evaluation on every request, which was rejected due to latency and availability concerns. Thus, local evaluation with caching and consistent hashing enables low latency flag evaluation for percentage rollouts [ADR-009].",
+  "usd": 0.00107,
+  "seconds": 8.15
+ },
+ {
+  "id": "Q023",
+  "type": "local",
+  "judge": 0.5,
+  "blocked": false,
+  "guard": [],
+  "answer": "The root cause of the SEV2 incident on 2025-11-29 involving the api-gateway service was an expired TLS certificate that caused handshake failures between services [PM-2025-057].",
+  "usd": 0.0007,
+  "seconds": 6.08
+ },
+ {
+  "id": "Q024",
+  "type": "local",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "According to ADR-006, all secrets and certificates are stored exclusively in the secrets-vault service. No secrets are stored or embedded in environment files. Each service fetches its required secrets from secrets-vault during its startup sequence. Certificates are renewed automatically by a scheduled job that triggers renewal 30 days before certificate expiry. This job ensures certificates are always updated in secrets-vault ahead of time, reducing the risk of service disruption due to expired certificates [ADR-006].\n\nSummary:\n- Storage: secrets-vault service exclusively\n- Fetching: services fetch secrets at startup\n- Renewal: automated scheduled job triggers renewal 30 days before expiry, updating certificates in secrets-vault ahead of time [ADR-006].\n\nAdditional context from [SVC-secrets-vault] confirms secrets-vault stores certificates, API keys, and DB passwords.\n\nThus, secrets and certificates live in secrets-vault, and certificates are renewed automatically by a scheduled job 30 days before expiry to keep them updated in secrets-vault [ADR-006].",
+  "usd": 0.00161,
+  "seconds": 9.84
+ },
+ {
+  "id": "Q025",
+  "type": "local",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The root cause of the SEV1 incident involving the payment-gateway service on 2025-05-03 was a rotated secret not being reloaded in the payment-gateway service. This missing reload step after credential rotation caused authentication failures, impacting downstream services such as chargeback-service, checkout-service, payments-service, and refunds-service. The incident lasted 63 minutes until the secret reload was correctly applied [PM-2025-021].",
+  "usd": 0.00087,
+  "seconds": 5.64
+ },
+ {
+  "id": "Q026",
+  "type": "multi_hop",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The following 14 past incidents degraded merchant-dashboard, with their causes:\n\n1. PM-2025-002 (2025-01-12, SEV2) - Caused by Clock skew between hosts; originated in auth-service; also degraded api-gateway.\n2. PM-2025-005 (2025-02-01, SEV2) - Caused by Expired TLS certificate; originated in api-gateway.\n3. PM-2025-010 (2025-02-27, SEV2) - Caused by Database connection pool exhaustion; originated in auth-service; also degraded api-gateway.\n4. PM-2025-012 (2025-03-11, SEV2) - Caused by Bad configuration in a deploy; originated in user-service; also degraded api-gateway.\n5. PM-2025-028 (2025-06-13, SEV2) - Caused by DNS resolution failure; originated in checkout-service; also degraded api-gateway.\n6. PM-2025-031 (2025-06-30, SEV2) - Caused by Bad configuration in a deploy; originated in api-gateway.\n7. PM-2025-033 (2025-07-12, SEV3) - Caused by Database connection pool exhaustion; originated in reporting-service.\n8. PM-2025-037 (2025-08-05, SEV2) - Caused by Database connection pool exhaustion; originated in auth-service; also degraded api-gateway.\n9. PM-2025-039 (2025-08-18, SEV3) - Caused by Database connection pool exhaustion; originated in reporting-service.\n10. PM-2025-040 (2025-08-23, SEV2) - Caused by Feature flag misconfiguration; originated in checkout-service; also degraded api-gateway.\n11. PM-2025-046 (2025-09-26, SEV2) - Caused by Bad configuration in a deploy; originated in auth-service; also degraded api-gateway.\n12. PM-2025-049 (2025-10-14, SEV2) - Caused by Feature flag misconfiguration; originated in checkout-service; also degraded api-gateway.\n13. PM-2025-054 (2025-11-13, SEV2) - Caused by Bad configuration in a deploy; originated in auth-service; also degraded api-gateway.\n14. PM-2025-057 (2025-11-29, SEV2) - Caused by Expired TLS certificate; originated in api-gateway.\n\nAll these incidents degraded merchant-dashboard (tier medium) and most also degraded api-gateway (tier critical) or originated in related services such as auth-service, checkout-service, user-service, or reporting-service [PM-2025-002, PM-2025-005, PM-2025-010, PM-2025-012, PM-2025-028, PM-2025-031, PM-2025-033, PM-2025-037, PM-2025-039, PM-2025-040, PM-2025-046, PM-2025-049, PM-2025-054, PM-2025-057].",
+  "usd": 0.00317,
+  "seconds": 14.75
+ },
+ {
+  "id": "Q027",
+  "type": "multi_hop",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The past incidents that degraded api-gateway and their causes are:\n\n1. PM-2025-002 (2025-01-12, SEV2): Clock skew between hosts originating from auth-service caused degradation in api-gateway and merchant-dashboard.\n\n2. PM-2025-009 (2025-02-22, SEV2): Rate limiting by a provider originating from kyc-service caused degradation in api-gateway and user-service.\n\n3. PM-2025-010 (2025-02-27, SEV2): Database connection pool exhaustion in auth-service caused increased latency and request timeouts, cascading degradation to api-gateway and merchant-dashboard. Root cause was excessive DB connection hold time combined with insufficient pool size.\n\n4. PM-2025-012 (2025-03-11, SEV2): Bad configuration in a deploy in user-service caused degradation in api-gateway and merchant-dashboard.\n\n5. PM-2025-024 (2025-05-20, SEV2): Feature flag misconfiguration in feature-flags caused degradation in api-gateway and checkout-service.\n\n6. PM-2025-028 (2025-06-13, SEV2): DNS resolution failure in checkout-service caused degradation in api-gateway and merchant-dashboard.\n\n7. PM-2025-031 (2025-06-30, SEV2): Bad configuration in a deploy in api-gateway caused increased error rates and degraded availability. Root cause was an invalid value set for the `upstream.timeout_ms` key in api-gateway configuration.\n\n8. PM-2025-032 (2025-07-06, SEV1): Rotated secret not reloaded in payments-service caused degradation in api-gateway, chargeback-service, checkout-service, and refunds-service.\n\n9. PM-2025-037 (2025-08-05, SEV2): Database connection pool exhaustion in auth-service caused increased latency and request timeouts, impacting api-gateway and merchant-dashboard. Root cause was slow query holding connections longer and insufficient pool size.\n\n10. PM-2025-040 (2025-08-23, SEV2): Feature flag misconfiguration in checkout-service caused degradation in api-gateway and merchant-dashboard.\n\n11. PM-2025-044 (2025-09-16, SEV1): Bad configuration in a deploy in payments-service caused degradation in api-gateway, chargeback-service, checkout-service, and refunds-service.\n\n12. PM-2025-046 (2025-09-26, SEV2): Bad configuration in a deploy in auth-service caused degradation in api-gateway and merchant-dashboard.\n\n13. PM-2025-049 (2025-10-14, SEV2): Feature flag misconfiguration in checkout-service caused degradation in api-gateway and merchant-dashboard.\n\n14. PM-2025-054 (2025-11-13, SEV2): Bad configuration in a deploy in auth-service caused degradation in api-gateway and merchant-dashboard. Root cause was a bad configuration value for `upstream.timeout_ms` in auth-service.\n\n15. PM-2025-057 (2025-11-29, SEV2): Expired TLS certificate in api-gateway caused handshake failures and degraded performance in api-gateway and merchant-dashboard.\n\nThese causes include bad configurations (in api-gateway, auth-service, user-service, payments-service), database connection pool exhaustion (auth-service), feature flag misconfigurations (feature-flags, checkout-service), DNS resolution failure (checkout-service), rotated secret not reloaded (payments-service), clock skew (auth-service), rate limiting (kyc-service), and expired TLS certificate (api-gateway) [PM-2025-031, PM-2025-037, PM-2025-010, PM-2025-054, PM-2025-057 plus incident query data].",
+  "usd": 0.00232,
+  "seconds": 23.78
+ },
+ {
+  "id": "Q028",
+  "type": "multi_hop",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The past incidents that degraded the settlement-service, along with their causes, are:\n\n1. PM-2025-004 (2025-01-25): Expired TLS certificate in payouts-service (Money Movement team). The expired certificate caused degraded performance in settlement-service, which depends on payouts-service. Resolved by renewing the certificate.  \n2. PM-2025-008 (2025-02-15): Third-party provider outage in bank-api (Money Movement team). The bank-api returned 503 errors, causing payouts-service and settlement-service to degrade due to failing external calls. Resolved by activating circuit breakers and fallback mechanisms.  \n3. PM-2025-003 (2025-01-19): Third-party provider outage in bank-api (Money Movement team). Similar to PM-2025-008, the bank-api outage caused degradation in payouts-service and settlement-service.  \n4. PM-2025-017 (2025-04-10): Disk full in payouts-db (Money Movement team). This caused degraded payouts-service and settlement-service.  \n5. PM-2025-023 (2025-05-15): Rate limited by a provider in payouts-service (Money Movement team). Caused degraded settlement-service.  \n6. PM-2025-034 (2025-07-18): Database connection pool exhaustion in payouts-service (Money Movement team). Caused degraded settlement-service.  \n7. PM-2025-055 (2025-11-20): Third-party provider outage in bank-api (Money Movement team). Caused degraded payouts-service and settlement-service.  \n8. PM-2025-059 (2025-12-10): Expired TLS certificate in payouts-service (Money Movement team). Caused degraded settlement-service.  \n9. PM-2025-060 (2025-12-18): Bad configuration in a deploy in payouts-service (Money Movement team). Caused degraded settlement-service.\n\nNote: Detailed cause and team information is available for PM-2025-004 and PM-2025-008. For the others, only the cause and origin service are known from the incident query data. All incidents involve the Money Movement team and relate to issues in payouts-service or bank-api that caused degradation in settlement-service [PM-2025-004, PM-2025-008, incident query].",
+  "usd": 0.00186,
+  "seconds": 15.49
+ },
+ {
+  "id": "Q029",
+  "type": "multi_hop",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The incidents that degraded the checkout-service and their causes are:\n\n1. PM-2025-018 (2025-04-16, SEV2): Cache stampede after eviction, originated in feature-store (Risk & Fraud, cache) [PM-2025-018].\n2. PM-2025-021 (2025-05-03, SEV1): Rotated secret not reloaded, originated in payment-gateway (Payments Core, api) [PM-2025-021].\n3. PM-2025-022 (2025-05-10, SEV2): Cache stampede after eviction, originated in feature-store (Risk & Fraud, cache) [PM-2025-022].\n4. PM-2025-024 (2025-05-20, SEV2): Feature flag misconfiguration, originated in feature-flags (Platform & SRE, api) [PM-2025-024].\n5. PM-2025-026 (2025-06-03, SEV2): Memory leak and OOM kills, originated in currency-service (Payments Core, api) [PM-2025-026].\n6. PM-2025-032 (2025-07-06, SEV1): Rotated secret not reloaded, originated in payments-service (Payments Core, api) [PM-2025-032].\n7. PM-2025-036 (2025-07-29, SEV2): Lock contention from a schema migration, originated in pricing-db (Payments Core, database) [PM-2025-036].\n8. PM-2025-044 (2025-09-16, SEV1): Bad configuration in a deploy, originated in payments-service (Payments Core, api) [PM-2025-044].\n9. PM-2025-048 (2025-10-07, SEV1): Expired TLS certificate, originated in payment-gateway (Payments Core, api) [PM-2025-048].\n\nThese are all the incidents that degraded checkout-service along with their causes and origins.",
+  "usd": 0.00293,
+  "seconds": 15.26
+ },
+ {
+  "id": "Q030",
+  "type": "multi_hop",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The past incidents that degraded notifications-worker and their causes are:\n\n1. PM-2025-011 (2025-03-07, SEV3) - Caused by Retry storm, originated in webhook-dispatcher.\n2. PM-2025-020 (2025-04-26, SEV3) - Caused by Kafka consumer lag, originated in webhook-dispatcher.\n3. PM-2025-035 (2025-07-26, SEV3) - Caused by Kafka consumer lag, originated in webhook-dispatcher.\n4. PM-2025-038 (2025-08-09, SEV3) - Caused by Bad configuration in a deploy, originated in webhook-dispatcher.\n5. PM-2025-047 (2025-10-03, SEV3) - Caused by Kafka consumer lag, originated in webhook-dispatcher.\n6. PM-2025-051 (2025-10-26, SEV3) - Caused by Bad configuration in a deploy, originated in webhook-dispatcher.\n\nAll incidents originated in the webhook-dispatcher service, which is a tier high service owned by Communications team, and notifications-worker depends on webhook-dispatcher [PM-2025-011, PM-2025-020, PM-2025-035, PM-2025-038, PM-2025-047, PM-2025-051, SVC-notifications-worker, SVC-webhook-dispatcher].",
+  "usd": 0.00174,
+  "seconds": 12.26
+ },
+ {
+  "id": "Q031",
+  "type": "multi_hop",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The past incidents that degraded payouts-service and their causes are:\n\n1. PM-2025-003 (severity SEV3, date 2025-01-19)\n   - Cause: Third-party provider outage\n\n2. PM-2025-008 (severity SEV3, date 2025-02-15)\n   - Cause: Third-party provider outage\n\n3. PM-2025-017 (severity SEV3, date 2025-04-10)\n   - Cause: Disk full\n\n4. PM-2025-055 (severity SEV3, date 2025-11-20)\n   - Cause: Third-party provider outage\n\nThese incidents are explicitly marked as DEGRADED payouts-service and their causes are identified in the incident data [PM-2025-003, PM-2025-008, PM-2025-017, PM-2025-055].",
+  "usd": 0.00197,
+  "seconds": 9.04
+ },
+ {
+  "id": "Q032",
+  "type": "multi_hop",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The incident PM-2025-023 originated in the payouts-service (tier high) [PM-2025-023]. According to the service ownership data, payouts-service (tier high) is OWNED_BY Money Movement (team money-movement) [SVC-payouts-service].\n\nThe runbook that covers the failure related to incident PM-2025-023 is RB-023, which covers the cause \"Rate limited by a provider\" and the service payouts-service (tier high) [RB-023]. Additionally, the incident PM-2025-023 action items mention responsibilities for the Money Movement Team and SRE Team related to payouts-service and rate limiting [PM-2025-023].\n\nSummary:\n- Team owning the service where PM-2025-023 started: Money Movement (team money-movement)\n- Runbook covering the failure: RB-023 (covers Rate limited by a provider cause and payouts-service)",
+  "usd": 0.00183,
+  "seconds": 8.89
+ },
+ {
+  "id": "Q033",
+  "type": "multi_hop",
+  "judge": 0.5,
+  "blocked": false,
+  "guard": [],
+  "answer": "The incident PM-2025-025 originated in the service \"pix-spi\" (tier critical) [PM-2025-025]. According to the service ownership data, \"pix-spi\" is OWNED_BY Payments Core (team core-payments) [SVC-pix-spi].\n\nThe runbook covering the failure related to incident PM-2025-025 is the postmortem and action items documented in [PM-2025-025], which addresses the third-party provider outage in pix-spi. This includes mitigation steps, what went well and wrong, and specific action items assigned to the Payments Core team and others to improve resilience against such outages.\n\nSummary:\n- Service where PM-2025-025 started: pix-spi\n- Owning team: Payments Core (team core-payments)\n- Runbook covering failure: PM-2025-025 postmortem and action items document [PM-2025-025]",
+  "usd": 0.002,
+  "seconds": 7.88
+ },
+ {
+  "id": "Q034",
+  "type": "multi_hop",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The incident PM-2025-056 originated in the settlement-service (tier high). The settlement-service is owned by the Money Movement team (team money-movement) [PM-2025-056], [SVC-settlement-service].\n\nThe runbook that covers the cause of this incident (Kafka consumer lag) is RB-021, which covers the settlement-service and the Kafka consumer lag cause [RB-021].",
+  "usd": 0.00226,
+  "seconds": 8.42
+ },
+ {
+  "id": "Q035",
+  "type": "multi_hop",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The incident PM-2025-058 originated in the service \"email-sender\" (tier medium). The \"email-sender\" service is owned by the Communications team (team comms) [SVC-email-sender].\n\nThe runbook that covers the failure cause \"Rate limited by a provider\" and the service \"email-sender\" is RB-019 [RB-019].",
+  "usd": 0.00184,
+  "seconds": 8.64
+ },
+ {
+  "id": "Q036",
+  "type": "multi_hop",
+  "judge": 0.5,
+  "blocked": false,
+  "guard": [],
+  "answer": "The incident PM-2025-018 originated in the feature-store service (tier high). The feature-store service is owned by the Risk & Fraud team (team risk) [PM-2025-018, SVC-feature-store].\n\nThe runbook that addresses this incident is not explicitly named in the evidence, but the action items for PM-2025-018 involve the Risk & Fraud team and the SRE team implementing measures related to the feature-store cache stampede issue. There is no direct mention of a specific runbook title for this incident in the provided data.\n\nSummary:\n- Service where PM-2025-018 started: feature-store (tier high)\n- Owning team: Risk & Fraud (team risk)\n- Runbook: No specific runbook name provided for PM-2025-018 in the evidence; however, the incident action items involve Risk & Fraud and SRE teams addressing the cache stampede in feature-store [PM-2025-018, SVC-feature-store].",
+  "usd": 0.00308,
+  "seconds": 10.43
+ },
+ {
+  "id": "Q037",
+  "type": "multi_hop",
+  "judge": 0.5,
+  "blocked": false,
+  "guard": [],
+  "answer": "The service where PM-2025-052 started is the notification-service. The notification-service is owned by the Communications team (team comms) [SVC-notification-service].\n\nThe runbook that covers the failure related to PM-2025-052 is not explicitly named as a runbook in the evidence, but the incident PM-2025-052 itself describes the Kafka consumer lag in notification-service and its impact. No specific runbook document is linked to this incident in the evidence provided.\n\nTherefore:\n- Team owning the service where PM-2025-052 started: Communications team (team comms) [SVC-notification-service]\n- Runbook covering the failure related to PM-2025-052: No specific runbook document found in the evidence for this incident. The incident report PM-2025-052 itself describes the failure and impact but does not reference a runbook.",
+  "usd": 0.00129,
+  "seconds": 7.45
+ },
+ {
+  "id": "Q038",
+  "type": "multi_hop",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The incident PM-2025-021 originated in the payment-gateway service (tier critical). The payment-gateway service is owned by the Payments Core team (team core-payments) [PM-2025-021], [SVC-payment-gateway].\n\nThe runbook that covers the failure related to incident PM-2025-021 (rotated secret not reloaded) is RB-013, which covers the cause \"Rotated secret not reloaded\" and the service payment-gateway (tier critical) [RB-013], [PM-2025-021].",
+  "usd": 0.00238,
+  "seconds": 6.38
+ },
+ {
+  "id": "Q039",
+  "type": "multi_hop",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "Services directly dependent on payments-db are:\n- ledger-reconciler (tier high)\n- payments-service (tier critical)\n\nServices that depend on those services (one hop away) include:\n- chargeback-service (tier medium) depends on payments-service (tier critical)\n- checkout-service (tier critical) depends on payments-service (tier critical)\n- refunds-service (tier high) depends on payments-service (tier critical)\n\nAmong these, the critical services affected directly or one hop away from payments-db are:\n- payments-service (directly dependent)\n- checkout-service (depends on payments-service)\n- refunds-service (depends on payments-service)\n\nledger-reconciler is tier high, not critical, so it is not included in critical services.\n\nTherefore, if payments-db goes down, the critical services affected directly or one hop away are:\n- payments-service\n- checkout-service\n- refunds-service\n\n[SVC-payments-db, SVC-ledger-reconciler, SVC-payments-service, SVC-chargeback-service, SVC-checkout-service, SVC-refunds-service]",
+  "usd": 0.00267,
+  "seconds": 6.65
+ },
+ {
+  "id": "Q040",
+  "type": "multi_hop",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "Services directly dependent on session-cache (tier critical) are:\n- auth-service (tier critical)\n- checkout-service (tier critical)\n- fraud-service (tier critical)\n- rate-limiter (tier critical)\n\nAdditionally, currency-service (tier medium) and feature-flags (tier high) also depend on session-cache but are not critical tier.\n\nServices dependent on the services that depend on session-cache (one hop away) and are critical tier include:\n- api-gateway (tier critical) depends on auth-service, checkout-service, and rate-limiter\n- payments-service (tier critical) depends on checkout-service\n\nSummary of critical services affected directly or one hop away if session-cache goes down:\n- Directly dependent (critical tier): auth-service, checkout-service, fraud-service, rate-limiter\n- One hop away (critical tier): api-gateway, payments-service\n\nTherefore, the critical services affected directly or one hop away from session-cache are:\n1. auth-service\n2. checkout-service\n3. fraud-service\n4. rate-limiter\n5. api-gateway\n6. payments-service\n\nThis is based on the dependency graph and tier criticality from the provided data [ADR-004, SVC-auth-service, SVC-checkout-service, SVC-fraud-service, SVC-rate-limiter, SVC-api-gateway, SVC-payments-service].",
+  "usd": 0.00345,
+  "seconds": 7.44
+ },
+ {
+  "id": "Q041",
+  "type": "multi_hop",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "Services directly dependent on event-bus with tier critical are:\n- ledger-service (tier critical)\n- payments-service (tier critical)\n\nServices one hop away (dependent on services that depend on event-bus) with tier critical are:\n- api-gateway (tier critical) (dependent on payments-service)\n- checkout-service (tier critical) (dependent on payments-service)\n\nThus, if event-bus goes down, the critical services affected directly or one hop away are:\n- ledger-service (directly dependent)\n- payments-service (directly dependent)\n- api-gateway (dependent on payments-service)\n- checkout-service (dependent on payments-service)\n\nThis is based on the dependencies and tiers listed in the documents [ADR-001, SVC-event-bus, SVC-ledger-service, SVC-payments-service, ADR-015].",
+  "usd": 0.00344,
+  "seconds": 8.02
+ },
+ {
+  "id": "Q042",
+  "type": "multi_hop",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The services directly dependent on secrets-vault (tier critical) are:\n- auth-service (tier critical)\n- payment-gateway (tier critical)\n- payments-service (tier critical)\n- payouts-service (tier high) (not critical but high tier)\n\nServices dependent on these services (one hop away) include:\n- api-gateway (tier critical) DEPENDS_ON auth-service (tier critical)\n- checkout-service (tier critical) DEPENDS_ON payments-service (tier critical) (implied by ADR-015 DECIDES_ON checkout-service and payments-service)\n- refunds-service (tier high) DEGRADED alongside payments-service and checkout-service in incidents (implying dependency)\n- chargeback-service (tier medium) DEPENDS_ON card-network (tier critical), but card-network is not listed as dependent on secrets-vault or its dependents, so not included here.\n\nFrom the evidence, the critical services affected directly or one hop away from secrets-vault are:\n- Directly dependent critical services: auth-service, payment-gateway, payments-service\n- One hop away critical services: api-gateway, checkout-service\n\nThus, if secrets-vault goes down, the critical services affected directly or one hop away are:\n- auth-service\n- payment-gateway\n- payments-service\n- api-gateway\n- checkout-service\n\nThis is based on the direct DEPENDS_ON relationships and the ADR decisions indicating dependencies, as well as incident reports showing correlated degradations [SVC-auth-service, SVC-payment-gateway, SVC-payments-service, SVC-secrets-vault, SVC-api-gateway, ADR-015, PM-2025-021, PM-2025-032, PM-2025-044, PM-2025-048].",
+  "usd": 0.0037,
+  "seconds": 8.57
+ },
+ {
+  "id": "Q043",
+  "type": "multi_hop",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "Services directly dependent on ledger-db (tier critical) are:\n- ledger-reconciler (tier high)\n- ledger-service (tier critical)\n\nServices that depend on these services (one hop away) include:\n- payments-service (tier critical) depends on ledger-service (tier critical)\n- refunds-service (tier high) depends on ledger-service (tier critical)\n- settlement-service (tier high) depends on ledger-service (tier critical)\n\nAmong these, the critical services are:\n- ledger-service (tier critical) (directly dependent)\n- payments-service (tier critical) (one hop away)\n- ledger-reconciler (tier high) (directly dependent, but tier high, not critical)\n- refunds-service (tier high) (one hop away, tier high, not critical)\n- settlement-service (tier high) (one hop away, tier high, not critical)\n\nTherefore, the critical services affected directly or one hop away if ledger-db goes down are:\n- ledger-service (directly dependent)\n- payments-service (one hop away)\n\nLedger-reconciler is high tier, not critical, so excluded from critical services.\n\nSummary:\n- Directly dependent critical service: ledger-service\n- One hop away critical service: payments-service\n\n[SVC-ledger-db, SVC-ledger-reconciler, SVC-ledger-service, SVC-payments-service]",
+  "usd": 0.00161,
+  "seconds": 7.92
+ },
+ {
+  "id": "Q044",
+  "type": "multi_hop",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "Services directly dependent on feature-store are:\n- fraud-model (tier high)\n- fraud-service (tier critical) [SVC-feature-store, SVC-fraud-model, SVC-fraud-service]\n\nServices that depend on the services that depend on feature-store (one hop away) are:\n- checkout-service (tier critical), which depends on fraud-service (tier critical) [SVC-checkout-service, SVC-fraud-service]\n\nTherefore, if feature-store goes down, the critical services affected directly or one hop away are:\n- fraud-service (tier critical) (directly dependent)\n- checkout-service (tier critical) (one hop away via fraud-service)\n\nBoth fraud-service and checkout-service are tier critical services affected either directly or one hop away from feature-store. Fraud-model is tier high, not critical.\n\nThis is supported by the dependency relations:\n- fraud-model DEPENDS_ON feature-store\n- fraud-service DEPENDS_ON feature-store\n- checkout-service DEPENDS_ON fraud-service\n\nAnd the tiers:\n- fraud-service (tier critical)\n- checkout-service (tier critical)\n- fraud-model (tier high)\n\n[PM-2025-018, PM-2025-022, SVC-feature-store, SVC-fraud-model, SVC-fraud-service, SVC-checkout-service]",
+  "usd": 0.00139,
+  "seconds": 7.21
+ },
+ {
+  "id": "Q045",
+  "type": "multi_hop",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The critical services directly affected by card-network are:\n- payment-gateway (tier critical)\n- chargeback-service (tier medium) is medium tier, so not critical directly.\n\nThe critical services one hop away from those affected by card-network are:\n- payments-service (tier critical) (depends on payment-gateway and chargeback-service)\n- pix-spi (tier critical) (depended on by payment-gateway)\n- event-bus (tier critical) (depended on by chargeback-service and payments-service)\n- secrets-vault (tier critical) (depended on by payment-gateway and payments-service)\n\nSummarizing, the critical services directly or one hop away affected if card-network goes down are:\n- payment-gateway (directly affected)\n- payments-service (one hop away)\n- pix-spi (one hop away)\n- event-bus (one hop away)\n- secrets-vault (one hop away)\n\nThis is based on the dependency graph where:\n- chargeback-service and payment-gateway depend on card-network directly.\n- payments-service depends on payment-gateway and chargeback-service.\n- payment-gateway depends on pix-spi and secrets-vault.\n- chargeback-service and payments-service depend on event-bus.\n\nAll these services except chargeback-service are tier critical. [SVC-card-network, SVC-chargeback-service, SVC-payment-gateway, SVC-payments-service, SVC-pix-spi, SVC-event-bus, SVC-secrets-vault]",
+  "usd": 0.0019,
+  "seconds": 7.66
+ },
+ {
+  "id": "Q046",
+  "type": "global",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The most common root causes of incidents in 2025 were:\n\n1. Bad configuration in a deploy (12 incidents): PM-2025-006, PM-2025-012, PM-2025-016, PM-2025-019, PM-2025-027, PM-2025-031, PM-2025-038, PM-2025-044, PM-2025-046, PM-2025-051, PM-2025-054, PM-2025-060\n2. Third-party provider outage (9 incidents): PM-2025-003, PM-2025-007, PM-2025-008, PM-2025-015, PM-2025-025, PM-2025-041, PM-2025-043, PM-2025-050, PM-2025-055\n3. Kafka consumer lag (8 incidents): PM-2025-013, PM-2025-020, PM-2025-030, PM-2025-035, PM-2025-045, PM-2025-047, PM-2025-052, PM-2025-056\n4. Database connection pool exhaustion (6 incidents): PM-2025-010, PM-2025-029, PM-2025-033, PM-2025-034, PM-2025-037, PM-2025-039\n5. Expired TLS certificate (5 incidents): PM-2025-004, PM-2025-005, PM-2025-048, PM-2025-057, PM-2025-059\n\nThese five root causes accounted for the majority of incidents in 2025 [incident query].",
+  "usd": 0.00104,
+  "seconds": 8.93
+ },
+ {
+  "id": "Q047",
+  "type": "global",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The teams that owned the services that started the most incidents are:\n\n1. Money Movement with 17 incidents\n2. Communications with 12 incidents\n3. Payments Core with 12 incidents\n4. Identity with 7 incidents\n5. Platform & SRE with 4 incidents\n6. Risk & Fraud with 4 incidents\n7. Merchant Experience with 2 incidents\n8. Data Platform with 2 incidents\n\nThese counts are based on 60 incidents in total [incident query over 60 incidents].",
+  "usd": 0.001,
+  "seconds": 9.08
+ },
+ {
+  "id": "Q048",
+  "type": "global",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "There were 5 SEV1 incidents that happened in 2025. They are:\n\n1. PM-2025-021 on 2025-05-03: Rotated secret not reloaded\n2. PM-2025-025 on 2025-05-26: Third-party provider outage\n3. PM-2025-032 on 2025-07-06: Rotated secret not reloaded\n4. PM-2025-044 on 2025-09-16: Bad configuration in a deploy\n5. PM-2025-048 on 2025-10-07: Expired TLS certificate [incident query].",
+  "usd": 0.0006,
+  "seconds": 5.28
+ },
+ {
+  "id": "Q049",
+  "type": "global",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The months with the most incidents, each having 6 incidents, are:\n- February 2025 (2025-02)\n- June 2025 (2025-06)\n- October 2025 (2025-10)\n\nEach of these months had 6 incidents recorded. Other months had 5 incidents each. [incident query over 60 incidents]",
+  "usd": 0.00051,
+  "seconds": 4.45
+ },
+ {
+  "id": "Q050",
+  "type": "global",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "The third-party providers involved in outages are:\n\n1. bank-api (3 incidents: PM-2025-003, PM-2025-008, PM-2025-055)\n2. sms-provider (2 incidents: PM-2025-041, PM-2025-043)\n3. email-provider (1 incident: PM-2025-007)\n4. bank-statement-sftp (1 incident: PM-2025-015)\n5. pix-spi (1 incident: PM-2025-025)\n6. fx-provider (1 incident: PM-2025-050)\n\nThese providers caused outages affecting various services such as payouts-service, settlement-service, email-sender, notification-service, ledger-reconciler, payment-gateway, payments-service, sms-sender, currency-service, and pricing-service [PM-2025-003, PM-2025-007, PM-2025-008, PM-2025-015, PM-2025-025, PM-2025-041, PM-2025-043, PM-2025-050, PM-2025-055].",
+  "usd": 0.00113,
+  "seconds": 10.39
+ },
+ {
+  "id": "Q051",
+  "type": "global",
+  "judge": 0.5,
+  "blocked": false,
+  "guard": [],
+  "answer": "The data stores that were the origin of incidents most often are caches and databases, each with 2 incidents. Specifically:\n\n- Databases: 2 incidents\n  - payouts-db: 1 incident (PM-2025-017)\n  - pricing-db: 1 incident (PM-2025-036)\n\n- Caches: 2 incidents\n  - incidents PM-2025-018 and PM-2025-022\n\nNo incidents originated from queues.\n\nThus, caches and databases are tied as the most common origins of incidents among data stores.",
+  "usd": 0.0006,
+  "seconds": 6.85
+ },
+ {
+  "id": "Q052",
+  "type": "global",
+  "judge": 0.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "There were 0 incidents caused by expired certificates and 0 incidents caused by rotated secrets. Therefore, the total number of incidents caused by expired certificates or rotated secrets is 0.",
+  "usd": 0.00042,
+  "seconds": 6.1
+ },
+ {
+  "id": "Q053",
+  "type": "global",
+  "judge": 1.0,
+  "blocked": false,
+  "guard": [],
+  "answer": "Out of 60 total incidents, 9 originated from third-party providers (origin_kind 'external'). \n\nThe percentage of incidents originating from third-party providers is:\n(9 / 60) * 100 = 15%.\n\nTherefore, 15% of incidents started in a third-party provider rather than in Pagare's own services [incident query].",
+  "usd": 0.00051,
+  "seconds": 6.13
+ }
+]

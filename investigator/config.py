@@ -30,6 +30,9 @@ def _setup_tracing(cfg: dict[str, Any]) -> None:
     if os.environ.get("LANGSMITH_API_KEY"):
         os.environ.setdefault("LANGSMITH_TRACING", "true")
         os.environ.setdefault("LANGSMITH_PROJECT", cfg.get("tracing", {}).get("project", "incident-investigator"))
+        rate = cfg.get("tracing", {}).get("sample_rate")
+        if rate is not None:     # e.g. 0.1 in production: trace 1 request in 10 (the free plan has 5k traces/month)
+            os.environ.setdefault("LANGSMITH_TRACING_SAMPLING_RATE", str(rate))
     else:
         os.environ["LANGSMITH_TRACING"] = "false"
 

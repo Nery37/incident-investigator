@@ -69,6 +69,25 @@ def test_ledger_survives_concurrent_reads_and_writes(tmp_path):
     assert round(ledger.total, 6) == round(8 * 50 * 0.001, 6)
 
 
+def test_ledger_with_a_new_object_per_request(tmp_path):
+    """Regression: the A2A server builds a BudgetTracker + Ledger per request; per-object locks let concurrent
+    requests rewrite spend.json together (JSONDecodeError 'Extra data' in 29 of 54 red-team attempts)."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    from investigator.budget import BudgetTracker, Ledger, Pricing, Usage
+    path, price = tmp_path / "spend.json", Pricing({"m": [1.0, 1.0], "default": [1.0, 1.0]})
+
+    def request(_):
+        b = BudgetTracker(100.0, 100.0, Ledger(path), "req", price)      # fresh objects, like the server
+        for _ in range(20):
+            b.check()
+            b.add(Usage(1000, 0, "m"))
+
+    with ThreadPoolExecutor(8) as pool:
+        list(pool.map(request, range(16)))
+    assert round(Ledger(path).total, 6) == round(16 * 20 * 0.001, 6)
+
+
 def test_dated_model_snapshots_use_the_base_price():
     from investigator.budget import Pricing
     p = Pricing({"gpt-4.1-mini": [0.4, 1.6], "gpt-4.1": [2.0, 8.0], "default": [9.0, 9.0]})

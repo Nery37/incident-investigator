@@ -49,9 +49,15 @@ class Pricing:
 class Ledger:
     """Project-wide spend, persisted as JSON: {"total_usd": float, "runs": {label: usd}}."""
 
+    _locks: dict[str, threading.Lock] = {}
+    _locks_guard = threading.Lock()
+
     def __init__(self, path: Path):
         self.path = path
-        self._lock = threading.Lock()
+        # one lock per FILE, shared by every Ledger object in the process: a server creates a BudgetTracker (and
+        # a Ledger) per request, and per-object locks let 4 concurrent requests rewrite spend.json at once.
+        with Ledger._locks_guard:
+            self._lock = Ledger._locks.setdefault(str(Path(path).resolve()), threading.Lock())
 
     @staticmethod
     def _retry(fn, tries: int = 50):
@@ -83,7 +89,7 @@ class Ledger:
             self.path.parent.mkdir(parents=True, exist_ok=True)
             # atomic: write a temp file, then rename over the old one, so a reader in another process never
             # sees a half-written (empty) file. Found when a 6-thread eval crashed with JSONDecodeError.
-            tmp = self.path.with_suffix(f".{os.getpid()}.tmp")   # one temp file per process: two runs at once
+            tmp = self.path.with_suffix(f".{os.getpid()}.{threading.get_ident()}.tmp")   # per process AND thread
             tmp.write_text(json.dumps(data, indent=2), encoding="utf-8")
             self._retry(lambda: tmp.replace(self.path))
 
