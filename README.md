@@ -7,7 +7,9 @@ Built as a study-and-portfolio project that measures every technique it uses: hy
 late interaction (ColBERT), GraphRAG, agentic RAG, Chain-of-Thought and self-consistency, multi-agent
 orchestration, RAGAS, tracing, MCP and A2A, deployed on Google Cloud Run.
 
-> Work in progress. Study notes (Portuguese) are in [`docs/estudo/`](docs/estudo/).
+> **Showcase** (narrated video, interactive graphs, all results):
+> [vinicius-nery-incident-investigator.vercel.app](https://vinicius-nery-incident-investigator.vercel.app).
+> Study notes (Portuguese) are in [`docs/estudo/`](docs/estudo/).
 
 ## Data with an answer key
 
