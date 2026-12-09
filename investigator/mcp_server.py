@@ -35,6 +35,9 @@ mcp = FastMCP(
 
 DOC_DIRS = {"PM": "postmortems", "RB": "runbooks", "ADR": "adrs"}
 
+# Set by the API (phase 10): routes `investigate` through the guarded, capped service instead of a bare agent.
+INVESTIGATE_HOOK = None
+
 
 # ---------- lazy state (tests and stdio start fast; Qdrant opens only when a search needs it) ----------
 
@@ -110,6 +113,8 @@ def get_incident(incident_id: str) -> str:
 def investigate(question: str) -> dict:
     """Runs the whole agentic investigator (plan, search docs/graph/incident stats, check evidence, answer with
     citations). Slower (5-20 s) and costs LLM calls; prefer the other tools for simple lookups."""
+    if INVESTIGATE_HOOK is not None:      # inside the API: guardrails + the daily spend cap
+        return INVESTIGATE_HOOK(question)
     from investigator.agentic.graph import default_agent
     from investigator.budget import BudgetTracker
     budget = BudgetTracker.from_config("mcp-investigate", 0.05)

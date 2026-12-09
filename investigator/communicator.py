@@ -17,10 +17,12 @@ of A2A (each agent owns its tools, model and data; they talk in tasks, not in fu
 from __future__ import annotations
 
 import asyncio
+import os
 import re
 from collections.abc import Callable
 from typing import Literal
 
+import httpx
 import typer
 from langchain_core.messages import HumanMessage, SystemMessage
 from pydantic import BaseModel, Field
@@ -88,7 +90,15 @@ async def draft(description: str, investigator: str | Callable, llm, budget: Bud
         findings, meta = await investigator(question)
     else:
         from investigator.a2a_client import ask
-        reply = await ask(investigator, question, http=http)
+        key = os.environ.get("INVESTIGATOR_API_KEY")    # the investigator behind the API (phase 10) needs a key
+        own = http is None and bool(key)
+        if own:
+            http = httpx.AsyncClient(headers={"Authorization": f"Bearer {key}"}, timeout=120)
+        try:
+            reply = await ask(investigator, question, http=http)
+        finally:
+            if own:
+                await http.aclose()
         findings, meta = reply.text, reply.data
     comm = await asyncio.to_thread(structured, llm, Communication, [
         SystemMessage(SYSTEM),

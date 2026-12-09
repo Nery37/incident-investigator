@@ -45,3 +45,11 @@ def has_api_key() -> bool:
 def runs_dir() -> Path:
     RUNS.mkdir(parents=True, exist_ok=True)
     return RUNS
+
+
+def state_dir() -> Path:
+    """Where the spend ledger lives. Local runs: runs/. In the container: INVESTIGATOR_STATE_DIR, a mounted
+    bucket, so the daily cap survives a cold start (the container's own disk is wiped on every restart)."""
+    path = Path(os.environ.get("INVESTIGATOR_STATE_DIR") or runs_dir())
+    path.mkdir(parents=True, exist_ok=True)
+    return path

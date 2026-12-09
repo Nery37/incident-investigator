@@ -293,6 +293,44 @@ python -m investigator.a2a_server --port 8011 --guarded --redteam
 python -m investigator.communicator draft "Checkout is returning 502s since 14:05 ..."
 ```
 
+## 9. Production: one API, three doors, a daily spend cap
+
+`investigator/api/main.py` serves REST (`/v1/investigate`), A2A (`/a2a/`) and MCP over streamable HTTP
+(`/mcp/`) from one FastAPI process. All three call the same function, so none of them can skip a protection:
+- an API key, compared in constant time; with no key configured, the server fails closed;
+- a sliding-window rate limit per key (429 + `Retry-After`);
+- the phase 9 guardrails, always on;
+- a daily USD cap. Each investigation **reserves** its worst case before the first LLM call, so parallel
+  requests cannot overshoot. The ledger lives on a mounted volume, so the cap survives restarts.
+
+The search index is built into the Docker image at build time (local embeddings, $0), so the service needs no
+external vector database.
+
+| Measured on the real container | |
+|---|---|
+| Image | 2.39 GB (4 ONNX models + index) |
+| Healthy after start | 5 s |
+| First question / next one | 7.0 s / 2.9 s, about $0.0016 each |
+| No key, wrong key | 401 |
+| 5th request in a minute (limit 4) | 429, `Retry-After: 53` |
+| Over the daily cap, also after a container restart | 429 |
+
+`.github/workflows/deploy.yml` runs tests, builds and pushes the image, then deploys to Google Cloud Run:
+- scales to zero, one instance;
+- secrets in Secret Manager;
+- the spend ledger in a mounted Cloud Storage bucket;
+- authentication by OIDC, with no Google key in GitHub;
+- a smoke test at the end.
+
+The deploy stays off until the repository has the GCP variables. One-time setup: [`docs/deploy.md`](docs/deploy.md).
+Details (PT): [`docs/estudo/10-producao.md`](docs/estudo/10-producao.md).
+
+```bash
+cp .env.example .env && docker compose up --build    # API :8080 + incident communicator :8020
+curl -X POST localhost:8080/v1/investigate -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" \
+     -d '{"question": "Which services are affected if payments-db goes down?"}'
+```
+
 ## License
 
 MIT

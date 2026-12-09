@@ -1,0 +1,34 @@
+# Local stack: the investigator API and the incident communicator, talking over A2A.
+#   cp .env.example .env    # OPENAI_API_KEY, INVESTIGATOR_API_KEYS (never commit .env)
+#   docker compose up --build
+#   curl -H "Authorization: Bearer <key>" -H "Content-Type: application/json" \
+#        -d '{"question": "Which services depend on auth-service?"}' http://localhost:8080/v1/investigate
+services:
+  api:
+    build: .
+    image: incident-investigator:local
+    ports: ["8080:8080"]
+    env_file: .env
+    environment:
+      PUBLIC_URL: http://localhost:8080/
+      DAILY_USD_CAP: "0.50"
+      RATE_LIMIT_PER_MIN: "6"
+    volumes:
+      - state:/state
+
+  communicator:
+    image: incident-investigator:local
+    depends_on:
+      api:
+        condition: service_healthy
+    ports: ["8020:8020"]
+    env_file: .env      # INVESTIGATOR_API_KEY: one of the keys in INVESTIGATOR_API_KEYS
+    volumes:
+      - state:/state
+    command: ["python", "-m", "investigator.communicator", "serve", "--host", "0.0.0.0", "--port", "8020",
+              "--investigator", "http://api:8080/a2a/"]
+    healthcheck:
+      disable: true
+
+volumes:
+  state:

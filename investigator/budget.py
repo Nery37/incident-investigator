@@ -81,6 +81,10 @@ class Ledger:
         with self._lock:   # never read while another thread is rewriting the file
             return self._read()["total_usd"]
 
+    def spent(self, label: str) -> float:
+        with self._lock:
+            return self._read()["runs"].get(label, 0.0)
+
     def add(self, label: str, usd: float) -> None:
         with self._lock:
             data = self._read()
@@ -110,10 +114,10 @@ class BudgetTracker:
 
     @classmethod
     def from_config(cls, label: str, run_limit: float | None = None) -> BudgetTracker:
-        from investigator.config import load_config, runs_dir
+        from investigator.config import load_config, state_dir
         cfg = load_config()["budget"]
         return cls(run_limit if run_limit is not None else cfg["run_usd"], cfg["project_usd"],
-                   Ledger(runs_dir() / "spend.json"), label)
+                   Ledger(state_dir() / "spend.json"), label)
 
     def check(self) -> None:
         """Call before spending: raises if either cap is already reached."""

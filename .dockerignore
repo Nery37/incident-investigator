@@ -1,0 +1,20 @@
+# secrets never enter the image: keys come from the environment (Secret Manager on Cloud Run)
+.env
+.env.*
+config.yaml
+*.key
+
+.git
+.github
+runs/
+data/pdfs/
+.models/
+tests/
+evals/
+docs/
+**/__pycache__
+*.egg-info
+.pytest_cache
+.ruff_cache
+.venv
+.mcp.json
